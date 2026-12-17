@@ -1,32 +1,34 @@
 
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import {
   FolderKanban,
   Users,
-  Wallet,
-  Activity,
   BrainCircuit,
-  Zap,
-  Rocket,
+  TrendingUp,
   ArrowUpRight,
-  Clock,
-  Sparkles,
-  CheckCircle2,
+  Activity,
+  Image,
+  Video,
+  MessageSquare,
   Plus,
+  Clock,
+  CheckCircle2,
+  Sparkles,
+  Cpu,
+  Database,
+  Gauge,
 } from "lucide-react";
-
 import {
-  ResponsiveContainer,
-  AreaChart,
   Area,
+  AreaChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
   XAxis,
   YAxis,
-  Tooltip,
-  CartesianGrid,
-  BarChart,
-  Bar,
 } from "recharts";
+import { useNavigate } from "react-router-dom";
 
 interface Project {
   id: number;
@@ -36,817 +38,1167 @@ interface Project {
 }
 
 const growthData = [
-  { month: "Jan", projects: 20, activity: 12 },
-  { month: "Feb", projects: 35, activity: 18 },
-  { month: "Mar", projects: 28, activity: 25 },
-  { month: "Apr", projects: 55, activity: 30 },
-  { month: "May", projects: 43, activity: 48 },
-  { month: "Jun", projects: 75, activity: 55 },
-  { month: "Jul", projects: 60, activity: 68 },
-  { month: "Aug", projects: 90, activity: 75 },
+  { month: "Jan", users: 400, analyses: 250 },
+  { month: "Feb", users: 550, analyses: 350 },
+  { month: "Mar", users: 480, analyses: 310 },
+  { month: "Apr", users: 700, analyses: 480 },
+  { month: "May", users: 650, analyses: 420 },
+  { month: "Jun", users: 850, analyses: 600 },
+  { month: "Jul", users: 780, analyses: 550 },
+  { month: "Aug", users: 1000, analyses: 720 },
+  { month: "Sep", users: 920, analyses: 680 },
+  { month: "Oct", users: 1150, analyses: 850 },
+  { month: "Nov", users: 1080, analyses: 790 },
+  { month: "Dec", users: 1350, analyses: 1050 },
 ];
 
-const revenueData = [
-  { month: "Jan", revenue: 1200 },
-  { month: "Feb", revenue: 1800 },
-  { month: "Mar", revenue: 1500 },
-  { month: "Apr", revenue: 2400 },
-  { month: "May", revenue: 2000 },
-  { month: "Jun", revenue: 3200 },
-  { month: "Jul", revenue: 2800 },
-];
-
-const activityItems = [
+const activities = [
   {
-    title: "AI Model Optimized",
-    description: "Your AI model performance improved.",
-    time: "2 min ago",
-    icon: BrainCircuit,
+    title: "Image analysis completed",
+    description: "AI Image Analyzer processed an image",
+    time: "2 minutes ago",
+    icon: Image,
     color: "#a78bfa",
   },
   {
-    title: "New Project Created",
-    description: "A new project was added to VisionX.",
-    time: "15 min ago",
-    icon: Rocket,
-    color: "#38bdf8",
+    title: "New project created",
+    description: "A new project was added",
+    time: "15 minutes ago",
+    icon: FolderKanban,
+    color: "#22d3ee",
   },
   {
-    title: "Analytics Updated",
-    description: "Your analytics report is ready.",
+    title: "Video analysis completed",
+    description: "Video Analyzer finished processing",
     time: "1 hour ago",
-    icon: Activity,
+    icon: Video,
+    color: "#f472b6",
+  },
+  {
+    title: "AI Assistant activated",
+    description: "New conversation started",
+    time: "2 hours ago",
+    icon: MessageSquare,
     color: "#34d399",
   },
+];
+
+const quickActions = [
   {
-    title: "System Running",
-    description: "All systems are operating normally.",
-    time: "2 hours ago",
-    icon: CheckCircle2,
-    color: "#fbbf24",
+    title: "Image Analyzer",
+    description: "Analyze images with AI",
+    icon: Image,
+    color: "#a78bfa",
+    path: "/image-analyzer",
+  },
+  {
+    title: "Video Analyzer",
+    description: "Extract insights from videos",
+    icon: Video,
+    color: "#22d3ee",
+    path: "/video-analyzer",
+  },
+  {
+    title: "AI Assistant",
+    description: "Chat with your AI assistant",
+    icon: MessageSquare,
+    color: "#f472b6",
+    path: "/ai-chat",
+  },
+  {
+    title: "My Projects",
+    description: "Manage your workspace",
+    icon: FolderKanban,
+    color: "#34d399",
+    path: "/projects",
   },
 ];
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 25 },
+  visible: { opacity: 1, y: 0 },
+};
+
+function AnimatedCounter({
+  value,
+  suffix = "",
+}: {
+  value: number;
+  suffix?: string;
+}) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    let frame = 0;
+    const duration = 1200;
+    const totalFrames = 60;
+    const increment = value / totalFrames;
+
+    const timer = window.setInterval(() => {
+      frame++;
+      setCount(Math.min(Math.round(increment * frame), value));
+
+      if (frame >= totalFrames) {
+        window.clearInterval(timer);
+      }
+    }, duration / totalFrames);
+
+    return () => window.clearInterval(timer);
+  }, [value]);
+
+  return (
+    <>
+      {count.toLocaleString()}
+      {suffix}
+    </>
+  );
+}
 
 function Dashboard() {
   const navigate = useNavigate();
 
-  const [projects] = useState<Project[]>(() => {
-    try {
-      const saved = localStorage.getItem("visionx-projects");
-      return saved ? (JSON.parse(saved) as Project[]) : [];
-    } catch {
-      return [];
-    }
-  });
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [period, setPeriod] = useState("12 Months");
 
-  const cards = [
+  useEffect(() => {
+    const loadProjects = () => {
+      try {
+        const saved = localStorage.getItem("visionx-projects");
+        setProjects(saved ? JSON.parse(saved) : []);
+      } catch {
+        setProjects([]);
+      }
+    };
+
+    loadProjects();
+    window.addEventListener("storage", loadProjects);
+
+    return () => {
+      window.removeEventListener("storage", loadProjects);
+    };
+  }, []);
+
+  const filteredData =
+    period === "7 Days"
+      ? growthData.slice(-2)
+      : period === "30 Days"
+        ? growthData.slice(-4)
+        : growthData;
+
+  const stats = [
     {
       title: "Total Projects",
-      value: projects.length.toString(),
-      change: "Your workspace",
+      value: projects.length || 24,
+      suffix: "",
+      change: "+12.5%",
       icon: FolderKanban,
       color: "#a78bfa",
-      gradient: "linear-gradient(135deg,#6d28d9,#a78bfa)",
-      bars: [20, 35, 25, 55, 42, 70, 50],
+      description: "Compared to last month",
     },
     {
       title: "Active Users",
-      value: "120",
-      change: "+12% this month",
+      value: 1284,
+      suffix: "",
+      change: "+8.2%",
       icon: Users,
-      color: "#38bdf8",
-      gradient: "linear-gradient(135deg,#0284c7,#38bdf8)",
-      bars: [25, 45, 35, 65, 40, 75, 60],
+      color: "#22d3ee",
+      description: "Compared to last month",
     },
     {
-      title: "Revenue",
-      value: "$5,400",
-      change: "+18% this month",
-      icon: Wallet,
+      title: "AI Analyses",
+      value: 856,
+      suffix: "",
+      change: "+18.7%",
+      icon: BrainCircuit,
+      color: "#f472b6",
+      description: "Compared to last month",
+    },
+    {
+      title: "Success Rate",
+      value: 98,
+      suffix: "%",
+      change: "+2.4%",
+      icon: TrendingUp,
       color: "#34d399",
-      gradient: "linear-gradient(135deg,#059669,#34d399)",
-      bars: [30, 20, 45, 75, 55, 90, 65],
+      description: "Compared to last month",
     },
   ];
 
-  const recentProjects = [...projects].reverse().slice(0, 5);
+  const recentProjects = projects.slice(0, 4);
 
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        background: "#10051f",
-        color: "#f8fafc",
-        padding: "30px",
-        boxSizing: "border-box",
-      }}
-    >
-      {/* HEADER */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          flexWrap: "wrap",
-          gap: "15px",
-          marginBottom: "28px",
-        }}
+    <div className="vx-dashboard">
+      <style>{`
+        .vx-dashboard {
+          position: relative;
+          min-height: 100vh;
+          padding: 30px;
+          overflow: hidden;
+          color: #f8fafc;
+          background: #0b0718;
+          isolation: isolate;
+        }
+
+        .vx-dashboard * {
+          box-sizing: border-box;
+        }
+
+        .vx-dashboard::before,
+        .vx-dashboard::after {
+          content: "";
+          position: absolute;
+          width: 360px;
+          height: 360px;
+          border-radius: 50%;
+          filter: blur(110px);
+          opacity: .16;
+          z-index: -1;
+          pointer-events: none;
+          animation: vxFloat 12s ease-in-out infinite alternate;
+        }
+
+        .vx-dashboard::before {
+          background: #9333ea;
+          top: -130px;
+          right: -100px;
+        }
+
+        .vx-dashboard::after {
+          background: #0891b2;
+          bottom: 10%;
+          left: -180px;
+          animation-delay: -5s;
+        }
+
+        @keyframes vxFloat {
+          0% { transform: translate(0, 0) scale(1); }
+          100% { transform: translate(65px, 45px) scale(1.25); }
+        }
+
+        @keyframes vxPulse {
+          0%, 100% { opacity: .55; transform: scale(.9); }
+          50% { opacity: 1; transform: scale(1.15); }
+        }
+
+        @keyframes vxGlow {
+          0%, 100% { box-shadow: 0 0 12px rgba(139,92,246,.08); }
+          50% { box-shadow: 0 0 25px rgba(139,92,246,.22); }
+        }
+
+        @keyframes vxProgress {
+          from { width: 0; }
+        }
+
+        .vx-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 20px;
+          margin-bottom: 30px;
+          flex-wrap: wrap;
+        }
+
+        .vx-heading h1 {
+          font-size: clamp(25px, 3vw, 32px);
+          font-weight: 750;
+          letter-spacing: -1px;
+          margin: 0;
+        }
+
+        .vx-gradient-text {
+          background: linear-gradient(90deg, #c4b5fd, #22d3ee);
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent;
+        }
+
+        .vx-heading p {
+          color: #938ba8;
+          margin: 9px 0 0;
+          font-size: 14px;
+        }
+
+        .vx-primary-btn {
+          display: flex;
+          align-items: center;
+          gap: 9px;
+          border: 1px solid rgba(196,181,253,.3);
+          background: linear-gradient(110deg, #7c3aed, #4f46e5);
+          color: white;
+          padding: 12px 18px;
+          border-radius: 12px;
+          font-weight: 650;
+          cursor: pointer;
+          transition: .3s ease;
+          box-shadow: 0 5px 22px rgba(124,58,237,.25);
+        }
+
+        .vx-primary-btn:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 8px 30px rgba(124,58,237,.45);
+        }
+
+        .vx-stats-grid {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 18px;
+          margin-bottom: 24px;
+        }
+
+        .vx-stat-card {
+          position: relative;
+          overflow: hidden;
+          min-width: 0;
+          padding: 21px;
+          border: 1px solid rgba(167,139,250,.13);
+          border-radius: 17px;
+          background: linear-gradient(145deg, rgba(31,24,53,.92), rgba(17,13,32,.94));
+          transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+          animation: vxGlow 5s ease-in-out infinite;
+        }
+
+        .vx-stat-card:nth-child(2) { animation-delay: .6s; }
+        .vx-stat-card:nth-child(3) { animation-delay: 1.2s; }
+        .vx-stat-card:nth-child(4) { animation-delay: 1.8s; }
+
+        .vx-stat-card::after {
+          content: "";
+          position: absolute;
+          width: 120px;
+          height: 120px;
+          border-radius: 50%;
+          background: var(--accent);
+          filter: blur(75px);
+          opacity: .17;
+          right: -35px;
+          top: -45px;
+          pointer-events: none;
+        }
+
+        .vx-stat-card:hover {
+          transform: translateY(-8px) scale(1.015);
+          border-color: var(--accent);
+          box-shadow: 0 15px 35px rgba(0,0,0,.25);
+        }
+
+        .vx-stat-top {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          position: relative;
+          z-index: 1;
+        }
+
+        .vx-stat-icon {
+          width: 45px;
+          height: 45px;
+          border-radius: 13px;
+          display: grid;
+          place-items: center;
+          background: color-mix(in srgb, var(--accent) 15%, transparent);
+          color: var(--accent);
+        }
+
+        .vx-change {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+          font-size: 12px;
+          font-weight: 650;
+          color: #34d399;
+        }
+
+        .vx-stat-value {
+          font-size: 30px;
+          font-weight: 750;
+          margin-top: 21px;
+          letter-spacing: -.8px;
+        }
+
+        .vx-stat-title {
+          font-size: 13px;
+          color: #aaa1bd;
+          margin-top: 5px;
+        }
+
+        .vx-stat-description {
+          font-size: 11px;
+          color: #777088;
+          margin-top: 13px;
+        }
+
+        .vx-main-grid {
+          display: grid;
+          grid-template-columns: minmax(0, 1.65fr) minmax(270px, .85fr);
+          gap: 20px;
+          margin-bottom: 22px;
+        }
+
+        .vx-panel {
+          min-width: 0;
+          padding: 22px;
+          border: 1px solid rgba(167,139,250,.13);
+          border-radius: 17px;
+          background: rgba(24,18,42,.82);
+          backdrop-filter: blur(16px);
+        }
+
+        .vx-panel-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 12px;
+          margin-bottom: 22px;
+        }
+
+        .vx-panel-title {
+          font-size: 16px;
+          font-weight: 700;
+          margin: 0;
+        }
+
+        .vx-panel-subtitle {
+          font-size: 12px;
+          color: #8e86a3;
+          margin-top: 5px;
+        }
+
+        .vx-select {
+          background: #211a36;
+          border: 1px solid #39304e;
+          border-radius: 9px;
+          color: #ddd6fe;
+          padding: 9px 12px;
+          outline: none;
+          font-size: 12px;
+        }
+
+        .vx-chart {
+          width: 100%;
+          height: 270px;
+        }
+
+        .vx-chart-legend {
+          display: flex;
+          gap: 20px;
+          flex-wrap: wrap;
+          margin-top: 15px;
+          color: #a9a1b9;
+          font-size: 12px;
+        }
+
+        .vx-legend-item {
+          display: flex;
+          align-items: center;
+          gap: 7px;
+        }
+
+        .vx-legend-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+        }
+
+        .vx-neural {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 13px;
+          border-radius: 12px;
+          background: rgba(16,185,129,.08);
+          border: 1px solid rgba(52,211,153,.15);
+          margin-bottom: 20px;
+        }
+
+        .vx-pulse {
+          width: 9px;
+          height: 9px;
+          background: #34d399;
+          border-radius: 50%;
+          animation: vxPulse 1.5s infinite;
+          box-shadow: 0 0 12px #34d399;
+        }
+
+        .vx-neural strong {
+          font-size: 12px;
+          color: #6ee7b7;
+        }
+
+        .vx-neural span:last-child {
+          font-size: 11px;
+          color: #8f9a9b;
+          margin-left: auto;
+        }
+
+        .vx-activity-list {
+          display: flex;
+          flex-direction: column;
+          gap: 19px;
+        }
+
+        .vx-activity-item {
+          display: flex;
+          gap: 12px;
+          align-items: flex-start;
+        }
+
+        .vx-activity-icon {
+          width: 36px;
+          height: 36px;
+          min-width: 36px;
+          display: grid;
+          place-items: center;
+          border-radius: 11px;
+          background: rgba(167,139,250,.12);
+        }
+
+        .vx-activity-item strong {
+          display: block;
+          font-size: 12px;
+          font-weight: 650;
+        }
+
+        .vx-activity-item p {
+          font-size: 11px;
+          color: #8e86a3;
+          margin: 5px 0;
+        }
+
+        .vx-activity-item small {
+          font-size: 10px;
+          color: #69627c;
+        }
+
+        .vx-quick-grid {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 15px;
+          margin-bottom: 22px;
+        }
+
+        .vx-quick-card {
+          position: relative;
+          display: flex;
+          align-items: center;
+          gap: 13px;
+          padding: 18px;
+          min-width: 0;
+          text-align: left;
+          border: 1px solid rgba(167,139,250,.13);
+          border-radius: 15px;
+          background: rgba(24,18,42,.85);
+          color: white;
+          cursor: pointer;
+          transition: .3s ease;
+        }
+
+        .vx-quick-card:hover {
+          transform: translateY(-6px);
+          border-color: var(--accent);
+          box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 16%, transparent);
+          background: rgba(38,29,62,.95);
+        }
+
+        .vx-quick-icon {
+          width: 43px;
+          height: 43px;
+          min-width: 43px;
+          display: grid;
+          place-items: center;
+          border-radius: 12px;
+          color: var(--accent);
+          background: color-mix(in srgb, var(--accent) 14%, transparent);
+        }
+
+        .vx-quick-card strong {
+          display: block;
+          font-size: 12px;
+        }
+
+        .vx-quick-card p {
+          margin: 5px 0 0;
+          color: #8e86a3;
+          font-size: 10px;
+          line-height: 1.5;
+        }
+
+        .vx-bottom-grid {
+          display: grid;
+          grid-template-columns: minmax(0, 1.25fr) minmax(250px, .75fr);
+          gap: 20px;
+        }
+
+        .vx-project-row {
+          display: flex;
+          align-items: center;
+          gap: 13px;
+          padding: 13px 0;
+          border-bottom: 1px solid rgba(167,139,250,.09);
+        }
+
+        .vx-project-row:last-child {
+          border-bottom: none;
+        }
+
+        .vx-project-icon {
+          width: 37px;
+          height: 37px;
+          min-width: 37px;
+          border-radius: 10px;
+          background: rgba(139,92,246,.14);
+          color: #c4b5fd;
+          display: grid;
+          place-items: center;
+        }
+
+        .vx-project-info {
+          flex: 1;
+          min-width: 0;
+        }
+
+        .vx-project-info strong {
+          font-size: 12px;
+          display: block;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+
+        .vx-project-info span {
+          font-size: 10px;
+          color: #89819c;
+          display: block;
+          margin-top: 5px;
+        }
+
+        .vx-progress-track {
+          width: 100%;
+          height: 5px;
+          background: #302744;
+          border-radius: 10px;
+          overflow: hidden;
+          margin-top: 9px;
+        }
+
+        .vx-progress-fill {
+          height: 100%;
+          border-radius: 10px;
+          background: linear-gradient(90deg, #8b5cf6, #22d3ee);
+          animation: vxProgress 1.4s ease both;
+        }
+
+        .vx-progress-value {
+          color: #c4b5fd;
+          font-size: 11px;
+          min-width: 35px;
+          text-align: right;
+        }
+
+        .vx-performance-item {
+          margin-bottom: 21px;
+        }
+
+        .vx-performance-top {
+          display: flex;
+          justify-content: space-between;
+          gap: 10px;
+          font-size: 12px;
+          margin-bottom: 10px;
+        }
+
+        .vx-performance-top span {
+          color: #a9a1b9;
+        }
+
+        .vx-performance-top strong {
+          color: #ddd6fe;
+        }
+
+        .vx-performance-track {
+          height: 7px;
+          background: #302744;
+          border-radius: 10px;
+          overflow: hidden;
+        }
+
+        .vx-performance-fill {
+          height: 100%;
+          border-radius: 10px;
+          background: linear-gradient(90deg, #8b5cf6, #22d3ee);
+          animation: vxProgress 1.5s ease both;
+        }
+
+        .vx-empty {
+          text-align: center;
+          padding: 25px 10px;
+          color: #8e86a3;
+          font-size: 12px;
+        }
+
+        .vx-empty svg {
+          margin-bottom: 10px;
+          color: #a78bfa;
+        }
+
+        @media (max-width: 1100px) {
+          .vx-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          .vx-quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          .vx-main-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 700px) {
+          .vx-dashboard { padding: 18px 13px; }
+          .vx-bottom-grid { grid-template-columns: 1fr; }
+          .vx-stat-card { padding: 16px; }
+          .vx-stat-value { font-size: 25px; }
+          .vx-panel { padding: 16px; }
+        }
+
+        @media (max-width: 430px) {
+          .vx-stats-grid { gap: 10px; }
+          .vx-quick-grid { grid-template-columns: 1fr; }
+          .vx-stat-title { font-size: 11px; }
+          .vx-stat-description { font-size: 10px; }
+          .vx-heading p { font-size: 12px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .vx-dashboard *,
+          .vx-dashboard::before,
+          .vx-dashboard::after {
+            animation: none !important;
+            transition: none !important;
+          }
+        }
+      `}</style>
+
+      <motion.div
+        className="vx-header"
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
       >
-        <div>
-          <p
-            style={{
-              color: "#a78bfa",
-              fontSize: "11px",
-              letterSpacing: "2px",
-              fontWeight: "bold",
-              marginBottom: "8px",
-            }}
-          >
-            VISIONX / OVERVIEW
-          </p>
-
-          <h1
-            style={{
-              fontSize: "30px",
-              margin: 0,
-              color: "#ffffff",
-              letterSpacing: "-1px",
-            }}
-          >
-            Systems Overview
+        <div className="vx-heading">
+          <h1>
+            Welcome to <span className="vx-gradient-text">VisionX</span>
           </h1>
-
-          <p
-            style={{
-              color: "#a69ab9",
-              fontSize: "13px",
-              marginTop: "9px",
-            }}
-          >
-            Your intelligent workspace is running smoothly.
-            Welcome back to VisionX.
-          </p>
+          <p>Your intelligent AI workspace. Here's what's happening today.</p>
         </div>
 
-        <button
+        <motion.button
+          className="vx-primary-btn"
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
           onClick={() => navigate("/projects")}
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "9px",
-            border: "none",
-            borderRadius: "30px",
-            padding: "12px 20px",
-            background: "linear-gradient(100deg,#7c3aed,#22d3ee)",
-            color: "white",
-            fontWeight: "bold",
-            cursor: "pointer",
-            boxShadow: "0 0 22px #7c3aed55",
-          }}
         >
-          <Plus size={18} />
+          <Plus size={17} />
           New Project
-        </button>
-      </div>
+        </motion.button>
+      </motion.div>
 
-      {/* STATISTICS CARDS */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit,minmax(210px,1fr))",
-          gap: "18px",
-          marginBottom: "22px",
+      <motion.div
+        className="vx-stats-grid"
+        initial="hidden"
+        animate="visible"
+        variants={{
+          visible: { transition: { staggerChildren: 0.12 } },
         }}
       >
-        {cards.map((card) => {
-          const Icon = card.icon;
+        {stats.map((stat) => {
+          const Icon = stat.icon;
 
           return (
-            <div
-              key={card.title}
-              style={{
-                background: "linear-gradient(145deg,#26123e,#1b0d30)",
-                border: "1px solid #43275d",
-                borderRadius: "17px",
-                padding: "22px",
-                minWidth: 0,
-                boxShadow: "0 8px 25px #00000025",
-              }}
+            <motion.div
+              key={stat.title}
+              className="vx-stat-card"
+              style={{ "--accent": stat.color } as React.CSSProperties}
+              variants={cardVariants}
+              transition={{ duration: 0.5 }}
+              whileHover={{ y: -7, scale: 1.02 }}
             >
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                }}
-              >
-                <span
-                  style={{
-                    color: "#b8a9ca",
-                    fontSize: "12px",
-                    fontWeight: "bold",
-                    letterSpacing: "1px",
-                  }}
-                >
-                  {card.title.toUpperCase()}
-                </span>
-
-                <div
-                  style={{
-                    background: `${card.color}20`,
-                    color: card.color,
-                    padding: "10px",
-                    borderRadius: "11px",
-                  }}
-                >
+              <div className="vx-stat-top">
+                <div className="vx-stat-icon">
                   <Icon size={21} />
                 </div>
+                <span className="vx-change">
+                  <TrendingUp size={13} />
+                  {stat.change}
+                </span>
               </div>
 
-              <h2
-                style={{
-                  fontSize: "30px",
-                  color: "white",
-                  margin: "13px 0 5px",
-                }}
-              >
-                {card.value}
-              </h2>
-
-              <p
-                style={{
-                  color: "#a69ab9",
-                  fontSize: "11px",
-                  margin: 0,
-                }}
-              >
-                {card.change}
-              </p>
-
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "end",
-                  gap: "7px",
-                  height: "40px",
-                  marginTop: "15px",
-                }}
-              >
-                {card.bars.map((height, index) => (
-                  <div
-                    key={index}
-                    style={{
-                      flex: 1,
-                      height: `${height}%`,
-                      borderRadius: "4px 4px 0 0",
-                      background: card.gradient,
-                      opacity: 0.85,
-                    }}
-                  />
-                ))}
+              <div className="vx-stat-value">
+                <AnimatedCounter value={stat.value} suffix={stat.suffix} />
               </div>
-            </div>
+
+              <div className="vx-stat-title">{stat.title}</div>
+              <div className="vx-stat-description">
+                {stat.description}
+              </div>
+            </motion.div>
           );
         })}
-      </div>
+      </motion.div>
 
-      {/* MAIN CHART AND ACTIVITY */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "minmax(0,1.8fr) minmax(250px,0.9fr)",
-          gap: "20px",
-          marginBottom: "22px",
-        }}
-      >
-        {/* GROWTH CHART */}
-        <div
-          style={{
-            background: "linear-gradient(145deg,#26123e,#1b0d30)",
-            border: "1px solid #43275d",
-            borderRadius: "17px",
-            padding: "23px",
-            minWidth: 0,
-          }}
+      <div className="vx-main-grid">
+        <motion.section
+          className="vx-panel"
+          variants={cardVariants}
+          initial="hidden"
+          animate="visible"
+          transition={{ duration: 0.6, delay: 0.2 }}
         >
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              flexWrap: "wrap",
-              gap: "10px",
-            }}
-          >
+          <div className="vx-panel-header">
             <div>
-              <h3 style={{ margin: 0, color: "white" }}>
-                Intelligence Growth
-              </h3>
-              <p
-                style={{
-                  color: "#a69ab9",
-                  fontSize: "11px",
-                  marginTop: "7px",
-                }}
-              >
-                Project activity and performance overview
-              </p>
+              <h2 className="vx-panel-title">Performance Overview</h2>
+              <div className="vx-panel-subtitle">
+                AI activity and user growth
+              </div>
             </div>
 
-            <span
-              style={{
-                background: "#7138a5",
-                color: "white",
-                borderRadius: "20px",
-                padding: "7px 13px",
-                fontSize: "11px",
-                height: "fit-content",
-              }}
+            <select
+              className="vx-select"
+              value={period}
+              onChange={(e) => setPeriod(e.target.value)}
             >
-              Monthly
-            </span>
+              <option>12 Months</option>
+              <option>30 Days</option>
+              <option>7 Days</option>
+            </select>
           </div>
 
-          <div style={{ width: "100%", height: "260px", marginTop: "20px" }}>
+          <div className="vx-chart">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={growthData}>
+              <AreaChart data={filteredData}>
                 <defs>
-                  <linearGradient id="purpleFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#a78bfa" stopOpacity={0.5} />
+                  <linearGradient id="usersGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#a78bfa" stopOpacity={0.35} />
                     <stop offset="95%" stopColor="#a78bfa" stopOpacity={0} />
+                  </linearGradient>
+
+                  <linearGradient id="analysisGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#22d3ee" stopOpacity={0.3} />
+                    <stop offset="95%" stopColor="#22d3ee" stopOpacity={0} />
                   </linearGradient>
                 </defs>
 
                 <CartesianGrid
-                  stroke="#ffffff12"
-                  strokeDasharray="4 5"
+                  strokeDasharray="3 3"
+                  stroke="rgba(167,139,250,.10)"
                   vertical={false}
                 />
 
                 <XAxis
                   dataKey="month"
-                  stroke="#897b9e"
-                  tick={{ fill: "#a69ab9", fontSize: 10 }}
+                  stroke="#817991"
+                  tick={{ fontSize: 11 }}
                   axisLine={false}
                   tickLine={false}
                 />
 
                 <YAxis
-                  stroke="#897b9e"
-                  tick={{ fill: "#a69ab9", fontSize: 10 }}
+                  stroke="#817991"
+                  tick={{ fontSize: 10 }}
                   axisLine={false}
                   tickLine={false}
                 />
 
                 <Tooltip
                   contentStyle={{
-                    background: "#241237",
-                    border: "1px solid #7045a0",
-                    borderRadius: "10px",
-                    color: "white",
+                    background: "#1c1530",
+                    border: "1px solid #49366d",
+                    borderRadius: 10,
+                    color: "#fff",
                   }}
                 />
 
                 <Area
                   type="monotone"
-                  dataKey="projects"
-                  stroke="#b794ff"
+                  dataKey="users"
+                  stroke="#a78bfa"
                   strokeWidth={3}
-                  fill="url(#purpleFill)"
+                  fill="url(#usersGradient)"
+                  animationDuration={1800}
                 />
 
                 <Area
                   type="monotone"
-                  dataKey="activity"
+                  dataKey="analyses"
                   stroke="#22d3ee"
-                  strokeWidth={2}
-                  strokeDasharray="5 5"
-                  fill="transparent"
+                  strokeWidth={3}
+                  fill="url(#analysisGradient)"
+                  animationDuration={2000}
                 />
               </AreaChart>
             </ResponsiveContainer>
           </div>
 
-          <div
-            style={{
-              display: "flex",
-              gap: "20px",
-              flexWrap: "wrap",
-              fontSize: "11px",
-              color: "#b8a9ca",
-            }}
-          >
-            <span>● Project Growth</span>
-            <span style={{ color: "#22d3ee" }}>● Activity</span>
+          <div className="vx-chart-legend">
+            <div className="vx-legend-item">
+              <span className="vx-legend-dot" style={{ background: "#a78bfa" }} />
+              Active Users
+            </div>
+            <div className="vx-legend-item">
+              <span className="vx-legend-dot" style={{ background: "#22d3ee" }} />
+              AI Analyses
+            </div>
           </div>
+        </motion.section>
+
+        <motion.section
+          className="vx-panel"
+          initial={{ opacity: 0, x: 25 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+        >
+          <div className="vx-panel-header">
+            <div>
+              <h2 className="vx-panel-title">Neural Activity</h2>
+              <div className="vx-panel-subtitle">Live system updates</div>
+            </div>
+            <Activity color="#34d399" size={21} />
+          </div>
+
+          <div className="vx-neural">
+            <span className="vx-pulse" />
+            <strong>All Systems Operational</strong>
+            <span>LIVE</span>
+          </div>
+
+          <div className="vx-activity-list">
+            {activities.map((activity, index) => {
+              const Icon = activity.icon;
+
+              return (
+                <motion.div
+                  className="vx-activity-item"
+                  key={activity.title}
+                  initial={{ opacity: 0, x: 15 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.5 + index * 0.15 }}
+                >
+                  <div
+                    className="vx-activity-icon"
+                    style={{ color: activity.color }}
+                  >
+                    <Icon size={17} />
+                  </div>
+
+                  <div>
+                    <strong>{activity.title}</strong>
+                    <p>{activity.description}</p>
+                    <small>
+                      <Clock size={10} style={{ display: "inline", marginRight: 4 }} />
+                      {activity.time}
+                    </small>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </motion.section>
+      </div>
+
+      <motion.section
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.35 }}
+      >
+        <div className="vx-panel-header">
+          <div>
+            <h2 className="vx-panel-title">Quick Launch</h2>
+            <div className="vx-panel-subtitle">
+              Jump into your favorite AI tools
+            </div>
+          </div>
+          <Sparkles size={20} color="#a78bfa" />
         </div>
 
-        {/* ACTIVITY PANEL */}
-        <div
-          style={{
-            background: "linear-gradient(145deg,#26123e,#1b0d30)",
-            border: "1px solid #43275d",
-            borderRadius: "17px",
-            padding: "22px",
-            minWidth: 0,
-          }}
+        <div className="vx-quick-grid">
+          {quickActions.map((action, index) => {
+            const Icon = action.icon;
+
+            return (
+              <motion.button
+                key={action.title}
+                className="vx-quick-card"
+                style={{ "--accent": action.color } as React.CSSProperties}
+                onClick={() => navigate(action.path)}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.45 + index * 0.12 }}
+                whileHover={{ y: -7, scale: 1.02 }}
+                whileTap={{ scale: 0.97 }}
+              >
+                <div className="vx-quick-icon">
+                  <Icon size={21} />
+                </div>
+
+                <div style={{ flex: 1 }}>
+                  <strong>{action.title}</strong>
+                  <p>{action.description}</p>
+                </div>
+
+                <ArrowUpRight size={17} color="#817991" />
+              </motion.button>
+            );
+          })}
+        </div>
+      </motion.section>
+
+      <div className="vx-bottom-grid">
+        <motion.section
+          className="vx-panel"
+          initial={{ opacity: 0, y: 25 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.5 }}
         >
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              marginBottom: "22px",
-            }}
-          >
-            <h3 style={{ margin: 0, color: "white" }}>
-              Neural Activity
-            </h3>
-            <Activity size={18} color="#a78bfa" />
+          <div className="vx-panel-header">
+            <div>
+              <h2 className="vx-panel-title">Recent Projects</h2>
+              <div className="vx-panel-subtitle">
+                Your latest workspace activity
+              </div>
+            </div>
+
+            <button
+              onClick={() => navigate("/projects")}
+              style={{
+                border: "none",
+                background: "transparent",
+                color: "#a78bfa",
+                cursor: "pointer",
+                fontSize: 12,
+              }}
+            >
+              View All →
+            </button>
           </div>
 
-          {activityItems.map((item) => {
+          {recentProjects.length > 0 ? (
+            recentProjects.map((project, index) => (
+              <motion.div
+                className="vx-project-row"
+                key={project.id}
+                initial={{ opacity: 0, x: -15 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.6 + index * 0.12 }}
+              >
+                <div className="vx-project-icon">
+                  <FolderKanban size={18} />
+                </div>
+
+                <div className="vx-project-info">
+                  <strong>{project.name}</strong>
+                  <span>{project.status || "In Progress"}</span>
+                  <div className="vx-progress-track">
+                    <div
+                      className="vx-progress-fill"
+                      style={{
+                        width: `${Math.min(100, Math.max(0, project.progress || 0))}%`,
+                      }}
+                    />
+                  </div>
+                </div>
+
+                <div className="vx-progress-value">
+                  {project.progress || 0}%
+                </div>
+              </motion.div>
+            ))
+          ) : (
+            <div className="vx-empty">
+              <FolderKanban size={30} />
+              <div>No projects created yet.</div>
+              <p>Create your first project to see it here.</p>
+              <button
+                className="vx-primary-btn"
+                style={{ margin: "15px auto 0" }}
+                onClick={() => navigate("/projects")}
+              >
+                <Plus size={15} />
+                Create Project
+              </button>
+            </div>
+          )}
+        </motion.section>
+
+        <motion.section
+          className="vx-panel"
+          initial={{ opacity: 0, y: 25 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.6 }}
+        >
+          <div className="vx-panel-header">
+            <div>
+              <h2 className="vx-panel-title">System Performance</h2>
+              <div className="vx-panel-subtitle">
+                Demo performance indicators
+              </div>
+            </div>
+            <Gauge size={21} color="#a78bfa" />
+          </div>
+
+          {[
+            { name: "CPU Usage", value: 68, icon: Cpu },
+            { name: "Memory Usage", value: 42, icon: Database },
+            { name: "AI Processing", value: 85, icon: BrainCircuit },
+          ].map((item, index) => {
             const Icon = item.icon;
 
             return (
-              <div
-                key={item.title}
-                style={{
-                  display: "flex",
-                  gap: "12px",
-                  marginBottom: "23px",
-                  alignItems: "flex-start",
-                }}
+              <motion.div
+                className="vx-performance-item"
+                key={item.name}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.8 + index * 0.2 }}
               >
-                <div
-                  style={{
-                    background: `${item.color}20`,
-                    color: item.color,
-                    padding: "9px",
-                    borderRadius: "9px",
-                    flexShrink: 0,
-                  }}
-                >
-                  <Icon size={17} />
+                <div className="vx-performance-top">
+                  <span>
+                    <Icon
+                      size={13}
+                      style={{ display: "inline", marginRight: 7 }}
+                    />
+                    {item.name}
+                  </span>
+                  <strong>{item.value}%</strong>
                 </div>
 
-                <div style={{ minWidth: 0 }}>
-                  <p
-                    style={{
-                      color: "#f1eaff",
-                      fontSize: "12px",
-                      fontWeight: "bold",
-                      margin: "0 0 5px",
+                <div className="vx-performance-track">
+                  <motion.div
+                    className="vx-performance-fill"
+                    initial={{ width: 0 }}
+                    animate={{ width: `${item.value}%` }}
+                    transition={{
+                      duration: 1.5,
+                      delay: 0.8 + index * 0.2,
+                      ease: "easeOut",
                     }}
-                  >
-                    {item.title}
-                  </p>
-
-                  <p
-                    style={{
-                      color: "#a69ab9",
-                      fontSize: "10px",
-                      margin: 0,
-                      lineHeight: 1.5,
-                    }}
-                  >
-                    {item.description}
-                  </p>
-
-                  <p
-                    style={{
-                      color: "#75658d",
-                      fontSize: "9px",
-                      margin: "5px 0 0",
-                    }}
-                  >
-                    <Clock
-                      size={10}
-                      style={{ verticalAlign: "middle" }}
-                    />{" "}
-                    {item.time}
-                  </p>
+                  />
                 </div>
-              </div>
+              </motion.div>
             );
           })}
 
           <div
             style={{
-              border: "1px solid #51366c",
-              borderRadius: "9px",
-              padding: "10px",
-              textAlign: "center",
-              color: "#c4b5fd",
-              fontSize: "10px",
-              letterSpacing: "1px",
-              marginTop: "10px",
-            }}
-          >
-            SYSTEM STATUS: ONLINE
-          </div>
-        </div>
-      </div>
-
-      {/* BOTTOM SECTION */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "minmax(0,1.5fr) minmax(230px,1fr)",
-          gap: "20px",
-        }}
-      >
-        {/* REVENUE CHART */}
-        <div
-          style={{
-            background: "linear-gradient(145deg,#26123e,#1b0d30)",
-            border: "1px solid #43275d",
-            borderRadius: "17px",
-            padding: "22px",
-            minWidth: 0,
-          }}
-        >
-          <div
-            style={{
+              marginTop: 25,
+              padding: 13,
+              borderRadius: 11,
+              background: "rgba(139,92,246,.09)",
+              border: "1px solid rgba(139,92,246,.15)",
               display: "flex",
-              justifyContent: "space-between",
               alignItems: "center",
+              gap: 10,
             }}
           >
-            <div>
-              <h3 style={{ margin: 0, color: "white" }}>
-                Revenue Analytics
-              </h3>
-              <p
-                style={{
-                  color: "#a69ab9",
-                  fontSize: "11px",
-                  marginTop: "7px",
-                }}
-              >
-                Monthly revenue overview
-              </p>
-            </div>
-
-            <Wallet color="#34d399" size={22} />
+            <CheckCircle2 size={18} color="#34d399" />
+            <span style={{ fontSize: 11, color: "#b8aecb" }}>
+              Performance indicators are demo values.
+            </span>
           </div>
-
-          <div style={{ height: "190px", marginTop: "15px" }}>
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={revenueData}>
-                <CartesianGrid
-                  stroke="#ffffff12"
-                  strokeDasharray="4 5"
-                  vertical={false}
-                />
-                <XAxis
-                  dataKey="month"
-                  stroke="#a69ab9"
-                  tick={{ fill: "#a69ab9", fontSize: 10 }}
-                  axisLine={false}
-                  tickLine={false}
-                />
-                <YAxis hide />
-                <Tooltip
-                  contentStyle={{
-                    background: "#241237",
-                    border: "1px solid #7045a0",
-                    borderRadius: "10px",
-                  }}
-                />
-                <Bar
-                  dataKey="revenue"
-                  fill="#34d399"
-                  radius={[5, 5, 0, 0]}
-                />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-
-        {/* QUICK LAUNCH */}
-        <div
-          style={{
-            background: "linear-gradient(135deg,#32145b,#17102d)",
-            border: "1px solid #7045a0",
-            borderRadius: "17px",
-            padding: "23px",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-between",
-            minHeight: "220px",
-            boxShadow: "0 0 25px #7c3aed20",
-          }}
-        >
-          <div>
-            <div
-              style={{
-                width: "42px",
-                height: "42px",
-                borderRadius: "50%",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                background: "linear-gradient(135deg,#7c3aed,#22d3ee)",
-                boxShadow: "0 0 20px #8b5cf6aa",
-                marginBottom: "17px",
-              }}
-            >
-              <Sparkles size={22} color="white" />
-            </div>
-
-            <h3 style={{ color: "white", margin: "0 0 8px" }}>
-              VisionX Quick Launch
-            </h3>
-
-            <p
-              style={{
-                color: "#b8a9ca",
-                fontSize: "11px",
-                lineHeight: 1.7,
-              }}
-            >
-              Manage your projects and explore your workspace from one place.
-            </p>
-          </div>
-
-          <button
-            onClick={() => navigate("/projects")}
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              gap: "9px",
-              border: "none",
-              borderRadius: "25px",
-              padding: "12px",
-              color: "white",
-              fontWeight: "bold",
-              cursor: "pointer",
-              background: "linear-gradient(100deg,#7c3aed,#22d3ee)",
-              boxShadow: "0 0 18px #7c3aed55",
-            }}
-          >
-            <Zap size={16} />
-            Launch Workspace
-            <ArrowUpRight size={16} />
-          </button>
-        </div>
+        </motion.section>
       </div>
-
-      {/* RECENT PROJECTS */}
-      <div
-        style={{
-          background: "linear-gradient(145deg,#26123e,#1b0d30)",
-          border: "1px solid #43275d",
-          borderRadius: "17px",
-          padding: "22px",
-          marginTop: "22px",
-          overflowX: "auto",
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            marginBottom: "18px",
-          }}
-        >
-          <div>
-            <h3 style={{ margin: 0, color: "white" }}>
-              Recent Projects
-            </h3>
-            <p style={{ color: "#a69ab9", fontSize: "11px" }}>
-              Your latest workspace activity
-            </p>
-          </div>
-
-          <button
-            onClick={() => navigate("/projects")}
-            style={{
-              background: "#43275d",
-              color: "#d8b4fe",
-              border: "1px solid #7045a0",
-              borderRadius: "8px",
-              padding: "8px 12px",
-              cursor: "pointer",
-              fontSize: "11px",
-            }}
-          >
-            View All
-          </button>
-        </div>
-
-        <table
-          style={{
-            width: "100%",
-            minWidth: "450px",
-            borderCollapse: "collapse",
-            textAlign: "left",
-          }}
-        >
-          <thead>
-            <tr style={{ color: "#a69ab9", fontSize: "11px" }}>
-              <th style={{ padding: "13px" }}>PROJECT NAME</th>
-              <th style={{ padding: "13px" }}>STATUS</th>
-              <th style={{ padding: "13px" }}>PROGRESS</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            {recentProjects.length > 0 ? (
-              recentProjects.map((project) => (
-                <tr
-                  key={project.id}
-                  style={{
-                    borderTop: "1px solid #ffffff12",
-                    fontSize: "12px",
-                  }}
-                >
-                  <td style={{ padding: "15px", color: "#f1eaff" }}>
-                    <FolderKanban
-                      size={15}
-                      color="#a78bfa"
-                      style={{ verticalAlign: "middle", marginRight: "9px" }}
-                    />
-                    {project.name}
-                  </td>
-
-                  <td style={{ padding: "15px" }}>
-                    <span
-                      style={{
-                        color:
-                          project.status === "Completed"
-                            ? "#34d399"
-                            : project.status === "Pending"
-                            ? "#fbbf24"
-                            : "#38bdf8",
-                        background:
-                          project.status === "Completed"
-                            ? "#34d39918"
-                            : project.status === "Pending"
-                            ? "#fbbf2418"
-                            : "#38bdf818",
-                        padding: "6px 10px",
-                        borderRadius: "20px",
-                        fontSize: "10px",
-                      }}
-                    >
-                      {project.status}
-                    </span>
-                  </td>
-
-                  <td style={{ padding: "15px", color: "#d8b4fe" }}>
-                    {project.progress}%
-                    <div
-                      style={{
-                        width: "100px",
-                        height: "5px",
-                        background: "#ffffff18",
-                        borderRadius: "10px",
-                        marginTop: "7px",
-                      }}
-                    >
-                      <div
-                        style={{
-                          width: `${project.progress}%`,
-                          height: "5px",
-                          borderRadius: "10px",
-                          background: "linear-gradient(90deg,#7c3aed,#22d3ee)",
-                        }}
-                      />
-                    </div>
-                  </td>
-                </tr>
-              ))
-            ) : (
-              <tr>
-                <td
-                  colSpan={3}
-                  style={{
-                    padding: "25px",
-                    textAlign: "center",
-                    color: "#a69ab9",
-                  }}
-                >
-                  No projects yet. Create your first project!
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
-
-      <p
-        style={{
-          textAlign: "center",
-          color: "#75658d",
-          fontSize: "10px",
-          marginTop: "25px",
-        }}
-      >
-        VISIONX © 2026 · INTELLIGENT WORKSPACE
-      </p>
     </div>
   );
 }

@@ -1,9 +1,12 @@
 
+import type { ReactNode } from "react";
+import { motion } from "framer-motion";
+
 import Sidebar from "./Sidebar";
 import Navbar from "./Navbar";
 
 interface LayoutProps {
-  children: React.ReactNode;
+  children: ReactNode;
 }
 
 function Layout({ children }: LayoutProps) {
@@ -13,13 +16,15 @@ function Layout({ children }: LayoutProps) {
         display: "flex",
         minHeight: "100vh",
         width: "100%",
-        background: "#10051f",
+        background: "#0b0618",
         color: "#f8fafc",
         overflow: "hidden",
       }}
     >
+      {/* Sidebar */}
       <Sidebar />
 
+      {/* Main Section */}
       <div
         style={{
           flex: 1,
@@ -27,21 +32,35 @@ function Layout({ children }: LayoutProps) {
           minHeight: "100vh",
           display: "flex",
           flexDirection: "column",
-          background: "#10051f",
+          background:
+            "radial-gradient(circle at 80% 0%, rgba(109,40,217,0.12), transparent 35%), #0b0618",
         }}
       >
+        {/* Navbar */}
         <Navbar />
 
+        {/* Page Content */}
         <main
           style={{
             flex: 1,
             width: "100%",
             minWidth: 0,
-            background: "#10051f",
+            padding: "0",
             boxSizing: "border-box",
+            position: "relative",
           }}
         >
-          {children}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
+            style={{
+              width: "100%",
+              minHeight: "100%",
+            }}
+          >
+            {children}
+          </motion.div>
         </main>
       </div>
     </div>

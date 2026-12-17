@@ -1,5 +1,5 @@
 
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import {
   Upload,
   Image as ImageIcon,
@@ -7,46 +7,72 @@ import {
   Trash2,
   RefreshCw,
   ScanSearch,
+  CheckCircle,
+  AlertCircle,
 } from "lucide-react";
 
 function ImageAnalyzer() {
   const [image, setImage] = useState<string | null>(null);
   const [fileName, setFileName] = useState("");
   const [analyzed, setAnalyzed] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    return () => {
+      if (image?.startsWith("blob:")) {
+        URL.revokeObjectURL(image);
+      }
+    };
+  }, [image]);
 
   const handleImage = (file?: File) => {
     if (!file) return;
 
+    setError("");
+    setAnalyzed(false);
+
     if (!file.type.startsWith("image/")) {
-      alert("Please select a valid image!");
+      setError("Please select a valid image file.");
       return;
     }
 
     if (file.size > 5 * 1024 * 1024) {
-      alert("Image size should be below 5 MB.");
+      setError("Image size should be below 5 MB.");
       return;
     }
 
-    const reader = new FileReader();
+    const imageUrl = URL.createObjectURL(file);
 
-    reader.onload = () => {
-      setImage(reader.result as string);
-      setFileName(file.name);
-      setAnalyzed(false);
-    };
-
-    reader.readAsDataURL(file);
+    setImage(imageUrl);
+    setFileName(file.name);
   };
 
   const removeImage = () => {
     setImage(null);
     setFileName("");
     setAnalyzed(false);
+    setLoading(false);
+    setError("");
 
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }
+  };
+
+  const analyzeImage = () => {
+    if (!image) return;
+
+    setLoading(true);
+    setAnalyzed(false);
+
+    // Demo analysis only. Real AI requires backend API.
+    window.setTimeout(() => {
+      setLoading(false);
+      setAnalyzed(true);
+    }, 1200);
   };
 
   return (
@@ -71,9 +97,26 @@ function ImageAnalyzer() {
         </h1>
 
         <p style={{ color: "#a69ab9", fontSize: "13px" }}>
-          Upload and preview your images in one place.
+          Upload, preview and analyze your images.
         </p>
       </div>
+
+      {error && (
+        <div style={{
+          padding: "13px",
+          background: "#451b2b",
+          border: "1px solid #ef4444",
+          borderRadius: "10px",
+          marginBottom: "20px",
+          color: "#fecaca",
+          display: "flex",
+          alignItems: "center",
+          gap: "10px",
+        }}>
+          <AlertCircle size={18} />
+          {error}
+        </div>
+      )}
 
       <div style={{
         display: "grid",
@@ -81,20 +124,10 @@ function ImageAnalyzer() {
         gap: "22px",
       }}>
         {/* UPLOAD SECTION */}
-        <div style={{
-          background: "#1c1030",
-          border: "1px solid #43275d",
-          borderRadius: "18px",
-          padding: "25px",
-        }}>
-          <div style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "12px",
-            marginBottom: "20px",
-          }}>
+        <div style={cardStyle}>
+          <div style={headingStyle}>
             <Upload color="#a78bfa" size={22} />
-            <h3 style={{ margin: 0 }}>Upload Image</h3>
+            <h3>Upload Image</h3>
           </div>
 
           <div
@@ -123,10 +156,7 @@ function ImageAnalyzer() {
               or click to browse files
             </p>
 
-            <span style={{
-              color: "#38bdf8",
-              fontSize: "11px",
-            }}>
+            <span style={{ color: "#38bdf8", fontSize: "11px" }}>
               JPG, PNG, WEBP • Maximum 5 MB
             </span>
           </div>
@@ -136,43 +166,25 @@ function ImageAnalyzer() {
             type="file"
             accept="image/*"
             hidden
-            onChange={(e) => handleImage(e.target.files?.[0])}
+            onChange={(e) => {
+              handleImage(e.target.files?.[0]);
+              e.target.value = "";
+            }}
           />
 
           <button
             onClick={() => fileInputRef.current?.click()}
-            style={{
-              width: "100%",
-              marginTop: "20px",
-              padding: "13px",
-              border: "none",
-              borderRadius: "10px",
-              color: "white",
-              background: "linear-gradient(100deg,#7138d4,#22bce5)",
-              fontWeight: "bold",
-              cursor: "pointer",
-            }}
+            style={primaryButton}
           >
-            <Upload size={16} style={{ verticalAlign: "middle", marginRight: "8px" }} />
-            Choose Image
+            <Upload size={16} /> Choose Image
           </button>
         </div>
 
         {/* PREVIEW SECTION */}
-        <div style={{
-          background: "#1c1030",
-          border: "1px solid #43275d",
-          borderRadius: "18px",
-          padding: "25px",
-        }}>
-          <div style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "12px",
-            marginBottom: "20px",
-          }}>
+        <div style={cardStyle}>
+          <div style={headingStyle}>
             <ImageIcon color="#38bdf8" size={22} />
-            <h3 style={{ margin: 0 }}>Image Preview</h3>
+            <h3>Image Preview</h3>
           </div>
 
           <div style={{
@@ -242,50 +254,59 @@ function ImageAnalyzer() {
           background: "linear-gradient(120deg,#28163d,#172c43)",
           border: "1px solid #65408a",
         }}>
-          <div style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "12px",
-          }}>
+          <div style={headingStyle}>
             <Sparkles color="#a78bfa" size={25} />
-            <h3 style={{ margin: 0 }}>Image Analysis</h3>
+            <h3>Image Analysis</h3>
           </div>
 
           <p style={{ color: "#c4b5fd", fontSize: "13px" }}>
-            Your image is ready for the demo analysis.
+            Your image is ready for analysis.
           </p>
 
           <button
-            onClick={() => setAnalyzed(true)}
+            onClick={analyzeImage}
+            disabled={loading}
             style={{
-              padding: "12px 22px",
-              border: "none",
-              borderRadius: "10px",
-              color: "white",
-              background: "linear-gradient(100deg,#7138d4,#22bce5)",
-              cursor: "pointer",
-              fontWeight: "bold",
+              ...primaryButton,
+              width: "auto",
+              opacity: loading ? 0.7 : 1,
+              cursor: loading ? "not-allowed" : "pointer",
             }}
           >
-            <Sparkles size={16} style={{ verticalAlign: "middle", marginRight: "8px" }} />
-            Analyze Image
+            <Sparkles size={16} />
+            {loading ? "Analyzing..." : "Analyze Image"}
           </button>
+
+          {loading && (
+            <p style={{ color: "#a78bfa", marginTop: "15px" }}>
+              Please wait... Processing your image.
+            </p>
+          )}
 
           {analyzed && (
             <div style={{
               marginTop: "18px",
-              padding: "15px",
+              padding: "18px",
               borderRadius: "12px",
               background: "#10051f",
               color: "#d8c8e9",
               fontSize: "13px",
             }}>
-              <strong style={{ color: "#34d399" }}>
-                Demo Preview Successful!
-              </strong>
+              <h3 style={{
+                color: "#34d399",
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+              }}>
+                <CheckCircle size={19} />
+                Upload Successful!
+              </h3>
+
+              <p><strong>File:</strong> {fileName}</p>
+
               <p>
                 Image uploaded and previewed successfully.
-                Real AI image recognition is not connected in this frontend-only project.
+                Real AI image recognition is not connected yet.
               </p>
             </div>
           )}
@@ -294,6 +315,36 @@ function ImageAnalyzer() {
     </div>
   );
 }
+
+const cardStyle: React.CSSProperties = {
+  background: "#1c1030",
+  border: "1px solid #43275d",
+  borderRadius: "18px",
+  padding: "25px",
+};
+
+const headingStyle: React.CSSProperties = {
+  display: "flex",
+  alignItems: "center",
+  gap: "12px",
+  marginBottom: "20px",
+};
+
+const primaryButton: React.CSSProperties = {
+  width: "100%",
+  marginTop: "20px",
+  padding: "13px",
+  border: "none",
+  borderRadius: "10px",
+  color: "white",
+  background: "linear-gradient(100deg,#7138d4,#22bce5)",
+  fontWeight: "bold",
+  cursor: "pointer",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  gap: "8px",
+};
 
 const secondaryButton: React.CSSProperties = {
   flex: 1,
