@@ -17,6 +17,7 @@ import {
   ChevronRight,
   Zap,
   BrainCircuit,
+  History,
 } from "lucide-react";
 
 const menuItems = [
@@ -35,6 +36,7 @@ const menuItems = [
       { name: "Image Analyzer", path: "/image-analyzer", icon: Image },
       { name: "Video Analyzer", path: "/video-analyzer", icon: Video },
       { name: "AI Assistant", path: "/ai-chat", icon: MessageSquare },
+      { name: "Analysis History", path: "/analysis-history", icon: History },
     ],
   },
   {

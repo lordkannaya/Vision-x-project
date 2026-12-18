@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { Bot, Send, User, Sparkles } from "lucide-react";
 
 interface Message {
@@ -8,64 +8,142 @@ interface Message {
   sender: "user" | "ai";
 }
 
+interface AnalysisHistory {
+  id: string;
+  type: "AI Chat";
+  fileName: string;
+  status: string;
+  createdAt: string;
+}
+
+const HISTORY_KEY = "visionx-analysis-history";
+const CHAT_KEY = "visionx-ai-chat-messages";
+
+const welcomeMessage: Message = {
+  id: 1,
+  text: "Hello! Welcome to VisionX AI. How can I help you today?",
+  sender: "ai",
+};
+
+// Load saved chat messages
+function getSavedMessages(): Message[] {
+  try {
+    const saved = localStorage.getItem(CHAT_KEY);
+
+    if (saved) {
+      const parsed = JSON.parse(saved);
+
+      if (
+        Array.isArray(parsed) &&
+        parsed.every(
+          (item) =>
+            typeof item.id === "number" &&
+            typeof item.text === "string" &&
+            ["user", "ai"].includes(item.sender)
+        )
+      ) {
+        return parsed;
+      }
+    }
+  } catch (error) {
+    console.error("Unable to load chat history:", error);
+  }
+
+  return [welcomeMessage];
+}
+
+// Save user message to shared Analysis History
+function saveChatHistory(text: string): boolean {
+  try {
+    const saved = localStorage.getItem(HISTORY_KEY);
+    const parsed = saved ? JSON.parse(saved) : [];
+
+    const existingHistory: AnalysisHistory[] = Array.isArray(parsed)
+      ? parsed.filter(
+          (item) =>
+            item &&
+            typeof item.id === "string" &&
+            ["Image", "Video", "AI Chat"].includes(item.type) &&
+            typeof item.fileName === "string" &&
+            typeof item.createdAt === "string"
+        )
+      : [];
+
+    const newRecord: AnalysisHistory = {
+      id: `chat-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      type: "AI Chat",
+      fileName: text.length > 80
+        ? `${text.substring(0, 80)}...`
+        : text,
+      status: "Message sent (Demo)",
+      createdAt: new Date().toISOString(),
+    };
+
+    localStorage.setItem(
+      HISTORY_KEY,
+      JSON.stringify([newRecord, ...existingHistory])
+    );
+
+    // Notify AnalysisHistory and Dashboard components
+    window.dispatchEvent(new Event("visionx-history-updated"));
+
+    return true;
+  } catch (error) {
+    console.error("Unable to save chat history:", error);
+    return false;
+  }
+}
+
 function AIChat() {
   const [message, setMessage] = useState("");
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      id: 1,
-      text: "Hello! Welcome to VisionX AI. How can I help you today?",
-      sender: "ai",
-    },
-  ]);
+  const [messages, setMessages] = useState<Message[]>(getSavedMessages);
 
+  // Save conversation messages whenever chat changes
+  useEffect(() => {
+    try {
+      localStorage.setItem(CHAT_KEY, JSON.stringify(messages));
+    } catch (error) {
+      console.error("Unable to save conversation:", error);
+    }
+  }, [messages]);
+
+  // Send message
   const handleSend = () => {
-    if (!message.trim()) return;
+    const trimmedMessage = message.trim();
+
+    if (!trimmedMessage) return;
 
     const newMessage: Message = {
       id: Date.now(),
-      text: message,
+      text: trimmedMessage,
       sender: "user",
     };
 
+    // Update chat conversation
     setMessages((previous) => [...previous, newMessage]);
+
+    // Save to shared analysis history
+    saveChatHistory(trimmedMessage);
+
+    // Clear input
     setMessage("");
   };
 
   return (
-    <div style={{
-      minHeight: "100vh",
-      padding: "30px",
-      background: "#10051f",
-      color: "white",
-      display: "flex",
-      flexDirection: "column",
-    }}>
-      <h1 style={{ fontSize: "28px", marginBottom: "8px" }}>
-        AI Assistant
-      </h1>
+    <div style={styles.container}>
+      <h1 style={styles.heading}>AI Assistant</h1>
 
-      <p style={{ color: "#a99bbd", marginBottom: "25px" }}>
+      <p style={styles.subtitle}>
         Chat with VisionX AI Assistant
       </p>
 
-      <div style={{
-        flex: 1,
-        minHeight: "400px",
-        background: "#1b1030",
-        border: "1px solid #35234f",
-        borderRadius: "16px",
-        padding: "25px",
-        display: "flex",
-        flexDirection: "column",
-        gap: "20px",
-      }}>
+      {/* CHAT MESSAGES */}
+      <div style={styles.chatBox}>
         {messages.map((item) => (
           <div
             key={item.id}
             style={{
-              display: "flex",
-              alignItems: "flex-start",
-              gap: "12px",
+              ...styles.messageRow,
               justifyContent:
                 item.sender === "user" ? "flex-end" : "flex-start",
             }}
@@ -74,14 +152,13 @@ function AIChat() {
               <Bot color="#a78bfa" size={25} />
             )}
 
-            <div style={{
-              maxWidth: "70%",
-              padding: "14px 18px",
-              borderRadius: "12px",
-              background:
-                item.sender === "user" ? "#6d28d9" : "#302044",
-              lineHeight: 1.6,
-            }}>
+            <div
+              style={{
+                ...styles.messageBubble,
+                background:
+                  item.sender === "user" ? "#6d28d9" : "#302044",
+              }}
+            >
               {item.text}
             </div>
 
@@ -92,45 +169,27 @@ function AIChat() {
         ))}
       </div>
 
-      <div style={{
-        display: "flex",
-        gap: "12px",
-        marginTop: "20px",
-        background: "#1b1030",
-        padding: "12px",
-        borderRadius: "14px",
-        border: "1px solid #35234f",
-      }}>
+      {/* MESSAGE INPUT */}
+      <div style={styles.inputContainer}>
         <input
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           onKeyDown={(e) => {
-            if (e.key === "Enter") handleSend();
+            if (e.key === "Enter") {
+              handleSend();
+            }
           }}
           placeholder="Ask anything..."
-          style={{
-            flex: 1,
-            background: "transparent",
-            border: "none",
-            outline: "none",
-            color: "white",
-            fontSize: "15px",
-            padding: "10px",
-          }}
+          style={styles.input}
         />
 
         <button
           onClick={handleSend}
+          disabled={!message.trim()}
           style={{
-            background: "#7c3aed",
-            color: "white",
-            border: "none",
-            borderRadius: "10px",
-            padding: "12px 20px",
-            cursor: "pointer",
-            display: "flex",
-            alignItems: "center",
-            gap: "8px",
+            ...styles.sendButton,
+            opacity: message.trim() ? 1 : 0.5,
+            cursor: message.trim() ? "pointer" : "not-allowed",
           }}
         >
           <Send size={17} />
@@ -138,17 +197,100 @@ function AIChat() {
         </button>
       </div>
 
-      <p style={{
-        color: "#88799c",
-        fontSize: "12px",
-        textAlign: "center",
-        marginTop: "12px",
-      }}>
+      <p style={styles.footer}>
         <Sparkles size={12} style={{ display: "inline" }} /> VisionX AI Chat
         — Demo interface. Backend AI connection pending.
       </p>
     </div>
   );
 }
+
+const styles: Record<string, CSSProperties> = {
+  container: {
+    minHeight: "100vh",
+    padding: "30px",
+    background: "#10051f",
+    color: "white",
+    display: "flex",
+    flexDirection: "column",
+  },
+
+  heading: {
+    fontSize: "28px",
+    marginBottom: "8px",
+  },
+
+  subtitle: {
+    color: "#a99bbd",
+    marginBottom: "25px",
+  },
+
+  chatBox: {
+    flex: 1,
+    minHeight: "400px",
+    background: "#1b1030",
+    border: "1px solid #35234f",
+    borderRadius: "16px",
+    padding: "25px",
+    display: "flex",
+    flexDirection: "column",
+    gap: "20px",
+    overflowY: "auto",
+  },
+
+  messageRow: {
+    display: "flex",
+    alignItems: "flex-start",
+    gap: "12px",
+  },
+
+  messageBubble: {
+    maxWidth: "70%",
+    padding: "14px 18px",
+    borderRadius: "12px",
+    lineHeight: 1.6,
+    wordBreak: "break-word",
+    whiteSpace: "pre-wrap",
+  },
+
+  inputContainer: {
+    display: "flex",
+    gap: "12px",
+    marginTop: "20px",
+    background: "#1b1030",
+    padding: "12px",
+    borderRadius: "14px",
+    border: "1px solid #35234f",
+  },
+
+  input: {
+    flex: 1,
+    minWidth: 0,
+    background: "transparent",
+    border: "none",
+    outline: "none",
+    color: "white",
+    fontSize: "15px",
+    padding: "10px",
+  },
+
+  sendButton: {
+    background: "#7c3aed",
+    color: "white",
+    border: "none",
+    borderRadius: "10px",
+    padding: "12px 20px",
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+  },
+
+  footer: {
+    color: "#88799c",
+    fontSize: "12px",
+    textAlign: "center",
+    marginTop: "12px",
+  },
+};
 
 export default AIChat;

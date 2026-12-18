@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { motion } from "framer-motion";
 import {
   FolderKanban,
@@ -8,7 +8,7 @@ import {
   TrendingUp,
   ArrowUpRight,
   Activity,
-  Image,
+  Image as ImageIcon,
   Video,
   MessageSquare,
   Plus,
@@ -30,12 +30,24 @@ import {
 } from "recharts";
 import { useNavigate } from "react-router-dom";
 
+// -------------------- INTERFACES --------------------
+
 interface Project {
   id: number;
   name: string;
   status: string;
   progress: number;
 }
+
+interface AnalysisHistory {
+  id: string;
+  type: "Image" | "Video" | "AI Chat";
+  fileName: string;
+  status: string;
+  createdAt: string;
+}
+
+// -------------------- CHART DATA --------------------
 
 const growthData = [
   { month: "Jan", users: 400, analyses: 250 },
@@ -52,42 +64,13 @@ const growthData = [
   { month: "Dec", users: 1350, analyses: 1050 },
 ];
 
-const activities = [
-  {
-    title: "Image analysis completed",
-    description: "AI Image Analyzer processed an image",
-    time: "2 minutes ago",
-    icon: Image,
-    color: "#a78bfa",
-  },
-  {
-    title: "New project created",
-    description: "A new project was added",
-    time: "15 minutes ago",
-    icon: FolderKanban,
-    color: "#22d3ee",
-  },
-  {
-    title: "Video analysis completed",
-    description: "Video Analyzer finished processing",
-    time: "1 hour ago",
-    icon: Video,
-    color: "#f472b6",
-  },
-  {
-    title: "AI Assistant activated",
-    description: "New conversation started",
-    time: "2 hours ago",
-    icon: MessageSquare,
-    color: "#34d399",
-  },
-];
+// -------------------- QUICK ACTIONS --------------------
 
 const quickActions = [
   {
     title: "Image Analyzer",
     description: "Analyze images with AI",
-    icon: Image,
+    icon: ImageIcon,
     color: "#a78bfa",
     path: "/image-analyzer",
   },
@@ -119,6 +102,40 @@ const cardVariants = {
   visible: { opacity: 1, y: 0 },
 };
 
+// -------------------- HELPER FUNCTIONS --------------------
+
+function formatTimeAgo(dateString: string): string {
+  const date = new Date(dateString);
+  const timestamp = date.getTime();
+
+  if (Number.isNaN(timestamp)) return "Recently";
+
+  const seconds = Math.max(
+    0,
+    Math.floor((Date.now() - timestamp) / 1000)
+  );
+
+  if (seconds < 60) return "Just now";
+
+  const minutes = Math.floor(seconds / 60);
+
+  if (minutes < 60) {
+    return `${minutes} minutes ago`;
+  }
+
+  const hours = Math.floor(minutes / 60);
+
+  if (hours < 24) {
+    return `${hours} hours ago`;
+  }
+
+  const days = Math.floor(hours / 24);
+
+  return `${days} days ago`;
+}
+
+// -------------------- ANIMATED COUNTER --------------------
+
 function AnimatedCounter({
   value,
   suffix = "",
@@ -136,7 +153,10 @@ function AnimatedCounter({
 
     const timer = window.setInterval(() => {
       frame++;
-      setCount(Math.min(Math.round(increment * frame), value));
+
+      setCount(
+        Math.min(Math.round(increment * frame), value)
+      );
 
       if (frame >= totalFrames) {
         window.clearInterval(timer);
@@ -154,29 +174,110 @@ function AnimatedCounter({
   );
 }
 
+// -------------------- DASHBOARD --------------------
+
 function Dashboard() {
   const navigate = useNavigate();
 
   const [projects, setProjects] = useState<Project[]>([]);
+  const [history, setHistory] = useState<AnalysisHistory[]>([]);
   const [period, setPeriod] = useState("12 Months");
 
+  // -------------------- LOAD LOCAL STORAGE DATA --------------------
+
   useEffect(() => {
-    const loadProjects = () => {
+    const loadDashboardData = () => {
       try {
-        const saved = localStorage.getItem("visionx-projects");
-        setProjects(saved ? JSON.parse(saved) : []);
-      } catch {
+        const savedProjects = localStorage.getItem(
+          "visionx-projects"
+        );
+
+        const savedHistory = localStorage.getItem(
+          "visionx-analysis-history"
+        );
+
+        const parsedProjects = savedProjects
+          ? JSON.parse(savedProjects)
+          : [];
+
+        const parsedHistory = savedHistory
+          ? JSON.parse(savedHistory)
+          : [];
+
+        setProjects(
+          Array.isArray(parsedProjects)
+            ? parsedProjects
+            : []
+        );
+
+        setHistory(
+          Array.isArray(parsedHistory)
+            ? parsedHistory
+            : []
+        );
+      } catch (error) {
+        console.error(
+          "Dashboard data loading failed:",
+          error
+        );
+
         setProjects([]);
+        setHistory([]);
       }
     };
 
-    loadProjects();
-    window.addEventListener("storage", loadProjects);
+    // Initial load
+    loadDashboardData();
+
+    // Other browser tabs
+    window.addEventListener("storage", loadDashboardData);
+
+    // Same-tab history changes
+    window.addEventListener(
+      "visionx-history-updated",
+      loadDashboardData
+    );
 
     return () => {
-      window.removeEventListener("storage", loadProjects);
+      window.removeEventListener(
+        "storage",
+        loadDashboardData
+      );
+
+      window.removeEventListener(
+        "visionx-history-updated",
+        loadDashboardData
+      );
     };
   }, []);
+
+  // -------------------- ANALYSIS COUNTS --------------------
+
+  const imageCount = history.filter(
+    (item) => item.type === "Image"
+  ).length;
+
+  const videoCount = history.filter(
+    (item) => item.type === "Video"
+  ).length;
+
+  const chatCount = history.filter(
+    (item) => item.type === "AI Chat"
+  ).length;
+
+  const totalAnalyses = imageCount + videoCount;
+
+  // -------------------- RECENT HISTORY --------------------
+
+  const recentHistory = [...history]
+    .sort(
+      (a, b) =>
+        new Date(b.createdAt).getTime() -
+        new Date(a.createdAt).getTime()
+    )
+    .slice(0, 4);
+
+  // -------------------- CHART FILTER --------------------
 
   const filteredData =
     period === "7 Days"
@@ -185,15 +286,17 @@ function Dashboard() {
         ? growthData.slice(-4)
         : growthData;
 
+  // -------------------- DASHBOARD STATS --------------------
+
   const stats = [
     {
       title: "Total Projects",
-      value: projects.length || 24,
+      value: projects.length,
       suffix: "",
-      change: "+12.5%",
+      change: "Live",
       icon: FolderKanban,
       color: "#a78bfa",
-      description: "Compared to last month",
+      description: "Projects saved in your workspace",
     },
     {
       title: "Active Users",
@@ -202,16 +305,16 @@ function Dashboard() {
       change: "+8.2%",
       icon: Users,
       color: "#22d3ee",
-      description: "Compared to last month",
+      description: "Demo statistics",
     },
     {
       title: "AI Analyses",
-      value: 856,
+      value: totalAnalyses,
       suffix: "",
-      change: "+18.7%",
+      change: "Live",
       icon: BrainCircuit,
       color: "#f472b6",
-      description: "Compared to last month",
+      description: `Image: ${imageCount} | Video: ${videoCount} | Chat: ${chatCount}`,
     },
     {
       title: "Success Rate",
@@ -220,15 +323,44 @@ function Dashboard() {
       change: "+2.4%",
       icon: TrendingUp,
       color: "#34d399",
-      description: "Compared to last month",
+      description: "Demo statistics",
     },
   ];
 
   const recentProjects = projects.slice(0, 4);
 
+  // -------------------- ACTIVITY ICON --------------------
+
+  const getActivityDetails = (type: AnalysisHistory["type"]) => {
+    if (type === "Image") {
+      return {
+        icon: ImageIcon,
+        color: "#a78bfa",
+        title: "Image analysis completed",
+      };
+    }
+
+    if (type === "Video") {
+      return {
+        icon: Video,
+        color: "#22d3ee",
+        title: "Video analysis completed",
+      };
+    }
+
+    return {
+      icon: MessageSquare,
+      color: "#f472b6",
+      title: "AI Chat Message",
+    };
+  };
+
+  // -------------------- UI --------------------
+
   return (
     <div className="vx-dashboard">
       <style>{`
+
         .vx-dashboard {
           position: relative;
           min-height: 100vh;
@@ -271,22 +403,41 @@ function Dashboard() {
         }
 
         @keyframes vxFloat {
-          0% { transform: translate(0, 0) scale(1); }
-          100% { transform: translate(65px, 45px) scale(1.25); }
+          0% {
+            transform: translate(0, 0) scale(1);
+          }
+
+          100% {
+            transform: translate(65px, 45px) scale(1.25);
+          }
         }
 
         @keyframes vxPulse {
-          0%, 100% { opacity: .55; transform: scale(.9); }
-          50% { opacity: 1; transform: scale(1.15); }
+          0%, 100% {
+            opacity: .55;
+            transform: scale(.9);
+          }
+
+          50% {
+            opacity: 1;
+            transform: scale(1.15);
+          }
         }
 
         @keyframes vxGlow {
-          0%, 100% { box-shadow: 0 0 12px rgba(139,92,246,.08); }
-          50% { box-shadow: 0 0 25px rgba(139,92,246,.22); }
+          0%, 100% {
+            box-shadow: 0 0 12px rgba(139,92,246,.08);
+          }
+
+          50% {
+            box-shadow: 0 0 25px rgba(139,92,246,.22);
+          }
         }
 
         @keyframes vxProgress {
-          from { width: 0; }
+          from {
+            width: 0;
+          }
         }
 
         .vx-header {
@@ -357,9 +508,17 @@ function Dashboard() {
           animation: vxGlow 5s ease-in-out infinite;
         }
 
-        .vx-stat-card:nth-child(2) { animation-delay: .6s; }
-        .vx-stat-card:nth-child(3) { animation-delay: 1.2s; }
-        .vx-stat-card:nth-child(4) { animation-delay: 1.8s; }
+        .vx-stat-card:nth-child(2) {
+          animation-delay: .6s;
+        }
+
+        .vx-stat-card:nth-child(3) {
+          animation-delay: 1.2s;
+        }
+
+        .vx-stat-card:nth-child(4) {
+          animation-delay: 1.8s;
+        }
 
         .vx-stat-card::after {
           content: "";
@@ -425,6 +584,7 @@ function Dashboard() {
           font-size: 11px;
           color: #777088;
           margin-top: 13px;
+          overflow-wrap: anywhere;
         }
 
         .vx-main-grid {
@@ -540,6 +700,7 @@ function Dashboard() {
           display: flex;
           gap: 12px;
           align-items: flex-start;
+          min-width: 0;
         }
 
         .vx-activity-icon {
@@ -741,25 +902,61 @@ function Dashboard() {
         }
 
         @media (max-width: 1100px) {
-          .vx-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-          .vx-quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-          .vx-main-grid { grid-template-columns: 1fr; }
+          .vx-stats-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+
+          .vx-quick-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+
+          .vx-main-grid {
+            grid-template-columns: 1fr;
+          }
         }
 
         @media (max-width: 700px) {
-          .vx-dashboard { padding: 18px 13px; }
-          .vx-bottom-grid { grid-template-columns: 1fr; }
-          .vx-stat-card { padding: 16px; }
-          .vx-stat-value { font-size: 25px; }
-          .vx-panel { padding: 16px; }
+          .vx-dashboard {
+            padding: 18px 13px;
+          }
+
+          .vx-bottom-grid {
+            grid-template-columns: 1fr;
+          }
+
+          .vx-stat-card {
+            padding: 16px;
+          }
+
+          .vx-stat-value {
+            font-size: 25px;
+          }
+
+          .vx-panel {
+            padding: 16px;
+          }
         }
 
         @media (max-width: 430px) {
-          .vx-stats-grid { gap: 10px; }
-          .vx-quick-grid { grid-template-columns: 1fr; }
-          .vx-stat-title { font-size: 11px; }
-          .vx-stat-description { font-size: 10px; }
-          .vx-heading p { font-size: 12px; }
+          .vx-stats-grid {
+            gap: 10px;
+          }
+
+          .vx-quick-grid {
+            grid-template-columns: 1fr;
+          }
+
+          .vx-stat-title {
+            font-size: 11px;
+          }
+
+          .vx-stat-description {
+            font-size: 10px;
+          }
+
+          .vx-heading p {
+            font-size: 12px;
+          }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -770,7 +967,10 @@ function Dashboard() {
             transition: none !important;
           }
         }
+
       `}</style>
+
+      {/* HEADER */}
 
       <motion.div
         className="vx-header"
@@ -780,9 +980,15 @@ function Dashboard() {
       >
         <div className="vx-heading">
           <h1>
-            Welcome to <span className="vx-gradient-text">VisionX</span>
+            Welcome to{" "}
+            <span className="vx-gradient-text">
+              VisionX
+            </span>
           </h1>
-          <p>Your intelligent AI workspace. Here's what's happening today.</p>
+
+          <p>
+            Your intelligent AI workspace. Here's what's happening today.
+          </p>
         </div>
 
         <motion.button
@@ -796,12 +1002,18 @@ function Dashboard() {
         </motion.button>
       </motion.div>
 
+      {/* STATISTICS */}
+
       <motion.div
         className="vx-stats-grid"
         initial="hidden"
         animate="visible"
         variants={{
-          visible: { transition: { staggerChildren: 0.12 } },
+          visible: {
+            transition: {
+              staggerChildren: 0.12,
+            },
+          },
         }}
       >
         {stats.map((stat) => {
@@ -811,7 +1023,9 @@ function Dashboard() {
             <motion.div
               key={stat.title}
               className="vx-stat-card"
-              style={{ "--accent": stat.color } as React.CSSProperties}
+              style={
+                { "--accent": stat.color } as CSSProperties
+              }
               variants={cardVariants}
               transition={{ duration: 0.5 }}
               whileHover={{ y: -7, scale: 1.02 }}
@@ -820,6 +1034,7 @@ function Dashboard() {
                 <div className="vx-stat-icon">
                   <Icon size={21} />
                 </div>
+
                 <span className="vx-change">
                   <TrendingUp size={13} />
                   {stat.change}
@@ -827,10 +1042,16 @@ function Dashboard() {
               </div>
 
               <div className="vx-stat-value">
-                <AnimatedCounter value={stat.value} suffix={stat.suffix} />
+                <AnimatedCounter
+                  value={stat.value}
+                  suffix={stat.suffix}
+                />
               </div>
 
-              <div className="vx-stat-title">{stat.title}</div>
+              <div className="vx-stat-title">
+                {stat.title}
+              </div>
+
               <div className="vx-stat-description">
                 {stat.description}
               </div>
@@ -839,7 +1060,12 @@ function Dashboard() {
         })}
       </motion.div>
 
+      {/* CHART + NEURAL ACTIVITY */}
+
       <div className="vx-main-grid">
+
+        {/* PERFORMANCE CHART */}
+
         <motion.section
           className="vx-panel"
           variants={cardVariants}
@@ -849,7 +1075,10 @@ function Dashboard() {
         >
           <div className="vx-panel-header">
             <div>
-              <h2 className="vx-panel-title">Performance Overview</h2>
+              <h2 className="vx-panel-title">
+                Performance Overview
+              </h2>
+
               <div className="vx-panel-subtitle">
                 AI activity and user growth
               </div>
@@ -870,14 +1099,44 @@ function Dashboard() {
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={filteredData}>
                 <defs>
-                  <linearGradient id="usersGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#a78bfa" stopOpacity={0.35} />
-                    <stop offset="95%" stopColor="#a78bfa" stopOpacity={0} />
+                  <linearGradient
+                    id="usersGradient"
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="1"
+                  >
+                    <stop
+                      offset="5%"
+                      stopColor="#a78bfa"
+                      stopOpacity={0.35}
+                    />
+
+                    <stop
+                      offset="95%"
+                      stopColor="#a78bfa"
+                      stopOpacity={0}
+                    />
                   </linearGradient>
 
-                  <linearGradient id="analysisGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#22d3ee" stopOpacity={0.3} />
-                    <stop offset="95%" stopColor="#22d3ee" stopOpacity={0} />
+                  <linearGradient
+                    id="analysisGradient"
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="1"
+                  >
+                    <stop
+                      offset="5%"
+                      stopColor="#22d3ee"
+                      stopOpacity={0.3}
+                    />
+
+                    <stop
+                      offset="95%"
+                      stopColor="#22d3ee"
+                      stopOpacity={0}
+                    />
                   </linearGradient>
                 </defs>
 
@@ -934,15 +1193,24 @@ function Dashboard() {
 
           <div className="vx-chart-legend">
             <div className="vx-legend-item">
-              <span className="vx-legend-dot" style={{ background: "#a78bfa" }} />
+              <span
+                className="vx-legend-dot"
+                style={{ background: "#a78bfa" }}
+              />
               Active Users
             </div>
+
             <div className="vx-legend-item">
-              <span className="vx-legend-dot" style={{ background: "#22d3ee" }} />
+              <span
+                className="vx-legend-dot"
+                style={{ background: "#22d3ee" }}
+              />
               AI Analyses
             </div>
           </div>
         </motion.section>
+
+        {/* NEURAL ACTIVITY */}
 
         <motion.section
           className="vx-panel"
@@ -952,9 +1220,15 @@ function Dashboard() {
         >
           <div className="vx-panel-header">
             <div>
-              <h2 className="vx-panel-title">Neural Activity</h2>
-              <div className="vx-panel-subtitle">Live system updates</div>
+              <h2 className="vx-panel-title">
+                Neural Activity
+              </h2>
+
+              <div className="vx-panel-subtitle">
+                Your recent analysis history
+              </div>
             </div>
+
             <Activity color="#34d399" size={21} />
           </div>
 
@@ -965,38 +1239,73 @@ function Dashboard() {
           </div>
 
           <div className="vx-activity-list">
-            {activities.map((activity, index) => {
-              const Icon = activity.icon;
+            {recentHistory.length > 0 ? (
+              recentHistory.map((item, index) => {
+                const details = getActivityDetails(item.type);
+                const Icon = details.icon;
 
-              return (
-                <motion.div
-                  className="vx-activity-item"
-                  key={activity.title}
-                  initial={{ opacity: 0, x: 15 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.5 + index * 0.15 }}
-                >
-                  <div
-                    className="vx-activity-icon"
-                    style={{ color: activity.color }}
+                return (
+                  <motion.div
+                    className="vx-activity-item"
+                    key={item.id}
+                    initial={{ opacity: 0, x: 15 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{
+                      delay: 0.5 + index * 0.15,
+                    }}
                   >
-                    <Icon size={17} />
-                  </div>
+                    <div
+                      className="vx-activity-icon"
+                      style={{ color: details.color }}
+                    >
+                      <Icon size={17} />
+                    </div>
 
-                  <div>
-                    <strong>{activity.title}</strong>
-                    <p>{activity.description}</p>
-                    <small>
-                      <Clock size={10} style={{ display: "inline", marginRight: 4 }} />
-                      {activity.time}
-                    </small>
-                  </div>
-                </motion.div>
-              );
-            })}
+                    <div style={{ minWidth: 0 }}>
+                      <strong>{details.title}</strong>
+
+                      <p
+                        style={{
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                          whiteSpace: "nowrap",
+                          maxWidth: "220px",
+                        }}
+                      >
+                        {item.fileName}
+                      </p>
+
+                      <small>
+                        <Clock
+                          size={10}
+                          style={{
+                            display: "inline",
+                            marginRight: 4,
+                          }}
+                        />
+
+                        {formatTimeAgo(item.createdAt)}
+                      </small>
+                    </div>
+                  </motion.div>
+                );
+              })
+            ) : (
+              <div className="vx-empty">
+                <Activity size={30} />
+
+                <div>No recent activity yet.</div>
+
+                <p>
+                  Your image, video and chat history will appear here.
+                </p>
+              </div>
+            )}
           </div>
         </motion.section>
       </div>
+
+      {/* QUICK LAUNCH */}
 
       <motion.section
         initial={{ opacity: 0, y: 20 }}
@@ -1005,11 +1314,15 @@ function Dashboard() {
       >
         <div className="vx-panel-header">
           <div>
-            <h2 className="vx-panel-title">Quick Launch</h2>
+            <h2 className="vx-panel-title">
+              Quick Launch
+            </h2>
+
             <div className="vx-panel-subtitle">
               Jump into your favorite AI tools
             </div>
           </div>
+
           <Sparkles size={20} color="#a78bfa" />
         </div>
 
@@ -1021,11 +1334,15 @@ function Dashboard() {
               <motion.button
                 key={action.title}
                 className="vx-quick-card"
-                style={{ "--accent": action.color } as React.CSSProperties}
+                style={
+                  { "--accent": action.color } as CSSProperties
+                }
                 onClick={() => navigate(action.path)}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.45 + index * 0.12 }}
+                transition={{
+                  delay: 0.45 + index * 0.12,
+                }}
                 whileHover={{ y: -7, scale: 1.02 }}
                 whileTap={{ scale: 0.97 }}
               >
@@ -1035,6 +1352,7 @@ function Dashboard() {
 
                 <div style={{ flex: 1 }}>
                   <strong>{action.title}</strong>
+
                   <p>{action.description}</p>
                 </div>
 
@@ -1045,7 +1363,12 @@ function Dashboard() {
         </div>
       </motion.section>
 
+      {/* RECENT PROJECTS + SYSTEM PERFORMANCE */}
+
       <div className="vx-bottom-grid">
+
+        {/* RECENT PROJECTS */}
+
         <motion.section
           className="vx-panel"
           initial={{ opacity: 0, y: 25 }}
@@ -1054,7 +1377,10 @@ function Dashboard() {
         >
           <div className="vx-panel-header">
             <div>
-              <h2 className="vx-panel-title">Recent Projects</h2>
+              <h2 className="vx-panel-title">
+                Recent Projects
+              </h2>
+
               <div className="vx-panel-subtitle">
                 Your latest workspace activity
               </div>
@@ -1081,7 +1407,9 @@ function Dashboard() {
                 key={project.id}
                 initial={{ opacity: 0, x: -15 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.6 + index * 0.12 }}
+                transition={{
+                  delay: 0.6 + index * 0.12,
+                }}
               >
                 <div className="vx-project-icon">
                   <FolderKanban size={18} />
@@ -1089,12 +1417,19 @@ function Dashboard() {
 
                 <div className="vx-project-info">
                   <strong>{project.name}</strong>
-                  <span>{project.status || "In Progress"}</span>
+
+                  <span>
+                    {project.status || "In Progress"}
+                  </span>
+
                   <div className="vx-progress-track">
                     <div
                       className="vx-progress-fill"
                       style={{
-                        width: `${Math.min(100, Math.max(0, project.progress || 0))}%`,
+                        width: `${Math.min(
+                          100,
+                          Math.max(0, project.progress || 0)
+                        )}%`,
                       }}
                     />
                   </div>
@@ -1108,8 +1443,13 @@ function Dashboard() {
           ) : (
             <div className="vx-empty">
               <FolderKanban size={30} />
+
               <div>No projects created yet.</div>
-              <p>Create your first project to see it here.</p>
+
+              <p>
+                Create your first project to see it here.
+              </p>
+
               <button
                 className="vx-primary-btn"
                 style={{ margin: "15px auto 0" }}
@@ -1122,6 +1462,8 @@ function Dashboard() {
           )}
         </motion.section>
 
+        {/* SYSTEM PERFORMANCE */}
+
         <motion.section
           className="vx-panel"
           initial={{ opacity: 0, y: 25 }}
@@ -1130,18 +1472,34 @@ function Dashboard() {
         >
           <div className="vx-panel-header">
             <div>
-              <h2 className="vx-panel-title">System Performance</h2>
+              <h2 className="vx-panel-title">
+                System Performance
+              </h2>
+
               <div className="vx-panel-subtitle">
                 Demo performance indicators
               </div>
             </div>
+
             <Gauge size={21} color="#a78bfa" />
           </div>
 
           {[
-            { name: "CPU Usage", value: 68, icon: Cpu },
-            { name: "Memory Usage", value: 42, icon: Database },
-            { name: "AI Processing", value: 85, icon: BrainCircuit },
+            {
+              name: "CPU Usage",
+              value: 68,
+              icon: Cpu,
+            },
+            {
+              name: "Memory Usage",
+              value: 42,
+              icon: Database,
+            },
+            {
+              name: "AI Processing",
+              value: 85,
+              icon: BrainCircuit,
+            },
           ].map((item, index) => {
             const Icon = item.icon;
 
@@ -1151,16 +1509,23 @@ function Dashboard() {
                 key={item.name}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ delay: 0.8 + index * 0.2 }}
+                transition={{
+                  delay: 0.8 + index * 0.2,
+                }}
               >
                 <div className="vx-performance-top">
                   <span>
                     <Icon
                       size={13}
-                      style={{ display: "inline", marginRight: 7 }}
+                      style={{
+                        display: "inline",
+                        marginRight: 7,
+                      }}
                     />
+
                     {item.name}
                   </span>
+
                   <strong>{item.value}%</strong>
                 </div>
 
@@ -1168,7 +1533,9 @@ function Dashboard() {
                   <motion.div
                     className="vx-performance-fill"
                     initial={{ width: 0 }}
-                    animate={{ width: `${item.value}%` }}
+                    animate={{
+                      width: `${item.value}%`,
+                    }}
                     transition={{
                       duration: 1.5,
                       delay: 0.8 + index * 0.2,
@@ -1193,7 +1560,13 @@ function Dashboard() {
             }}
           >
             <CheckCircle2 size={18} color="#34d399" />
-            <span style={{ fontSize: 11, color: "#b8aecb" }}>
+
+            <span
+              style={{
+                fontSize: 11,
+                color: "#b8aecb",
+              }}
+            >
               Performance indicators are demo values.
             </span>
           </div>

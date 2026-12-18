@@ -1,6 +1,7 @@
 
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
+import type { ReactNode } from "react";
 
 import Layout from "./components/Layout";
 
@@ -15,8 +16,9 @@ import Settings from "./pages/Settings";
 import ImageAnalyzer from "./pages/ImageAnalyzer";
 import VideoAnalyzer from "./pages/VideoAnalyzer";
 import AIChat from "./pages/AIChat";
+import AnalysisHistory from "./pages/AnalysisHistory";
 
-function AnimatedPage({ children }: { children: React.ReactNode }) {
+function AnimatedPage({ children }: { children: ReactNode }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 18, filter: "blur(5px)" }}
@@ -99,6 +101,17 @@ function AnimatedRoutes() {
             <Layout>
               <AnimatedPage>
                 <Projects />
+              </AnimatedPage>
+            </Layout>
+          }
+        />
+
+        <Route
+          path="/analysis-history"
+          element={
+            <Layout>
+              <AnimatedPage>
+                <AnalysisHistory />
               </AnimatedPage>
             </Layout>
           }
