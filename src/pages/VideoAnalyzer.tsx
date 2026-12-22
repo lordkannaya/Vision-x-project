@@ -239,7 +239,7 @@ function VideoAnalyzer() {
           >
             <div style={cardHeaderStyle}>
               <div style={iconBoxStyle}>
-                <Upload size={21} color="#b794ff" />
+                <Upload size={21} color="var(--vx-accent-soft)" />
               </div>
 
               <div>
@@ -252,11 +252,11 @@ function VideoAnalyzer() {
 
             <motion.div
               animate={{
-                borderColor: dragActive ? "#22d3ee" : "#7545a0",
+                borderColor: dragActive ? "var(--vx-secondary)" : "var(--vx-border-strong)",
                 scale: dragActive ? 1.02 : 1,
                 background: dragActive
                   ? "rgba(34,211,238,0.10)"
-                  : "rgba(139,92,246,0.06)",
+                  : "rgba(185,140,96,0.06)",
               }}
               onDragEnter={(e) => {
                 e.preventDefault();
@@ -280,7 +280,7 @@ function VideoAnalyzer() {
                 }}
                 style={uploadIconStyle}
               >
-                <Video size={38} color="#a78bfa" />
+                <Video size={38} color="var(--vx-accent)" />
               </motion.div>
 
               <h3 style={uploadTitleStyle}>
@@ -331,7 +331,7 @@ function VideoAnalyzer() {
           >
             <div style={cardHeaderStyle}>
               <div style={iconBoxBlueStyle}>
-                <Play size={21} color="#38bdf8" />
+                <Play size={21} color="var(--vx-secondary)" />
               </div>
 
               <div>
@@ -419,7 +419,7 @@ function VideoAnalyzer() {
             >
               <div style={analysisHeaderStyle}>
                 <div style={analysisIconStyle}>
-                  <Sparkles size={23} color="#c4b5fd" />
+                  <Sparkles size={23} color="var(--vx-accent-soft)" />
                 </div>
 
                 <div>
@@ -433,7 +433,7 @@ function VideoAnalyzer() {
               {loading && (
                 <div style={scannerStyle}>
                   <div style={scannerLineStyle} />
-                  <ScanLine size={28} color="#22d3ee" />
+                  <ScanLine size={28} color="var(--vx-secondary)" />
                   <p style={smallDescriptionStyle}>
                     Processing video... {progress}%
                   </p>
@@ -514,11 +514,11 @@ function VideoAnalyzer() {
           style={infoCardStyle}
         >
           <div style={infoIconStyle}>
-            <Zap size={19} color="#fbbf24" />
+            <Zap size={19} color="#c8a265" />
           </div>
 
           <div>
-            <h4 style={{ margin: "0 0 5px", color: "#e9d5ff" }}>
+            <h4 style={{ margin: "0 0 5px", color: "var(--vx-text-soft)" }}>
               Intelligent Video Processing
             </h4>
             <p style={smallDescriptionStyle}>
@@ -549,7 +549,7 @@ function VideoAnalyzer() {
           }
 
           button:focus-visible {
-            outline: 2px solid #22d3ee;
+            outline: 2px solid var(--vx-secondary);
             outline-offset: 3px;
           }
         `}
@@ -564,8 +564,8 @@ const pageStyle: CSSProperties = {
   minHeight: "100vh",
   padding: "32px",
   background:
-    "radial-gradient(ellipse at 10% 0%, #291344 0%, transparent 40%), radial-gradient(ellipse at 90% 20%, #102b43 0%, transparent 35%), #10051f",
-  color: "white",
+    "var(--vx-page-bg)",
+  color: "var(--vx-text)",
   position: "relative",
   overflow: "hidden",
 };
@@ -582,7 +582,7 @@ const glowOne: CSSProperties = {
   width: 280,
   height: 280,
   borderRadius: "50%",
-  background: "rgba(139,92,246,0.10)",
+  background: "rgba(185,140,96,0.10)",
   filter: "blur(100px)",
   top: 100,
   left: -100,
@@ -609,7 +609,7 @@ const eyebrowStyle: CSSProperties = {
   display: "flex",
   alignItems: "center",
   gap: 8,
-  color: "#b794ff",
+  color: "var(--vx-accent-soft)",
   fontSize: 11,
   letterSpacing: 2,
   fontWeight: 800,
@@ -623,13 +623,13 @@ const titleStyle: CSSProperties = {
 };
 
 const gradientText: CSSProperties = {
-  background: "linear-gradient(90deg,#a78bfa,#22d3ee)",
+  background: "var(--vx-brand-fill)",
   WebkitBackgroundClip: "text",
   WebkitTextFillColor: "transparent",
 };
 
 const descriptionStyle: CSSProperties = {
-  color: "#a69ab9",
+  color: "var(--vx-muted)",
   fontSize: 13,
   lineHeight: 1.7,
   margin: 0,
@@ -648,9 +648,9 @@ const tagStyle: CSSProperties = {
   gap: 6,
   padding: "7px 11px",
   borderRadius: 20,
-  background: "rgba(139,92,246,0.12)",
-  border: "1px solid rgba(167,139,250,0.2)",
-  color: "#c4b5fd",
+  background: "rgba(185,140,96,0.12)",
+  border: "1px solid rgba(194,151,109,0.2)",
+  color: "var(--vx-accent-soft)",
   fontSize: 11,
 };
 
@@ -661,8 +661,8 @@ const gridStyle: CSSProperties = {
 };
 
 const cardStyle: CSSProperties = {
-  background: "linear-gradient(145deg,rgba(37,20,59,0.95),rgba(24,16,42,0.95))",
-  border: "1px solid rgba(139,92,246,0.25)",
+  background: "var(--vx-surface)",
+  border: "1px solid rgba(185,140,96,0.25)",
   borderRadius: 20,
   padding: 24,
   boxShadow: "0 15px 40px rgba(0,0,0,0.18)",
@@ -683,8 +683,8 @@ const iconBoxStyle: CSSProperties = {
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  background: "rgba(139,92,246,0.15)",
-  border: "1px solid rgba(167,139,250,0.2)",
+  background: "rgba(185,140,96,0.15)",
+  border: "1px solid rgba(194,151,109,0.2)",
 };
 
 const iconBoxBlueStyle: CSSProperties = {
@@ -697,18 +697,18 @@ const cardTitleStyle: CSSProperties = {
   fontSize: 16,
   fontWeight: 700,
   margin: 0,
-  color: "#f5f0ff",
+  color: "var(--vx-text)",
 };
 
 const smallDescriptionStyle: CSSProperties = {
-  color: "#a69ab9",
+  color: "var(--vx-muted)",
   fontSize: 12,
   lineHeight: 1.6,
   margin: "5px 0 0",
 };
 
 const uploadBoxStyle: CSSProperties = {
-  border: "2px dashed #7545a0",
+  border: "2px dashed var(--vx-border-strong)",
   borderRadius: 17,
   padding: "38px 15px",
   textAlign: "center",
@@ -728,14 +728,14 @@ const uploadIconStyle: CSSProperties = {
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  background: "rgba(139,92,246,0.15)",
+  background: "rgba(185,140,96,0.15)",
   marginBottom: 5,
 };
 
 const uploadTitleStyle: CSSProperties = {
   fontSize: 15,
   margin: 0,
-  color: "#eee5ff",
+  color: "var(--vx-text)",
 };
 
 const formatBadgeStyle: CSSProperties = {
@@ -743,12 +743,12 @@ const formatBadgeStyle: CSSProperties = {
   padding: "7px 10px",
   borderRadius: 20,
   background: "rgba(34,211,238,0.08)",
-  color: "#67e8f9",
+  color: "var(--vx-secondary-soft)",
   fontSize: 10,
 };
 
 const uploadHintStyle: CSSProperties = {
-  color: "#807493",
+  color: "var(--vx-subtle)",
   fontSize: 10,
   margin: "4px 0 0",
 };
@@ -759,8 +759,8 @@ const primaryButton: CSSProperties = {
   padding: 13,
   border: "none",
   borderRadius: 11,
-  color: "white",
-  background: "linear-gradient(100deg,#7138d4,#22bce5)",
+  color: "var(--vx-text)",
+  background: "var(--vx-brand-button)",
   fontWeight: 700,
   cursor: "pointer",
   display: "flex",
@@ -773,8 +773,8 @@ const primaryButton: CSSProperties = {
 const previewStyle: CSSProperties = {
   minHeight: 260,
   borderRadius: 15,
-  background: "rgba(13,7,27,0.8)",
-  border: "1px solid rgba(139,92,246,0.15)",
+  background: "var(--vx-surface-raised)",
+  border: "1px solid var(--vx-border)",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
@@ -789,7 +789,7 @@ const videoStyle: CSSProperties = {
 
 const emptyPreviewStyle: CSSProperties = {
   textAlign: "center",
-  color: "#a69ab9",
+  color: "var(--vx-muted)",
   padding: 20,
 };
 
@@ -800,13 +800,13 @@ const emptyIconStyle: CSSProperties = {
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  background: "rgba(139,92,246,0.12)",
-  color: "#a78bfa",
+  background: "rgba(185,140,96,0.12)",
+  color: "var(--vx-accent)",
   margin: "0 auto",
 };
 
 const fileNameStyle: CSSProperties = {
-  color: "#c4b5fd",
+  color: "var(--vx-accent-soft)",
   fontSize: 12,
   marginTop: 15,
   display: "flex",
@@ -828,28 +828,28 @@ const secondaryButton: CSSProperties = {
   justifyContent: "center",
   gap: 7,
   padding: 11,
-  border: "1px solid #65408a",
+  border: "1px solid var(--vx-border-strong)",
   borderRadius: 10,
-  background: "#28163d",
-  color: "white",
+  background: "var(--vx-surface-raised)",
+  color: "var(--vx-text)",
   cursor: "pointer",
   fontSize: 12,
 };
 
 const deleteButton: CSSProperties = {
   ...secondaryButton,
-  border: "1px solid rgba(239,68,68,0.3)",
+  border: "1px solid rgba(185,110,98,0.3)",
   background: "rgba(127,29,29,0.2)",
-  color: "#fca5a5",
+  color: "var(--vx-danger-soft)",
 };
 
 const errorStyle: CSSProperties = {
   padding: 13,
   background: "rgba(127,29,29,0.25)",
-  border: "1px solid rgba(239,68,68,0.5)",
+  border: "1px solid rgba(185,110,98,0.5)",
   borderRadius: 11,
   marginBottom: 20,
-  color: "#fecaca",
+  color: "var(--vx-danger-soft)",
   display: "flex",
   alignItems: "center",
   gap: 10,
@@ -860,7 +860,7 @@ const closeErrorStyle: CSSProperties = {
   marginLeft: "auto",
   background: "transparent",
   border: "none",
-  color: "#fecaca",
+  color: "var(--vx-danger-soft)",
   cursor: "pointer",
 };
 
@@ -868,8 +868,8 @@ const analysisCardStyle: CSSProperties = {
   marginTop: 23,
   padding: 25,
   borderRadius: 20,
-  background: "linear-gradient(120deg,rgba(40,22,61,0.95),rgba(19,43,64,0.95))",
-  border: "1px solid rgba(139,92,246,0.3)",
+  background: "var(--vx-surface-raised)",
+  border: "1px solid rgba(185,140,96,0.3)",
 };
 
 const analysisHeaderStyle: CSSProperties = {
@@ -883,7 +883,7 @@ const analysisIconStyle: CSSProperties = {
   width: 46,
   height: 46,
   borderRadius: 14,
-  background: "rgba(139,92,246,0.17)",
+  background: "rgba(185,140,96,0.17)",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
@@ -894,8 +894,8 @@ const scannerStyle: CSSProperties = {
   overflow: "hidden",
   padding: 20,
   borderRadius: 13,
-  background: "rgba(10,7,24,0.5)",
-  border: "1px solid rgba(34,211,238,0.2)",
+  background: "var(--vx-surface)",
+  border: "1px solid var(--vx-border)",
   textAlign: "center",
   marginBottom: 18,
 };
@@ -906,14 +906,14 @@ const scannerLineStyle: CSSProperties = {
   left: 0,
   width: "100%",
   height: 2,
-  background: "linear-gradient(90deg,transparent,#22d3ee,transparent)",
+  background: "linear-gradient(90deg,transparent,var(--vx-secondary),transparent)",
   animation: "videoScan 2s linear infinite",
   pointerEvents: "none",
 };
 
 const progressTrackStyle: CSSProperties = {
   height: 7,
-  background: "#34214b",
+  background: "var(--vx-surface-hover)",
   borderRadius: 10,
   overflow: "hidden",
   marginTop: 14,
@@ -922,26 +922,26 @@ const progressTrackStyle: CSSProperties = {
 const progressBarStyle: CSSProperties = {
   height: "100%",
   borderRadius: 10,
-  background: "linear-gradient(90deg,#8b5cf6,#22d3ee)",
+  background: "var(--vx-brand-fill)",
 };
 
 const resultStyle: CSSProperties = {
   marginTop: 20,
   padding: 19,
   borderRadius: 13,
-  background: "rgba(10,7,24,0.55)",
-  border: "1px solid rgba(52,211,153,0.25)",
+  background: "var(--vx-surface)",
+  border: "1px solid var(--vx-border)",
 };
 
 const successHeadingStyle: CSSProperties = {
-  color: "#34d399",
+  color: "var(--vx-success)",
   display: "flex",
   alignItems: "center",
   gap: 9,
 };
 
 const resultTextStyle: CSSProperties = {
-  color: "#d8c8e9",
+  color: "var(--vx-text-soft)",
   fontSize: 13,
   lineHeight: 1.7,
   wordBreak: "break-word",
@@ -951,7 +951,7 @@ const savedMessageStyle: CSSProperties = {
   display: "flex",
   alignItems: "center",
   gap: 7,
-  color: "#34d399",
+  color: "var(--vx-success)",
   fontSize: 12,
   marginTop: 13,
 };
@@ -963,8 +963,8 @@ const infoCardStyle: CSSProperties = {
   padding: 19,
   marginTop: 23,
   borderRadius: 15,
-  background: "rgba(139,92,246,0.07)",
-  border: "1px solid rgba(139,92,246,0.17)",
+  background: "rgba(185,140,96,0.07)",
+  border: "1px solid rgba(185,140,96,0.17)",
 };
 
 const infoIconStyle: CSSProperties = {

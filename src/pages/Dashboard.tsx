@@ -71,28 +71,28 @@ const quickActions = [
     title: "Image Analyzer",
     description: "Analyze images with AI",
     icon: ImageIcon,
-    color: "#a78bfa",
+    color: "var(--vx-accent)",
     path: "/image-analyzer",
   },
   {
     title: "Video Analyzer",
     description: "Extract insights from videos",
     icon: Video,
-    color: "#22d3ee",
+    color: "var(--vx-secondary)",
     path: "/video-analyzer",
   },
   {
     title: "AI Assistant",
     description: "Chat with your AI assistant",
     icon: MessageSquare,
-    color: "#f472b6",
+    color: "var(--vx-accent)",
     path: "/ai-chat",
   },
   {
     title: "My Projects",
     description: "Manage your workspace",
     icon: FolderKanban,
-    color: "#34d399",
+    color: "var(--vx-success)",
     path: "/projects",
   },
 ];
@@ -295,7 +295,7 @@ function Dashboard() {
       suffix: "",
       change: "Live",
       icon: FolderKanban,
-      color: "#a78bfa",
+      color: "var(--vx-accent)",
       description: "Projects saved in your workspace",
     },
     {
@@ -304,7 +304,7 @@ function Dashboard() {
       suffix: "",
       change: "+8.2%",
       icon: Users,
-      color: "#22d3ee",
+      color: "var(--vx-secondary)",
       description: "Demo statistics",
     },
     {
@@ -313,7 +313,7 @@ function Dashboard() {
       suffix: "",
       change: "Live",
       icon: BrainCircuit,
-      color: "#f472b6",
+      color: "var(--vx-accent)",
       description: `Image: ${imageCount} | Video: ${videoCount} | Chat: ${chatCount}`,
     },
     {
@@ -322,7 +322,7 @@ function Dashboard() {
       suffix: "%",
       change: "+2.4%",
       icon: TrendingUp,
-      color: "#34d399",
+      color: "var(--vx-success)",
       description: "Demo statistics",
     },
   ];
@@ -335,7 +335,7 @@ function Dashboard() {
     if (type === "Image") {
       return {
         icon: ImageIcon,
-        color: "#a78bfa",
+        color: "var(--vx-accent)",
         title: "Image analysis completed",
       };
     }
@@ -343,14 +343,14 @@ function Dashboard() {
     if (type === "Video") {
       return {
         icon: Video,
-        color: "#22d3ee",
+        color: "var(--vx-secondary)",
         title: "Video analysis completed",
       };
     }
 
     return {
       icon: MessageSquare,
-      color: "#f472b6",
+      color: "var(--vx-accent)",
       title: "AI Chat Message",
     };
   };
@@ -366,72 +366,12 @@ function Dashboard() {
           min-height: 100vh;
           padding: 30px;
           overflow: hidden;
-          color: #f8fafc;
-          background: #0b0718;
-          isolation: isolate;
+          color: var(--vx-text);
+          background: var(--vx-page-bg);
         }
 
         .vx-dashboard * {
           box-sizing: border-box;
-        }
-
-        .vx-dashboard::before,
-        .vx-dashboard::after {
-          content: "";
-          position: absolute;
-          width: 360px;
-          height: 360px;
-          border-radius: 50%;
-          filter: blur(110px);
-          opacity: .16;
-          z-index: -1;
-          pointer-events: none;
-          animation: vxFloat 12s ease-in-out infinite alternate;
-        }
-
-        .vx-dashboard::before {
-          background: #9333ea;
-          top: -130px;
-          right: -100px;
-        }
-
-        .vx-dashboard::after {
-          background: #0891b2;
-          bottom: 10%;
-          left: -180px;
-          animation-delay: -5s;
-        }
-
-        @keyframes vxFloat {
-          0% {
-            transform: translate(0, 0) scale(1);
-          }
-
-          100% {
-            transform: translate(65px, 45px) scale(1.25);
-          }
-        }
-
-        @keyframes vxPulse {
-          0%, 100% {
-            opacity: .55;
-            transform: scale(.9);
-          }
-
-          50% {
-            opacity: 1;
-            transform: scale(1.15);
-          }
-        }
-
-        @keyframes vxGlow {
-          0%, 100% {
-            box-shadow: 0 0 12px rgba(139,92,246,.08);
-          }
-
-          50% {
-            box-shadow: 0 0 25px rgba(139,92,246,.22);
-          }
         }
 
         @keyframes vxProgress {
@@ -457,14 +397,11 @@ function Dashboard() {
         }
 
         .vx-gradient-text {
-          background: linear-gradient(90deg, #c4b5fd, #22d3ee);
-          -webkit-background-clip: text;
-          background-clip: text;
-          color: transparent;
+          color: var(--vx-accent);
         }
 
         .vx-heading p {
-          color: #938ba8;
+          color: var(--vx-muted);
           margin: 9px 0 0;
           font-size: 14px;
         }
@@ -473,20 +410,20 @@ function Dashboard() {
           display: flex;
           align-items: center;
           gap: 9px;
-          border: 1px solid rgba(196,181,253,.3);
-          background: linear-gradient(110deg, #7c3aed, #4f46e5);
-          color: white;
+          border: 1px solid rgba(195,151,109,.3);
+          background: var(--vx-brand-button);
+          color: var(--vx-text);
           padding: 12px 18px;
           border-radius: 12px;
           font-weight: 650;
           cursor: pointer;
           transition: .3s ease;
-          box-shadow: 0 5px 22px rgba(124,58,237,.25);
+          box-shadow: 0 4px 12px rgba(0,0,0,.2);
         }
 
         .vx-primary-btn:hover {
-          transform: translateY(-3px);
-          box-shadow: 0 8px 30px rgba(124,58,237,.45);
+          transform: translateY(-2px);
+          box-shadow: 0 6px 16px rgba(0,0,0,.24);
         }
 
         .vx-stats-grid {
@@ -501,43 +438,15 @@ function Dashboard() {
           overflow: hidden;
           min-width: 0;
           padding: 21px;
-          border: 1px solid rgba(167,139,250,.13);
-          border-radius: 17px;
-          background: linear-gradient(145deg, rgba(31,24,53,.92), rgba(17,13,32,.94));
-          transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
-          animation: vxGlow 5s ease-in-out infinite;
-        }
-
-        .vx-stat-card:nth-child(2) {
-          animation-delay: .6s;
-        }
-
-        .vx-stat-card:nth-child(3) {
-          animation-delay: 1.2s;
-        }
-
-        .vx-stat-card:nth-child(4) {
-          animation-delay: 1.8s;
-        }
-
-        .vx-stat-card::after {
-          content: "";
-          position: absolute;
-          width: 120px;
-          height: 120px;
-          border-radius: 50%;
-          background: var(--accent);
-          filter: blur(75px);
-          opacity: .17;
-          right: -35px;
-          top: -45px;
-          pointer-events: none;
+          border: 1px solid rgba(var(--vx-border-rgb), .1);
+          border-radius: 12px;
+          background: var(--vx-surface);
+          transition: transform .2s ease, border-color .2s ease;
         }
 
         .vx-stat-card:hover {
-          transform: translateY(-8px) scale(1.015);
+          transform: translateY(-2px);
           border-color: var(--accent);
-          box-shadow: 0 15px 35px rgba(0,0,0,.25);
         }
 
         .vx-stat-top {
@@ -564,7 +473,7 @@ function Dashboard() {
           gap: 4px;
           font-size: 12px;
           font-weight: 650;
-          color: #34d399;
+          color: var(--vx-success);
         }
 
         .vx-stat-value {
@@ -576,13 +485,13 @@ function Dashboard() {
 
         .vx-stat-title {
           font-size: 13px;
-          color: #aaa1bd;
+          color: var(--vx-muted);
           margin-top: 5px;
         }
 
         .vx-stat-description {
           font-size: 11px;
-          color: #777088;
+          color: var(--vx-subtle);
           margin-top: 13px;
           overflow-wrap: anywhere;
         }
@@ -597,10 +506,9 @@ function Dashboard() {
         .vx-panel {
           min-width: 0;
           padding: 22px;
-          border: 1px solid rgba(167,139,250,.13);
-          border-radius: 17px;
-          background: rgba(24,18,42,.82);
-          backdrop-filter: blur(16px);
+          border: 1px solid rgba(var(--vx-border-rgb), .1);
+          border-radius: 12px;
+          background: var(--vx-surface);
         }
 
         .vx-panel-header {
@@ -619,15 +527,15 @@ function Dashboard() {
 
         .vx-panel-subtitle {
           font-size: 12px;
-          color: #8e86a3;
+          color: var(--vx-subtle);
           margin-top: 5px;
         }
 
         .vx-select {
-          background: #211a36;
-          border: 1px solid #39304e;
+          background: var(--vx-surface-raised);
+          border: 1px solid var(--vx-border-strong);
           border-radius: 9px;
-          color: #ddd6fe;
+          color: var(--vx-text-soft);
           padding: 9px 12px;
           outline: none;
           font-size: 12px;
@@ -643,7 +551,7 @@ function Dashboard() {
           gap: 20px;
           flex-wrap: wrap;
           margin-top: 15px;
-          color: #a9a1b9;
+          color: var(--vx-muted);
           font-size: 12px;
         }
 
@@ -665,28 +573,26 @@ function Dashboard() {
           gap: 10px;
           padding: 13px;
           border-radius: 12px;
-          background: rgba(16,185,129,.08);
-          border: 1px solid rgba(52,211,153,.15);
+          background: rgba(145,170,145,.08);
+          border: 1px solid rgba(145,169,155,.15);
           margin-bottom: 20px;
         }
 
         .vx-pulse {
           width: 9px;
           height: 9px;
-          background: #34d399;
+          background: var(--vx-success);
           border-radius: 50%;
-          animation: vxPulse 1.5s infinite;
-          box-shadow: 0 0 12px #34d399;
         }
 
         .vx-neural strong {
           font-size: 12px;
-          color: #6ee7b7;
+          color: var(--vx-secondary-soft);
         }
 
         .vx-neural span:last-child {
           font-size: 11px;
-          color: #8f9a9b;
+          color: var(--vx-subtle);
           margin-left: auto;
         }
 
@@ -710,7 +616,7 @@ function Dashboard() {
           display: grid;
           place-items: center;
           border-radius: 11px;
-          background: rgba(167,139,250,.12);
+          background: rgba(194,151,109,.12);
         }
 
         .vx-activity-item strong {
@@ -721,13 +627,13 @@ function Dashboard() {
 
         .vx-activity-item p {
           font-size: 11px;
-          color: #8e86a3;
+          color: var(--vx-subtle);
           margin: 5px 0;
         }
 
         .vx-activity-item small {
           font-size: 10px;
-          color: #69627c;
+          color: var(--vx-subtle);
         }
 
         .vx-quick-grid {
@@ -745,19 +651,18 @@ function Dashboard() {
           padding: 18px;
           min-width: 0;
           text-align: left;
-          border: 1px solid rgba(167,139,250,.13);
-          border-radius: 15px;
-          background: rgba(24,18,42,.85);
-          color: white;
+          border: 1px solid rgba(var(--vx-border-rgb), .1);
+          border-radius: 12px;
+          background: var(--vx-surface);
+          color: var(--vx-text);
           cursor: pointer;
           transition: .3s ease;
         }
 
         .vx-quick-card:hover {
-          transform: translateY(-6px);
+          transform: translateY(-2px);
           border-color: var(--accent);
-          box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 16%, transparent);
-          background: rgba(38,29,62,.95);
+          background: var(--vx-surface-raised);
         }
 
         .vx-quick-icon {
@@ -778,7 +683,7 @@ function Dashboard() {
 
         .vx-quick-card p {
           margin: 5px 0 0;
-          color: #8e86a3;
+          color: var(--vx-subtle);
           font-size: 10px;
           line-height: 1.5;
         }
@@ -794,7 +699,7 @@ function Dashboard() {
           align-items: center;
           gap: 13px;
           padding: 13px 0;
-          border-bottom: 1px solid rgba(167,139,250,.09);
+          border-bottom: 1px solid rgba(194,151,109,.09);
         }
 
         .vx-project-row:last-child {
@@ -806,8 +711,8 @@ function Dashboard() {
           height: 37px;
           min-width: 37px;
           border-radius: 10px;
-          background: rgba(139,92,246,.14);
-          color: #c4b5fd;
+          background: rgba(185,140,96,.14);
+          color: var(--vx-accent-soft);
           display: grid;
           place-items: center;
         }
@@ -827,7 +732,7 @@ function Dashboard() {
 
         .vx-project-info span {
           font-size: 10px;
-          color: #89819c;
+          color: var(--vx-subtle);
           display: block;
           margin-top: 5px;
         }
@@ -835,7 +740,7 @@ function Dashboard() {
         .vx-progress-track {
           width: 100%;
           height: 5px;
-          background: #302744;
+          background: var(--vx-surface-hover);
           border-radius: 10px;
           overflow: hidden;
           margin-top: 9px;
@@ -844,12 +749,12 @@ function Dashboard() {
         .vx-progress-fill {
           height: 100%;
           border-radius: 10px;
-          background: linear-gradient(90deg, #8b5cf6, #22d3ee);
+          background: var(--vx-brand-fill);
           animation: vxProgress 1.4s ease both;
         }
 
         .vx-progress-value {
-          color: #c4b5fd;
+          color: var(--vx-accent-soft);
           font-size: 11px;
           min-width: 35px;
           text-align: right;
@@ -868,16 +773,16 @@ function Dashboard() {
         }
 
         .vx-performance-top span {
-          color: #a9a1b9;
+          color: var(--vx-muted);
         }
 
         .vx-performance-top strong {
-          color: #ddd6fe;
+          color: var(--vx-text-soft);
         }
 
         .vx-performance-track {
           height: 7px;
-          background: #302744;
+          background: var(--vx-surface-hover);
           border-radius: 10px;
           overflow: hidden;
         }
@@ -885,20 +790,20 @@ function Dashboard() {
         .vx-performance-fill {
           height: 100%;
           border-radius: 10px;
-          background: linear-gradient(90deg, #8b5cf6, #22d3ee);
+          background: var(--vx-brand-fill);
           animation: vxProgress 1.5s ease both;
         }
 
         .vx-empty {
           text-align: center;
           padding: 25px 10px;
-          color: #8e86a3;
+          color: var(--vx-subtle);
           font-size: 12px;
         }
 
         .vx-empty svg {
           margin-bottom: 10px;
-          color: #a78bfa;
+          color: var(--vx-accent);
         }
 
         @media (max-width: 1100px) {
@@ -1108,13 +1013,13 @@ function Dashboard() {
                   >
                     <stop
                       offset="5%"
-                      stopColor="#a78bfa"
+                      stopColor="var(--vx-accent)"
                       stopOpacity={0.35}
                     />
 
                     <stop
                       offset="95%"
-                      stopColor="#a78bfa"
+                      stopColor="var(--vx-accent)"
                       stopOpacity={0}
                     />
                   </linearGradient>
@@ -1128,13 +1033,13 @@ function Dashboard() {
                   >
                     <stop
                       offset="5%"
-                      stopColor="#22d3ee"
+                      stopColor="var(--vx-secondary)"
                       stopOpacity={0.3}
                     />
 
                     <stop
                       offset="95%"
-                      stopColor="#22d3ee"
+                      stopColor="var(--vx-secondary)"
                       stopOpacity={0}
                     />
                   </linearGradient>
@@ -1142,20 +1047,20 @@ function Dashboard() {
 
                 <CartesianGrid
                   strokeDasharray="3 3"
-                  stroke="rgba(167,139,250,.10)"
+                  stroke="rgba(194,151,109,.10)"
                   vertical={false}
                 />
 
                 <XAxis
                   dataKey="month"
-                  stroke="#817991"
+                  stroke="var(--vx-subtle)"
                   tick={{ fontSize: 11 }}
                   axisLine={false}
                   tickLine={false}
                 />
 
                 <YAxis
-                  stroke="#817991"
+                  stroke="var(--vx-subtle)"
                   tick={{ fontSize: 10 }}
                   axisLine={false}
                   tickLine={false}
@@ -1163,17 +1068,17 @@ function Dashboard() {
 
                 <Tooltip
                   contentStyle={{
-                    background: "#1c1530",
-                    border: "1px solid #49366d",
+                    background: "var(--vx-surface-raised)",
+                    border: "1px solid var(--vx-surface-hover)",
                     borderRadius: 10,
-                    color: "#fff",
+                    color: "var(--vx-text)",
                   }}
                 />
 
                 <Area
                   type="monotone"
                   dataKey="users"
-                  stroke="#a78bfa"
+                  stroke="var(--vx-accent)"
                   strokeWidth={3}
                   fill="url(#usersGradient)"
                   animationDuration={1800}
@@ -1182,7 +1087,7 @@ function Dashboard() {
                 <Area
                   type="monotone"
                   dataKey="analyses"
-                  stroke="#22d3ee"
+                  stroke="var(--vx-secondary)"
                   strokeWidth={3}
                   fill="url(#analysisGradient)"
                   animationDuration={2000}
@@ -1195,7 +1100,7 @@ function Dashboard() {
             <div className="vx-legend-item">
               <span
                 className="vx-legend-dot"
-                style={{ background: "#a78bfa" }}
+                style={{ background: "var(--vx-accent)" }}
               />
               Active Users
             </div>
@@ -1203,7 +1108,7 @@ function Dashboard() {
             <div className="vx-legend-item">
               <span
                 className="vx-legend-dot"
-                style={{ background: "#22d3ee" }}
+                style={{ background: "var(--vx-secondary)" }}
               />
               AI Analyses
             </div>
@@ -1229,7 +1134,7 @@ function Dashboard() {
               </div>
             </div>
 
-            <Activity color="#34d399" size={21} />
+            <Activity color="var(--vx-success)" size={21} />
           </div>
 
           <div className="vx-neural">
@@ -1323,7 +1228,7 @@ function Dashboard() {
             </div>
           </div>
 
-          <Sparkles size={20} color="#a78bfa" />
+          <Sparkles size={20} color="var(--vx-accent)" />
         </div>
 
         <div className="vx-quick-grid">
@@ -1356,7 +1261,7 @@ function Dashboard() {
                   <p>{action.description}</p>
                 </div>
 
-                <ArrowUpRight size={17} color="#817991" />
+                <ArrowUpRight size={17} color="var(--vx-subtle)" />
               </motion.button>
             );
           })}
@@ -1391,7 +1296,7 @@ function Dashboard() {
               style={{
                 border: "none",
                 background: "transparent",
-                color: "#a78bfa",
+                color: "var(--vx-accent)",
                 cursor: "pointer",
                 fontSize: 12,
               }}
@@ -1481,7 +1386,7 @@ function Dashboard() {
               </div>
             </div>
 
-            <Gauge size={21} color="#a78bfa" />
+            <Gauge size={21} color="var(--vx-accent)" />
           </div>
 
           {[
@@ -1552,19 +1457,19 @@ function Dashboard() {
               marginTop: 25,
               padding: 13,
               borderRadius: 11,
-              background: "rgba(139,92,246,.09)",
-              border: "1px solid rgba(139,92,246,.15)",
+              background: "rgba(185,140,96,.09)",
+              border: "1px solid rgba(185,140,96,.15)",
               display: "flex",
               alignItems: "center",
               gap: 10,
             }}
           >
-            <CheckCircle2 size={18} color="#34d399" />
+            <CheckCircle2 size={18} color="var(--vx-success)" />
 
             <span
               style={{
                 fontSize: 11,
-                color: "#b8aecb",
+                color: "var(--vx-muted)",
               }}
             >
               Performance indicators are demo values.

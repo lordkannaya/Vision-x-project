@@ -2,7 +2,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  Sparkles,
   Mail,
   Lock,
   User,
@@ -33,32 +32,46 @@ function Login() {
   return (
     <div style={{
       minHeight: "100vh",
-      background: "#090416",
+      background: "var(--vx-page-bg)",
       display: "flex",
       justifyContent: "center",
       alignItems: "center",
       padding: "25px",
-      color: "white",
-      fontFamily: "Arial, sans-serif",
+      color: "var(--vx-text)",
     }}>
       <div style={{
         width: "100%",
         maxWidth: "430px",
-        background: "#170d2a",
-        border: "1px solid #392456",
-        borderRadius: "22px",
+        background: "var(--vx-surface)",
+        border: "1px solid var(--vx-surface-hover)",
+        borderRadius: "14px",
         padding: "38px",
-        boxShadow: "0 0 60px #7138c833",
+        boxShadow: "0 18px 46px rgba(0, 0, 0, 0.24)",
       }}>
 
         <div style={{ textAlign: "center", marginBottom: "30px" }}>
-          <Sparkles size={42} color="#a78bfa" />
+          <div
+            aria-hidden="true"
+            style={{
+              width: 38,
+              height: 38,
+              margin: "0 auto 12px",
+              display: "grid",
+              placeItems: "center",
+              borderRadius: 9,
+              background: "var(--vx-brand-fill)",
+              color: "var(--vx-text)",
+              fontSize: 16,
+              fontWeight: 700,
+            }}
+          >
+            V
+          </div>
 
-          <h1 style={{ color: "#c4b5fd" }}>VisionX</h1>
-
+          <h1 style={{ color: "var(--vx-accent-soft)", fontSize: "23px" }}>VisionX</h1>
           <h2>{isRegister ? "Create Account" : "Welcome Back"}</h2>
 
-          <p style={{ color: "#a8a0bd" }}>
+          <p style={{ color: "var(--vx-muted)" }}>
             {isRegister
               ? "Join VisionX and explore AI tools"
               : "Login to your VisionX workspace"}
@@ -116,7 +129,7 @@ function Login() {
 
         <p style={{
           textAlign: "center",
-          color: "#aaa1bc",
+          color: "var(--vx-muted)",
           marginTop: "25px",
         }}>
           {isRegister
@@ -129,7 +142,7 @@ function Login() {
             style={{
               background: "none",
               border: "none",
-              color: "#a78bfa",
+              color: "var(--vx-accent)",
               fontWeight: "bold",
               cursor: "pointer",
               marginLeft: "6px",
@@ -143,7 +156,7 @@ function Login() {
           <Link
             to="/"
             style={{
-              color: "#a78bfa",
+              color: "var(--vx-accent)",
               textDecoration: "none",
             }}
           >
@@ -160,12 +173,12 @@ const fieldStyle = {
   display: "flex",
   alignItems: "center",
   gap: "12px",
-  background: "#0e071c",
-  border: "1px solid #392456",
+  background: "var(--vx-surface)",
+  border: "1px solid var(--vx-surface-hover)",
   borderRadius: "10px",
   padding: "0 14px",
   marginBottom: "18px",
-  color: "#a78bfa",
+  color: "var(--vx-accent)",
 };
 
 const inputStyle = {
@@ -174,7 +187,7 @@ const inputStyle = {
   background: "transparent",
   border: "none",
   outline: "none",
-  color: "white",
+  color: "var(--vx-text)",
   fontSize: "15px",
 };
 
@@ -183,8 +196,8 @@ const submitStyle = {
   padding: "15px",
   border: "none",
   borderRadius: "10px",
-  background: "linear-gradient(90deg, #6366f1, #9333ea)",
-  color: "white",
+  background: "var(--vx-brand-button)",
+  color: "var(--vx-text)",
   fontWeight: "bold",
   fontSize: "16px",
   cursor: "pointer",

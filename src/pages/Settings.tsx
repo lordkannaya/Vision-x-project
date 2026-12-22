@@ -1,6 +1,7 @@
 
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useTheme } from "../ThemeContext";
 import {
   User,
   Bell,
@@ -14,7 +15,6 @@ import {
   Mail,
   CheckCircle,
   Palette,
-  Sparkles,
   Shield,
   Monitor,
   Zap,
@@ -29,7 +29,7 @@ interface SettingsData {
 
 const defaultSettings: SettingsData = {
   notifications: true,
-  darkMode: false,
+  darkMode: true,
   twoFactor: false,
   email: "user@example.com",
 };
@@ -47,12 +47,15 @@ function getSavedSettings(): SettingsData {
 }
 
 function Settings() {
-  const [settings, setSettings] = useState<SettingsData>(
-    getSavedSettings
-  );
+  const { theme, setTheme } = useTheme();
+  const getInitialSettings = () => ({
+    ...getSavedSettings(),
+    darkMode: theme === "dark",
+  });
+  const [settings, setSettings] = useState<SettingsData>(getInitialSettings);
 
   const [savedSettings, setSavedSettings] =
-    useState<SettingsData>(getSavedSettings);
+    useState<SettingsData>(getInitialSettings);
 
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState<
@@ -63,6 +66,10 @@ function Settings() {
     field: keyof SettingsData,
     value: boolean | string
   ) => {
+    if (field === "darkMode" && typeof value === "boolean") {
+      setTheme(value ? "dark" : "light");
+    }
+
     setSettings((previous) => ({
       ...previous,
       [field]: value,
@@ -95,6 +102,7 @@ function Settings() {
 
   const cancelChanges = () => {
     setSettings({ ...savedSettings });
+    setTheme(savedSettings.darkMode ? "dark" : "light");
     setMessageType("info");
     setMessage("Your unsaved changes have been cancelled.");
   };
@@ -102,29 +110,16 @@ function Settings() {
   const isDark = settings.darkMode;
 
   const cardVariants = {
-    hidden: { opacity: 0, y: 30 },
+    hidden: { opacity: 0, y: 12 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.5 },
+      transition: { duration: 0.25 },
     },
   };
 
   return (
     <div style={styles.page}>
-      {/* BACKGROUND GLOW */}
-      <motion.div
-        animate={{ scale: [1, 1.15, 1], opacity: [0.4, 0.7, 0.4] }}
-        transition={{ duration: 7, repeat: Infinity }}
-        style={styles.glowOne}
-      />
-
-      <motion.div
-        animate={{ scale: [1, 1.2, 1] }}
-        transition={{ duration: 9, repeat: Infinity }}
-        style={styles.glowTwo}
-      />
-
       <div style={styles.container}>
 
         {/* HEADER */}
@@ -140,9 +135,8 @@ function Settings() {
             </p>
 
             <h1 style={styles.heading}>
-              <SettingsIcon size={29} color="#a78bfa" />
+              <SettingsIcon size={29} color="var(--vx-accent)" />
               Settings
-              <Sparkles size={22} color="#22d3ee" />
             </h1>
 
             <p style={styles.subtitle}>
@@ -150,13 +144,10 @@ function Settings() {
             </p>
           </div>
 
-          <motion.div
-            whileHover={{ scale: 1.05, rotate: 2 }}
-            style={styles.headerBadge}
-          >
-            <ShieldCheck size={17} color="#34d399" />
+          <div style={styles.headerBadge}>
+            <ShieldCheck size={17} color="var(--vx-success)" />
             Account Protected
-          </motion.div>
+          </div>
         </motion.div>
 
         {/* SUMMARY CARDS */}
@@ -174,7 +165,7 @@ function Settings() {
             icon={<Bell size={23} />}
             title="Notifications"
             value={settings.notifications ? "Enabled" : "Disabled"}
-            color="#22d3ee"
+            color="var(--vx-secondary)"
             variants={cardVariants}
           />
 
@@ -182,7 +173,7 @@ function Settings() {
             icon={<ShieldCheck size={23} />}
             title="Security"
             value={settings.twoFactor ? "2FA Enabled" : "Standard"}
-            color="#34d399"
+            color="var(--vx-success)"
             variants={cardVariants}
           />
 
@@ -190,7 +181,7 @@ function Settings() {
             icon={<Palette size={23} />}
             title="Appearance"
             value={isDark ? "Dark Mode" : "Light Mode"}
-            color="#a78bfa"
+            color="var(--vx-accent)"
             variants={cardVariants}
           />
         </motion.div>
@@ -204,7 +195,7 @@ function Settings() {
         >
           <div style={styles.sectionHeader}>
             <div style={styles.sectionIcon}>
-              <SettingsIcon size={22} color="#a78bfa" />
+              <SettingsIcon size={22} color="var(--vx-accent)" />
             </div>
 
             <div>
@@ -220,12 +211,12 @@ function Settings() {
           {/* ACCOUNT INFORMATION */}
           <SettingRow
             icon={<User size={21} />}
-            iconColor="#60a5fa"
+            iconColor="var(--vx-secondary)"
             title="Account Information"
             description="Manage your registered email address."
           >
             <div style={styles.emailWrapper}>
-              <Mail size={17} color="#a78bfa" />
+              <Mail size={17} color="var(--vx-accent)" />
 
               <input
                 type="email"
@@ -242,7 +233,7 @@ function Settings() {
           {/* NOTIFICATIONS */}
           <SettingRow
             icon={<Bell size={21} />}
-            iconColor="#22d3ee"
+            iconColor="var(--vx-secondary)"
             title="Notifications"
             description="Receive updates about your projects and activities."
           >
@@ -258,7 +249,7 @@ function Settings() {
           {/* SECURITY */}
           <SettingRow
             icon={<Lock size={21} />}
-            iconColor="#34d399"
+            iconColor="var(--vx-success)"
             title="Two-Factor Authentication"
             description="Add an extra layer of account protection."
           >
@@ -274,7 +265,7 @@ function Settings() {
           {/* APPEARANCE */}
           <SettingRow
             icon={isDark ? <Moon size={21} /> : <Sun size={21} />}
-            iconColor="#c084fc"
+            iconColor="var(--vx-accent)"
             title="Appearance"
             description="Choose your preferred display preference."
           >
@@ -292,7 +283,7 @@ function Settings() {
             <motion.button
               whileHover={{
                 scale: 1.04,
-                boxShadow: "0 8px 25px rgba(124,58,237,0.4)",
+                boxShadow: "0 8px 25px rgba(185,140,96,0.4)",
               }}
               whileTap={{ scale: 0.95 }}
               onClick={saveSettings}
@@ -327,19 +318,19 @@ function Settings() {
                     messageType === "success"
                       ? "rgba(16,185,129,0.12)"
                       : messageType === "error"
-                        ? "rgba(239,68,68,0.12)"
+                        ? "rgba(185,110,98,0.12)"
                         : "rgba(59,130,246,0.12)",
                   color:
                     messageType === "success"
-                      ? "#6ee7b7"
+                      ? "var(--vx-secondary-soft)"
                       : messageType === "error"
-                        ? "#fca5a5"
-                        : "#93c5fd",
+                        ? "var(--vx-danger-soft)"
+                        : "var(--vx-muted)",
                   borderColor:
                     messageType === "success"
-                      ? "rgba(52,211,153,0.3)"
+                      ? "rgba(145,169,155,0.3)"
                       : messageType === "error"
-                        ? "rgba(239,68,68,0.3)"
+                        ? "rgba(185,110,98,0.3)"
                         : "rgba(59,130,246,0.3)",
                 }}
               >
@@ -355,11 +346,11 @@ function Settings() {
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
-          whileHover={{ borderColor: "#22d3ee" }}
+          whileHover={{ borderColor: "var(--vx-secondary)" }}
           style={styles.securityCard}
         >
           <div style={styles.securityIcon}>
-            <Shield size={25} color="#22d3ee" />
+            <Shield size={25} color="var(--vx-secondary)" />
           </div>
 
           <div style={{ flex: 1 }}>
@@ -374,12 +365,9 @@ function Settings() {
             </p>
           </div>
 
-          <motion.div
-            animate={{ rotate: [0, 10, -10, 0] }}
-            transition={{ duration: 3, repeat: Infinity }}
-          >
-            <ShieldCheck size={28} color="#34d399" />
-          </motion.div>
+          <div>
+            <ShieldCheck size={28} color="var(--vx-success)" />
+          </div>
         </motion.div>
 
         {/* PREFERENCE INFORMATION */}
@@ -479,7 +467,7 @@ function SettingRow({
 }: SettingRowProps) {
   return (
     <motion.div
-      whileHover={{ backgroundColor: "rgba(139,92,246,0.06)" }}
+      whileHover={{ backgroundColor: "rgba(185,140,96,0.06)" }}
       style={styles.settingRow}
     >
       <div
@@ -526,12 +514,7 @@ function Toggle({ checked, onChange, label }: ToggleProps) {
       onClick={() => onChange(!checked)}
       style={{
         ...styles.toggle,
-        background: checked
-          ? "linear-gradient(100deg,#7c3aed,#2563eb)"
-          : "#40334f",
-        boxShadow: checked
-          ? "0 0 18px rgba(124,58,237,0.3)"
-          : "none",
+        background: checked ? "var(--vx-brand-button)" : "var(--vx-surface-hover)",
       }}
     >
       <motion.span
@@ -570,40 +553,16 @@ const styles: Record<string, CSSProperties> = {
   page: {
     minHeight: "100vh",
     padding: "30px",
-    background: "#0b0618",
-    color: "#f8fafc",
+    background: "var(--vx-page-bg)",
+    color: "var(--vx-text)",
     boxSizing: "border-box",
     position: "relative",
-    overflow: "hidden",
-    fontFamily: "Inter, sans-serif",
   },
   container: {
     maxWidth: "1150px",
     margin: "0 auto",
     position: "relative",
     zIndex: 1,
-  },
-  glowOne: {
-    position: "absolute",
-    width: "350px",
-    height: "350px",
-    top: "-140px",
-    right: "5%",
-    borderRadius: "50%",
-    background: "rgba(124,58,237,0.15)",
-    filter: "blur(100px)",
-    pointerEvents: "none",
-  },
-  glowTwo: {
-    position: "absolute",
-    width: "300px",
-    height: "300px",
-    top: "55%",
-    left: "-150px",
-    borderRadius: "50%",
-    background: "rgba(34,211,238,0.08)",
-    filter: "blur(100px)",
-    pointerEvents: "none",
   },
   header: {
     display: "flex",
@@ -614,7 +573,7 @@ const styles: Record<string, CSSProperties> = {
     marginBottom: "30px",
   },
   breadcrumb: {
-    color: "#a78bfa",
+    color: "var(--vx-accent)",
     fontSize: "11px",
     letterSpacing: "2px",
     fontWeight: 700,
@@ -627,7 +586,7 @@ const styles: Record<string, CSSProperties> = {
     margin: "8px 0",
   },
   subtitle: {
-    color: "#a69ab9",
+    color: "var(--vx-muted)",
     fontSize: "13px",
   },
   headerBadge: {
@@ -636,8 +595,8 @@ const styles: Record<string, CSSProperties> = {
     gap: "8px",
     padding: "11px 16px",
     borderRadius: "30px",
-    border: "1px solid rgba(52,211,153,0.25)",
-    background: "rgba(52,211,153,0.08)",
+    border: "1px solid rgba(145,169,155,0.25)",
+    background: "rgba(145,169,155,0.08)",
     fontSize: "12px",
   },
   summaryGrid: {
@@ -647,16 +606,16 @@ const styles: Record<string, CSSProperties> = {
     marginBottom: "25px",
   },
   summaryCard: {
-    background: "linear-gradient(145deg,#201333,#160e26)",
-    border: "1px solid rgba(139,92,246,0.2)",
-    borderRadius: "16px",
+    background: "var(--vx-surface)",
+    border: "1px solid rgba(185,140,96,0.2)",
+    borderRadius: "12px",
     padding: "21px",
   },
   summaryIcon: {
     marginBottom: "13px",
   },
   summaryTitle: {
-    color: "#a69ab9",
+    color: "var(--vx-muted)",
     fontSize: "11px",
     margin: "0 0 8px",
   },
@@ -665,9 +624,9 @@ const styles: Record<string, CSSProperties> = {
     margin: 0,
   },
   mainCard: {
-    background: "linear-gradient(145deg,#201333,#160e26)",
-    border: "1px solid rgba(139,92,246,0.25)",
-    borderRadius: "19px",
+    background: "var(--vx-surface)",
+    border: "1px solid rgba(185,140,96,0.25)",
+    borderRadius: "12px",
     padding: "27px",
     marginTop: "20px",
     boxShadow: "0 15px 45px rgba(0,0,0,0.15)",
@@ -682,7 +641,7 @@ const styles: Record<string, CSSProperties> = {
     width: "45px",
     height: "45px",
     borderRadius: "13px",
-    background: "rgba(167,139,250,0.13)",
+    background: "rgba(194,151,109,0.13)",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
@@ -692,7 +651,7 @@ const styles: Record<string, CSSProperties> = {
     margin: "0 0 5px",
   },
   description: {
-    color: "#a69ab9",
+    color: "var(--vx-muted)",
     fontSize: "12px",
     margin: 0,
   },
@@ -701,7 +660,7 @@ const styles: Record<string, CSSProperties> = {
     alignItems: "center",
     gap: "16px",
     padding: "21px 10px",
-    borderBottom: "1px solid rgba(139,92,246,0.16)",
+    borderBottom: "1px solid rgba(185,140,96,0.16)",
     borderRadius: "10px",
     transition: "background 0.3s",
   },
@@ -719,12 +678,12 @@ const styles: Record<string, CSSProperties> = {
     minWidth: 0,
   },
   settingTitle: {
-    color: "#f1eaff",
+    color: "var(--vx-text)",
     fontSize: "14px",
     margin: "0 0 6px",
   },
   settingDescription: {
-    color: "#a69ab9",
+    color: "var(--vx-muted)",
     fontSize: "11px",
     margin: 0,
     lineHeight: 1.5,
@@ -747,10 +706,10 @@ const styles: Record<string, CSSProperties> = {
     width: "100%",
     maxWidth: "330px",
     padding: "11px 13px",
-    border: "1px solid #65408a",
+    border: "1px solid var(--vx-border-strong)",
     borderRadius: "9px",
-    background: "#10051f",
-    color: "white",
+    background: "var(--vx-page-bg)",
+    color: "var(--vx-text)",
     outline: "none",
     boxSizing: "border-box",
     fontSize: "12px",
@@ -769,7 +728,7 @@ const styles: Record<string, CSSProperties> = {
     display: "block",
     width: "20px",
     height: "20px",
-    background: "#fff",
+    background: "var(--vx-text)",
     borderRadius: "50%",
     boxShadow: "0 2px 5px rgba(0,0,0,0.25)",
   },
@@ -787,8 +746,8 @@ const styles: Record<string, CSSProperties> = {
     padding: "13px 22px",
     border: "none",
     borderRadius: "10px",
-    background: "linear-gradient(100deg,#7138d4,#2563eb)",
-    color: "#fff",
+    background: "var(--vx-brand-button)",
+    color: "var(--vx-text)",
     cursor: "pointer",
     fontWeight: 700,
     fontSize: "12px",
@@ -799,10 +758,10 @@ const styles: Record<string, CSSProperties> = {
     justifyContent: "center",
     gap: "9px",
     padding: "13px 22px",
-    border: "1px solid #65408a",
+    border: "1px solid var(--vx-border-strong)",
     borderRadius: "10px",
-    background: "#39234e",
-    color: "#fff",
+    background: "var(--vx-surface-hover)",
+    color: "var(--vx-text)",
     cursor: "pointer",
     fontWeight: 600,
     fontSize: "12px",
@@ -839,12 +798,12 @@ const styles: Record<string, CSSProperties> = {
     flexShrink: 0,
   },
   securityTitle: {
-    color: "#67e8f9",
+    color: "var(--vx-secondary-soft)",
     fontSize: "14px",
     margin: "0 0 7px",
   },
   securityDescription: {
-    color: "#a5cbd2",
+    color: "var(--vx-muted)",
     fontSize: "11px",
     lineHeight: 1.7,
     margin: 0,
@@ -861,31 +820,31 @@ const styles: Record<string, CSSProperties> = {
     gap: "12px",
     padding: "17px",
     borderRadius: "13px",
-    background: "rgba(32,19,51,0.8)",
-    border: "1px solid rgba(139,92,246,0.17)",
+    background: "var(--vx-surface-raised)",
+    border: "1px solid var(--vx-border)",
   },
   infoIcon: {
     width: "37px",
     height: "37px",
     borderRadius: "10px",
-    background: "rgba(167,139,250,0.12)",
-    color: "#a78bfa",
+    background: "rgba(194,151,109,0.12)",
+    color: "var(--vx-accent)",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
   },
   infoTitle: {
-    color: "#a69ab9",
+    color: "var(--vx-muted)",
     fontSize: "10px",
     margin: "0 0 5px",
   },
   infoValue: {
-    color: "#f1eaff",
+    color: "var(--vx-text)",
     fontSize: "12px",
     margin: 0,
   },
   footer: {
-    color: "#75658d",
+    color: "var(--vx-subtle)",
     textAlign: "center",
     fontSize: "10px",
     marginTop: "32px",

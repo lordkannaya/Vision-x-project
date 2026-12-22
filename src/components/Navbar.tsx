@@ -10,7 +10,6 @@ import {
   Settings,
   LogOut,
   LayoutDashboard,
-  Sparkles,
   CheckCheck,
   X,
 } from "lucide-react";
@@ -33,21 +32,21 @@ const notifications = [
     title: "Image Analysis Completed",
     description: "Your AI image analysis is ready.",
     time: "2 min ago",
-    color: "#a78bfa",
+    color: "var(--vx-accent)",
   },
   {
     id: 2,
     title: "New Project Created",
     description: "Your new project was added successfully.",
     time: "15 min ago",
-    color: "#38bdf8",
+    color: "var(--vx-secondary)",
   },
   {
     id: 3,
     title: "Welcome to VisionX",
     description: "Explore your AI workspace and tools.",
     time: "1 hour ago",
-    color: "#34d399",
+    color: "var(--vx-success)",
   },
 ];
 
@@ -127,10 +126,9 @@ function Navbar() {
           align-items: center;
           justify-content: space-between;
           gap: 20px;
-          background: rgba(19, 11, 32, 0.92);
-          border-bottom: 1px solid rgba(167,139,250,0.13);
-          backdrop-filter: blur(18px);
-          color: #f8fafc;
+          background: var(--vx-surface);
+          border-bottom: 1px solid rgba(var(--vx-border-rgb), 0.08);
+          color: var(--vx-text);
           position: sticky;
           top: 0;
           z-index: 15;
@@ -140,13 +138,13 @@ function Navbar() {
         .vx-navbar-title {
           font-size: 19px;
           font-weight: 750;
-          color: #f8fafc;
+          color: var(--vx-text);
           letter-spacing: -0.4px;
           margin: 0;
         }
 
         .vx-navbar-subtitle {
-          color: #827696;
+          color: var(--vx-subtle);
           font-size: 11px;
           margin-top: 5px;
         }
@@ -158,16 +156,16 @@ function Navbar() {
           align-items: center;
           gap: 10px;
           padding: 0 13px;
-          background: rgba(39,27,59,0.7);
-          border: 1px solid rgba(167,139,250,0.16);
+          background: var(--vx-surface-raised);
+          border: 1px solid rgba(194,151,109,0.16);
           border-radius: 11px;
           transition: 0.25s ease;
         }
 
         .vx-search:focus-within {
-          border-color: #8b5cf6;
-          box-shadow: 0 0 0 3px rgba(139,92,246,0.12);
-          background: rgba(45,31,69,0.9);
+          border-color: var(--vx-brand-fill);
+          box-shadow: 0 0 0 3px rgba(185,140,96,0.12);
+          background: var(--vx-surface-hover);
         }
 
         .vx-search input {
@@ -176,12 +174,12 @@ function Navbar() {
           border: none;
           outline: none;
           background: transparent;
-          color: #fff;
+          color: var(--vx-text);
           font-size: 12px;
         }
 
         .vx-search input::placeholder {
-          color: #817693;
+          color: var(--vx-subtle);
         }
 
         .vx-navbar-icon-btn {
@@ -191,18 +189,18 @@ function Navbar() {
           align-items: center;
           justify-content: center;
           position: relative;
-          background: rgba(39,27,59,0.7);
-          border: 1px solid rgba(167,139,250,0.15);
+          background: var(--vx-surface-raised);
+          border: 1px solid rgba(194,151,109,0.15);
           border-radius: 11px;
-          color: #c4b5fd;
+          color: var(--vx-accent-soft);
           cursor: pointer;
           transition: 0.25s ease;
         }
 
         .vx-navbar-icon-btn:hover {
-          color: white;
-          background: rgba(124,58,237,0.25);
-          border-color: rgba(167,139,250,0.4);
+          color: var(--vx-text);
+          background: rgba(185,140,96,0.25);
+          border-color: rgba(194,151,109,0.4);
           transform: translateY(-2px);
         }
 
@@ -213,8 +211,7 @@ function Navbar() {
           width: 8px;
           height: 8px;
           border-radius: 50%;
-          background: #f472b6;
-          box-shadow: 0 0 8px #f472b6;
+          background: #c18d78;
         }
 
         .vx-profile-btn {
@@ -225,14 +222,14 @@ function Navbar() {
           border: 1px solid transparent;
           border-radius: 12px;
           background: transparent;
-          color: white;
+          color: var(--vx-text);
           cursor: pointer;
           transition: 0.25s;
         }
 
         .vx-profile-btn:hover {
-          background: rgba(139,92,246,0.12);
-          border-color: rgba(167,139,250,0.2);
+          background: rgba(185,140,96,0.12);
+          border-color: rgba(194,151,109,0.2);
         }
 
         .vx-avatar {
@@ -242,11 +239,10 @@ function Navbar() {
           display: flex;
           align-items: center;
           justify-content: center;
-          background: linear-gradient(135deg,#8b5cf6,#4f46e5);
-          color: white;
+          background: var(--vx-brand-fill);
+          color: var(--vx-text);
           font-size: 14px;
           font-weight: 800;
-          box-shadow: 0 0 16px rgba(139,92,246,0.3);
         }
 
         .vx-popup {
@@ -255,10 +251,10 @@ function Navbar() {
           right: 0;
           width: 320px;
           max-width: calc(100vw - 30px);
-          background: #1c1230;
-          border: 1px solid rgba(167,139,250,0.2);
+          background: var(--vx-surface-raised);
+          border: 1px solid rgba(194,151,109,0.2);
           border-radius: 15px;
-          box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+          box-shadow: 0 14px 32px rgba(0,0,0,0.3);
           overflow: hidden;
           z-index: 50;
         }
@@ -268,7 +264,7 @@ function Navbar() {
           align-items: center;
           justify-content: space-between;
           padding: 16px;
-          border-bottom: 1px solid rgba(167,139,250,0.12);
+          border-bottom: 1px solid rgba(194,151,109,0.12);
           gap: 8px;
         }
 
@@ -280,15 +276,15 @@ function Navbar() {
           padding: 14px 16px;
           background: transparent;
           border: none;
-          border-bottom: 1px solid rgba(167,139,250,0.08);
+          border-bottom: 1px solid rgba(194,151,109,0.08);
           text-align: left;
           cursor: pointer;
-          color: white;
+          color: var(--vx-text);
           transition: 0.2s;
         }
 
         .vx-popup-item:hover {
-          background: rgba(139,92,246,0.12);
+          background: rgba(185,140,96,0.12);
         }
 
         .vx-popup-item:last-child {
@@ -301,10 +297,10 @@ function Navbar() {
           top: 55px;
           width: 210px;
           padding: 8px;
-          border: 1px solid rgba(167,139,250,0.2);
+          border: 1px solid rgba(194,151,109,0.2);
           border-radius: 14px;
-          background: #1c1230;
-          box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+          background: var(--vx-surface-raised);
+          box-shadow: 0 14px 32px rgba(0,0,0,0.3);
           z-index: 50;
         }
 
@@ -314,7 +310,7 @@ function Navbar() {
           align-items: center;
           gap: 10px;
           padding: 11px;
-          color: #c4b5fd;
+          color: var(--vx-accent-soft);
           background: transparent;
           border: none;
           border-radius: 9px;
@@ -325,8 +321,8 @@ function Navbar() {
         }
 
         .vx-profile-menu button:hover {
-          background: rgba(139,92,246,0.15);
-          color: white;
+          background: rgba(185,140,96,0.15);
+          color: var(--vx-text);
         }
 
         @media(max-width: 700px) {
@@ -368,12 +364,11 @@ function Navbar() {
       {/* LEFT SECTION */}
       <div style={{ minWidth: 100 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 7 }}>
-          <Sparkles size={15} color="#a78bfa" />
           <span className="vx-navbar-title">{currentTitle}</span>
         </div>
 
         <div className="vx-navbar-subtitle">
-          Welcome back to your AI workspace
+          Your VisionX workspace
         </div>
       </div>
 
@@ -387,7 +382,7 @@ function Navbar() {
       >
         {/* SEARCH */}
         <form className="vx-search" onSubmit={handleSearch}>
-          <Search size={17} color="#a78bfa" />
+          <Search size={17} color="var(--vx-accent)" />
           <input
             type="text"
             placeholder="Search pages..."
@@ -425,7 +420,7 @@ function Navbar() {
                     <div style={{ fontSize: 14, fontWeight: 750 }}>
                       Notifications
                     </div>
-                    <div style={{ color: "#9185a8", fontSize: 10, marginTop: 4 }}>
+                    <div style={{ color: "var(--vx-muted)", fontSize: 10, marginTop: 4 }}>
                       {unreadCount} unread notifications
                     </div>
                   </div>
@@ -438,7 +433,7 @@ function Navbar() {
                       gap: 5,
                       border: "none",
                       background: "transparent",
-                      color: "#a78bfa",
+                      color: "var(--vx-accent)",
                       cursor: "pointer",
                       fontSize: 10,
                     }}
@@ -452,7 +447,7 @@ function Navbar() {
                     style={{
                       border: "none",
                       background: "transparent",
-                      color: "#9185a8",
+                      color: "var(--vx-muted)",
                       cursor: "pointer",
                     }}
                     aria-label="Close notifications"
@@ -490,7 +485,7 @@ function Navbar() {
                         <div
                           style={{
                             fontSize: 10,
-                            color: "#a99fbd",
+                            color: "var(--vx-muted)",
                             marginTop: 5,
                             lineHeight: 1.5,
                           }}
@@ -501,7 +496,7 @@ function Navbar() {
                         <div
                           style={{
                             fontSize: 9,
-                            color: "#817693",
+                            color: "var(--vx-subtle)",
                             marginTop: 6,
                           }}
                         >
@@ -510,7 +505,7 @@ function Navbar() {
                       </div>
 
                       {!isRead && (
-                        <span style={{ fontSize: 9, color: "#a78bfa" }}>
+                        <span style={{ fontSize: 9, color: "var(--vx-accent)" }}>
                           New
                         </span>
                       )}
@@ -539,12 +534,12 @@ function Navbar() {
                 VisionX User
               </div>
 
-              <div style={{ fontSize: 10, color: "#9185a8", marginTop: 3 }}>
+              <div style={{ fontSize: 10, color: "var(--vx-muted)", marginTop: 3 }}>
                 Premium Member
               </div>
             </div>
 
-            <ChevronDown size={15} color="#a99fbd" />
+            <ChevronDown size={15} color="var(--vx-muted)" />
           </motion.button>
 
           <AnimatePresence>
@@ -559,7 +554,7 @@ function Navbar() {
                 <div
                   style={{
                     padding: "10px 11px 13px",
-                    borderBottom: "1px solid rgba(167,139,250,0.12)",
+                    borderBottom: "1px solid rgba(194,151,109,0.12)",
                     marginBottom: 6,
                   }}
                 >
@@ -567,7 +562,7 @@ function Navbar() {
                     VisionX User
                   </div>
 
-                  <div style={{ color: "#9185a8", fontSize: 10, marginTop: 4 }}>
+                  <div style={{ color: "var(--vx-muted)", fontSize: 10, marginTop: 4 }}>
                     user@visionx.ai
                   </div>
                 </div>
@@ -605,7 +600,7 @@ function Navbar() {
                 <div
                   style={{
                     height: 1,
-                    background: "rgba(167,139,250,0.12)",
+                    background: "rgba(194,151,109,0.12)",
                     margin: "6px 0",
                   }}
                 />
@@ -615,7 +610,7 @@ function Navbar() {
                     navigate("/login");
                     setShowProfile(false);
                   }}
-                  style={{ color: "#f87171" }}
+                  style={{ color: "var(--vx-danger)" }}
                 >
                   <LogOut size={15} />
                   Go to Login

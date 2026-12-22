@@ -16,7 +16,6 @@ import {
   Sparkles,
   ChevronRight,
   Zap,
-  BrainCircuit,
   History,
 } from "lucide-react";
 
@@ -52,11 +51,8 @@ function Sidebar() {
   const navigate = useNavigate();
 
   return (
-    <motion.aside
+    <aside
       className="visionx-sidebar"
-      initial={{ x: -70, opacity: 0 }}
-      animate={{ x: 0, opacity: 1 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
       style={{
         position: "relative",
         zIndex: 20,
@@ -71,9 +67,9 @@ function Sidebar() {
           width: 250px;
           min-height: 100vh;
           padding: 22px 15px;
-          background: linear-gradient(180deg, #170d29 0%, #10091d 100%);
-          border-right: 1px solid rgba(167,139,250,0.15);
-          color: #f8fafc;
+          background: var(--vx-surface);
+          border-right: 1px solid rgba(var(--vx-border-rgb), 0.08);
+          color: var(--vx-text);
         }
 
         .sidebar-logo {
@@ -81,7 +77,7 @@ function Sidebar() {
           align-items: center;
           gap: 12px;
           padding: 4px 8px 25px;
-          border-bottom: 1px solid rgba(167,139,250,0.12);
+          border-bottom: 1px solid rgba(var(--vx-border-rgb), 0.08);
           margin-bottom: 23px;
         }
 
@@ -92,13 +88,14 @@ function Sidebar() {
           width: 43px;
           height: 43px;
           border-radius: 14px;
-          color: white;
-          background: linear-gradient(135deg,#8b5cf6,#4f46e5);
-          box-shadow: 0 0 24px rgba(139,92,246,0.4);
+          color: var(--vx-text);
+          background: var(--vx-brand-fill);
+          font-size: 15px;
+          font-weight: 700;
         }
 
         .sidebar-heading {
-          color: #796d91;
+          color: var(--vx-subtle);
           font-size: 10px;
           font-weight: 800;
           letter-spacing: 1.5px;
@@ -120,7 +117,7 @@ function Sidebar() {
           padding: 11px 12px;
           border-radius: 11px;
           text-decoration: none;
-          color: #a99fbd;
+          color: var(--vx-muted);
           font-size: 13px;
           font-weight: 550;
           transition: all 0.25s ease;
@@ -128,25 +125,19 @@ function Sidebar() {
         }
 
         .sidebar-link:hover {
-          color: #fff;
-          background: rgba(139,92,246,0.12);
-          transform: translateX(3px);
+          color: var(--vx-text);
+          background: rgba(195,151,109,0.09);
         }
 
         .sidebar-link.active {
-          color: #fff;
-          background: linear-gradient(
-            100deg,
-            rgba(124,58,237,0.28),
-            rgba(79,70,229,0.12)
-          );
-          border: 1px solid rgba(167,139,250,0.22);
-          box-shadow: inset 3px 0 0 #a78bfa, 0 5px 20px rgba(124,58,237,0.08);
+          color: var(--vx-text);
+          background: rgba(195,151,109,0.12);
+          border: 1px solid rgba(194,151,109,0.18);
+          box-shadow: inset 3px 0 0 var(--vx-accent);
         }
 
         .sidebar-link.active svg {
-          color: #c4b5fd;
-          filter: drop-shadow(0 0 5px rgba(167,139,250,0.55));
+          color: var(--vx-accent-soft);
         }
 
         .sidebar-link span {
@@ -164,12 +155,8 @@ function Sidebar() {
           padding: 16px;
           margin: 17px 2px 12px;
           border-radius: 15px;
-          border: 1px solid rgba(167,139,250,0.2);
-          background: linear-gradient(
-            135deg,
-            rgba(124,58,237,0.2),
-            rgba(37,99,235,0.12)
-          );
+          border: 1px solid rgba(194,151,109,0.2);
+          background: var(--vx-surface-raised);
         }
 
         .sidebar-new-project {
@@ -181,8 +168,8 @@ function Sidebar() {
           padding: 11px;
           border: none;
           border-radius: 10px;
-          background: linear-gradient(110deg,#7c3aed,#4f46e5);
-          color: white;
+          background: var(--vx-brand-fill);
+          color: var(--vx-text);
           font-size: 12px;
           font-weight: 700;
           cursor: pointer;
@@ -191,7 +178,7 @@ function Sidebar() {
 
         .sidebar-new-project:hover {
           transform: translateY(-2px);
-          box-shadow: 0 5px 20px rgba(124,58,237,0.35);
+          box-shadow: 0 5px 14px rgba(0,0,0,0.22);
         }
 
         .sidebar-support {
@@ -199,7 +186,7 @@ function Sidebar() {
           align-items: center;
           gap: 10px;
           padding: 11px;
-          color: #a99fbd;
+          color: var(--vx-muted);
           font-size: 12px;
           text-decoration: none;
           border-radius: 10px;
@@ -207,8 +194,8 @@ function Sidebar() {
         }
 
         .sidebar-support:hover {
-          color: white;
-          background: rgba(139,92,246,0.12);
+          color: var(--vx-text);
+          background: rgba(195,151,109,0.09);
         }
 
         @media(max-width: 900px) {
@@ -243,7 +230,7 @@ function Sidebar() {
           }
 
           .sidebar-link.active {
-            box-shadow: inset 0 -2px 0 #a78bfa;
+            box-shadow: inset 0 -2px 0 var(--vx-accent);
           }
 
           .sidebar-support {
@@ -253,33 +240,16 @@ function Sidebar() {
       `}</style>
 
       {/* LOGO */}
-      <motion.div
-        className="sidebar-logo"
-        whileHover={{ scale: 1.03 }}
-      >
-        <motion.div
-          className="sidebar-logo-icon"
-          animate={{
-            boxShadow: [
-              "0 0 15px rgba(139,92,246,0.25)",
-              "0 0 30px rgba(139,92,246,0.55)",
-              "0 0 15px rgba(139,92,246,0.25)",
-            ],
-          }}
-          transition={{ duration: 3, repeat: Infinity }}
-        >
-          <BrainCircuit size={25} />
-        </motion.div>
+      <div className="sidebar-logo">
+        <div className="sidebar-logo-icon">V</div>
 
         <div>
           <div
             style={{
               fontSize: 20,
-              fontWeight: 850,
+              fontWeight: 700,
               letterSpacing: "-0.8px",
-              background: "linear-gradient(90deg,#fff,#c4b5fd)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
+              color: "var(--vx-text)",
             }}
           >
             VisionX
@@ -287,44 +257,31 @@ function Sidebar() {
 
           <div
             style={{
-              color: "#827696",
+              color: "var(--vx-subtle)",
               fontSize: 9,
               letterSpacing: 2,
               marginTop: 3,
             }}
           >
-            AI INTELLIGENCE
+            WORKSPACE
           </div>
         </div>
-      </motion.div>
+      </div>
 
       {/* MENU */}
       <nav>
-        {menuItems.map((section, sectionIndex) => (
+        {menuItems.map((section) => (
           <div key={section.heading}>
-            <motion.div
-              className="sidebar-heading"
-              initial={{ opacity: 0, x: -10 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: sectionIndex * 0.1 }}
-            >
+            <div className="sidebar-heading">
               {section.heading}
-            </motion.div>
+            </div>
 
             <div className="sidebar-nav">
-              {section.items.map((item, itemIndex) => {
+              {section.items.map((item) => {
                 const Icon = item.icon;
 
                 return (
-                  <motion.div
-                    key={item.path}
-                    initial={{ opacity: 0, x: -15 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{
-                      delay: 0.12 + sectionIndex * 0.1 + itemIndex * 0.04,
-                    }}
-                    whileHover={{ x: 3 }}
-                  >
+                  <div key={item.path}>
                     <NavLink
                       to={item.path}
                       className={({ isActive }) =>
@@ -339,7 +296,7 @@ function Sidebar() {
                         style={{ opacity: 0.5 }}
                       />
                     </NavLink>
-                  </motion.div>
+                  </div>
                 );
               })}
             </div>
@@ -350,18 +307,15 @@ function Sidebar() {
       <div className="sidebar-spacer" />
 
       {/* PRO CARD */}
-      <motion.div
+      <div
         className="sidebar-pro-card"
-        initial={{ opacity: 0, y: 15 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.6 }}
       >
         <div
           style={{
             display: "flex",
             alignItems: "center",
             gap: 7,
-            color: "#c4b5fd",
+            color: "var(--vx-accent-soft)",
             fontWeight: 750,
             fontSize: 12,
           }}
@@ -373,7 +327,7 @@ function Sidebar() {
         <p
           style={{
             fontSize: 10,
-            color: "#a99fbd",
+            color: "var(--vx-muted)",
             lineHeight: 1.6,
             margin: "9px 0 13px",
           }}
@@ -389,7 +343,7 @@ function Sidebar() {
           <Zap size={14} />
           Explore Plans
         </motion.button>
-      </motion.div>
+      </div>
 
       {/* NEW PROJECT */}
       <motion.button
@@ -402,16 +356,13 @@ function Sidebar() {
       </motion.button>
 
       {/* SUPPORT */}
-      <motion.div
-        whileHover={{ x: 3 }}
-        style={{ marginTop: 10 }}
-      >
+      <div style={{ marginTop: 10 }}>
         <NavLink to="/settings" className="sidebar-support">
           <Headphones size={17} />
           <span>Help & Support</span>
         </NavLink>
-      </motion.div>
-    </motion.aside>
+      </div>
+    </aside>
   );
 }
 

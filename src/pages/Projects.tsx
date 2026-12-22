@@ -131,28 +131,28 @@ function Projects() {
       title: "Total Projects",
       value: projects.length,
       icon: <FolderKanban size={23} />,
-      color: "#a78bfa",
-      bg: "rgba(139,92,246,0.15)",
+      color: "var(--vx-accent)",
+      bg: "rgba(185,140,96,0.15)",
     },
     {
       title: "Completed",
       value: completed,
       icon: <CheckCircle size={23} />,
-      color: "#34d399",
-      bg: "rgba(52,211,153,0.12)",
+      color: "var(--vx-success)",
+      bg: "rgba(145,169,155,0.12)",
     },
     {
       title: "In Progress",
       value: inProgress,
       icon: <Activity size={23} />,
-      color: "#38bdf8",
+      color: "var(--vx-secondary)",
       bg: "rgba(56,189,248,0.12)",
     },
     {
       title: "Pending",
       value: pending,
       icon: <Clock size={23} />,
-      color: "#fbbf24",
+      color: "#c8a265",
       bg: "rgba(251,191,36,0.12)",
     },
   ];
@@ -203,7 +203,7 @@ function Projects() {
               <div style={formHeader}>
                 <div>
                   <div style={formTitleRow}>
-                    <Sparkles size={20} color="#a78bfa" />
+                    <Sparkles size={20} color="var(--vx-accent)" />
                     <h3 style={{ margin: 0 }}>Create New Project</h3>
                   </div>
                   <p style={descriptionStyle}>
@@ -318,7 +318,7 @@ function Projects() {
       {/* SEARCH AND FILTER */}
       <div style={toolbar}>
         <div style={searchBox}>
-          <Search size={18} color="#a78bfa" />
+          <Search size={18} color="var(--vx-accent)" />
 
           <input
             type="text"
@@ -367,10 +367,10 @@ function Projects() {
           {filteredProjects.map((project, index) => {
             const statusColor =
               project.status === "Completed"
-                ? "#34d399"
+                ? "var(--vx-success)"
                 : project.status === "Pending"
-                  ? "#fbbf24"
-                  : "#38bdf8";
+                  ? "#c8a265"
+                  : "var(--vx-secondary)";
 
             return (
               <motion.div
@@ -388,7 +388,7 @@ function Projects() {
               >
                 <div style={projectTop}>
                   <div style={projectIcon}>
-                    <FolderKanban size={24} color="#a78bfa" />
+                    <FolderKanban size={24} color="var(--vx-accent)" />
                   </div>
 
                   <button
@@ -421,7 +421,7 @@ function Projects() {
 
                 <div style={progressHeader}>
                   <span>Project Progress</span>
-                  <strong style={{ color: "white" }}>
+                  <strong style={{ color: "var(--vx-text)" }}>
                     {project.progress}%
                   </strong>
                 </div>
@@ -435,8 +435,8 @@ function Projects() {
                       ...progressBar,
                       background:
                         project.status === "Completed"
-                          ? "linear-gradient(90deg,#059669,#34d399)"
-                          : "linear-gradient(90deg,#7138d4,#22bce5)",
+                          ? "#829b82"
+                          : "var(--vx-brand-fill)",
                     }}
                   />
                 </div>
@@ -475,9 +475,9 @@ function Projects() {
           animate={{ opacity: 1, scale: 1 }}
           style={emptyState}
         >
-          <FolderKanban size={48} color="#a78bfa" />
+          <FolderKanban size={48} color="var(--vx-accent)" />
 
-          <h3 style={{ color: "white", marginTop: "15px" }}>
+          <h3 style={{ color: "var(--vx-text)", marginTop: "15px" }}>
             No Projects Found
           </h3>
 
@@ -499,7 +499,7 @@ function Projects() {
 
       {/* FOOTER */}
       <div style={footerStyle}>
-        <TrendingUp size={17} color="#34d399" />
+        <TrendingUp size={17} color="var(--vx-success)" />
         <span>
           Your project changes are saved automatically in this browser.
         </span>
@@ -513,7 +513,7 @@ function Projects() {
 const pageStyle: CSSProperties = {
   minHeight: "100vh",
   padding: "30px",
-  color: "#f8fafc",
+  color: "var(--vx-text)",
   background: "transparent",
 };
 
@@ -526,7 +526,7 @@ const headerStyle: CSSProperties = {
 };
 
 const eyebrowStyle: CSSProperties = {
-  color: "#a78bfa",
+  color: "var(--vx-accent)",
   fontSize: "11px",
   letterSpacing: "2px",
   fontWeight: 800,
@@ -539,7 +539,7 @@ const headingStyle: CSSProperties = {
 };
 
 const descriptionStyle: CSSProperties = {
-  color: "#a69ab9",
+  color: "var(--vx-muted)",
   fontSize: "12px",
   marginTop: "7px",
 };
@@ -552,19 +552,19 @@ const primaryButton: CSSProperties = {
   padding: "12px 18px",
   border: "none",
   borderRadius: "10px",
-  background: "linear-gradient(100deg,#7138d4,#22bce5)",
-  color: "white",
+  background: "var(--vx-brand-button)",
+  color: "var(--vx-text)",
   fontWeight: 700,
   fontSize: "13px",
   cursor: "pointer",
-  boxShadow: "0 5px 20px rgba(139,92,246,0.2)",
+  boxShadow: "0 5px 20px rgba(185,140,96,0.2)",
 };
 
 const formCard: CSSProperties = {
   marginTop: "24px",
   padding: "23px",
-  background: "linear-gradient(145deg,#241337,#1a102b)",
-  border: "1px solid #65408a",
+  background: "var(--vx-surface-raised)",
+  border: "1px solid var(--vx-border-strong)",
   borderRadius: "16px",
 };
 
@@ -589,7 +589,7 @@ const formRow: CSSProperties = {
 
 const closeButton: CSSProperties = {
   background: "transparent",
-  color: "#a69ab9",
+  color: "var(--vx-muted)",
   border: "none",
   cursor: "pointer",
 };
@@ -598,10 +598,10 @@ const inputStyle: CSSProperties = {
   flex: 1,
   minWidth: "200px",
   padding: "13px",
-  background: "#10051f",
-  border: "1px solid #65408a",
+  background: "var(--vx-page-bg)",
+  border: "1px solid var(--vx-border-strong)",
   borderRadius: "9px",
-  color: "white",
+  color: "var(--vx-text)",
   outline: "none",
 };
 
@@ -613,8 +613,8 @@ const statsGrid: CSSProperties = {
 };
 
 const statCard: CSSProperties = {
-  background: "linear-gradient(145deg,#241337,#1a102b)",
-  border: "1px solid rgba(139,92,246,0.2)",
+  background: "var(--vx-surface-raised)",
+  border: "1px solid rgba(185,140,96,0.2)",
   borderRadius: "16px",
   padding: "22px",
   minWidth: 0,
@@ -627,7 +627,7 @@ const statTop: CSSProperties = {
 };
 
 const statLabel: CSSProperties = {
-  color: "#a69ab9",
+  color: "var(--vx-muted)",
   fontSize: "13px",
 };
 
@@ -653,15 +653,15 @@ const statFooter: CSSProperties = {
 };
 
 const mutedText: CSSProperties = {
-  color: "#88799c",
+  color: "var(--vx-subtle)",
   fontSize: "11px",
 };
 
 const overviewCard: CSSProperties = {
   marginTop: "22px",
   padding: "23px",
-  background: "linear-gradient(145deg,#241337,#1a102b)",
-  border: "1px solid #39234e",
+  background: "var(--vx-surface-raised)",
+  border: "1px solid var(--vx-surface-hover)",
   borderRadius: "16px",
 };
 
@@ -681,13 +681,13 @@ const sectionTitle: CSSProperties = {
 const averageValue: CSSProperties = {
   fontSize: "25px",
   fontWeight: 800,
-  color: "#a78bfa",
+  color: "var(--vx-accent)",
 };
 
 const overallTrack: CSSProperties = {
   width: "100%",
   height: "10px",
-  background: "#39234e",
+  background: "var(--vx-surface-hover)",
   borderRadius: "20px",
   marginTop: "22px",
   overflow: "hidden",
@@ -696,7 +696,7 @@ const overallTrack: CSSProperties = {
 const overallBar: CSSProperties = {
   height: "100%",
   borderRadius: "20px",
-  background: "linear-gradient(90deg,#7138d4,#22bce5)",
+  background: "var(--vx-brand-fill)",
 };
 
 const toolbar: CSSProperties = {
@@ -712,8 +712,8 @@ const searchBox: CSSProperties = {
   display: "flex",
   alignItems: "center",
   gap: "10px",
-  background: "#241337",
-  border: "1px solid #43275d",
+  background: "var(--vx-surface-raised)",
+  border: "1px solid var(--vx-surface-hover)",
   borderRadius: "10px",
   padding: "0 14px",
   flex: 1,
@@ -727,23 +727,23 @@ const searchInput: CSSProperties = {
   padding: "13px 0",
   background: "transparent",
   border: "none",
-  color: "white",
+  color: "var(--vx-text)",
   outline: "none",
   fontSize: "13px",
 };
 
 const clearButton: CSSProperties = {
   background: "transparent",
-  color: "#a69ab9",
+  color: "var(--vx-muted)",
   border: "none",
   cursor: "pointer",
 };
 
 const selectStyle: CSSProperties = {
   padding: "13px 16px",
-  background: "#241337",
-  color: "white",
-  border: "1px solid #43275d",
+  background: "var(--vx-surface-raised)",
+  color: "var(--vx-text)",
+  border: "1px solid var(--vx-surface-hover)",
   borderRadius: "10px",
   outline: "none",
   cursor: "pointer",
@@ -761,8 +761,8 @@ const projectsGrid: CSSProperties = {
 };
 
 const projectCard: CSSProperties = {
-  background: "linear-gradient(145deg,#241337,#1a102b)",
-  border: "1px solid #39234e",
+  background: "var(--vx-surface-raised)",
+  border: "1px solid var(--vx-surface-hover)",
   borderRadius: "17px",
   padding: "22px",
   minWidth: 0,
@@ -779,7 +779,7 @@ const projectIcon: CSSProperties = {
   width: "48px",
   height: "48px",
   borderRadius: "13px",
-  background: "rgba(139,92,246,0.15)",
+  background: "rgba(185,140,96,0.15)",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
@@ -788,7 +788,7 @@ const projectIcon: CSSProperties = {
 const deleteButton: CSSProperties = {
   border: "1px solid rgba(244,63,94,0.25)",
   background: "rgba(244,63,94,0.1)",
-  color: "#fb7185",
+  color: "var(--vx-danger)",
   padding: "9px",
   borderRadius: "9px",
   cursor: "pointer",
@@ -823,12 +823,12 @@ const progressHeader: CSSProperties = {
   marginTop: "25px",
   marginBottom: "10px",
   fontSize: "12px",
-  color: "#a69ab9",
+  color: "var(--vx-muted)",
 };
 
 const progressTrack: CSSProperties = {
   height: "8px",
-  background: "#39234e",
+  background: "var(--vx-surface-hover)",
   borderRadius: "10px",
   overflow: "hidden",
 };
@@ -841,28 +841,28 @@ const progressBar: CSSProperties = {
 const updateSection: CSSProperties = {
   marginTop: "20px",
   paddingTop: "15px",
-  borderTop: "1px solid #39234e",
+  borderTop: "1px solid var(--vx-surface-hover)",
 };
 
 const updateLabel: CSSProperties = {
   display: "flex",
   justifyContent: "space-between",
-  color: "#a69ab9",
+  color: "var(--vx-muted)",
   fontSize: "11px",
 };
 
 const rangeInput: CSSProperties = {
   width: "100%",
   marginTop: "12px",
-  accentColor: "#8b5cf6",
+  accentColor: "var(--vx-brand-fill)",
   cursor: "pointer",
 };
 
 const emptyState: CSSProperties = {
   textAlign: "center",
   padding: "55px 20px",
-  background: "#241337",
-  border: "1px solid #39234e",
+  background: "var(--vx-surface-raised)",
+  border: "1px solid var(--vx-surface-hover)",
   borderRadius: "16px",
   marginTop: "22px",
 };
@@ -873,10 +873,10 @@ const footerStyle: CSSProperties = {
   gap: "10px",
   marginTop: "25px",
   padding: "17px",
-  background: "#241337",
-  border: "1px solid #39234e",
+  background: "var(--vx-surface-raised)",
+  border: "1px solid var(--vx-surface-hover)",
   borderRadius: "12px",
-  color: "#a69ab9",
+  color: "var(--vx-muted)",
   fontSize: "12px",
 };
 

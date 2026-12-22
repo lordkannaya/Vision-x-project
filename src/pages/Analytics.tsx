@@ -71,10 +71,10 @@ const activityData = [
 ];
 
 const tooltipStyle = {
-  backgroundColor: "#1c1533",
-  border: "1px solid rgba(167,139,250,0.35)",
+  backgroundColor: "var(--vx-surface-raised)",
+  border: "1px solid rgba(194,151,109,0.35)",
   borderRadius: "12px",
-  color: "#fff",
+  color: "var(--vx-text)",
 };
 
 function Analytics() {
@@ -92,31 +92,31 @@ function Analytics() {
       value: "12,450",
       change: "+12.5%",
       icon: <Users size={22} />,
-      color: "#60a5fa",
-      bg: "rgba(37,99,235,0.15)",
+      color: "var(--vx-secondary)",
+      bg: "rgba(145,169,155,0.15)",
     },
     {
       title: "Page Views",
       value: "28,900",
       change: "+18.2%",
       icon: <Eye size={22} />,
-      color: "#c084fc",
-      bg: "rgba(147,51,234,0.15)",
+      color: "var(--vx-accent)",
+      bg: "rgba(185,140,96,0.15)",
     },
     {
       title: "Growth Rate",
       value: "+24%",
       change: "+8.4%",
       icon: <TrendingUp size={22} />,
-      color: "#34d399",
-      bg: "rgba(22,163,74,0.15)",
+      color: "var(--vx-success)",
+      bg: "rgba(145,169,155,0.15)",
     },
     {
       title: "Total Revenue",
       value: "₹5,400",
       change: "+15.3%",
       icon: <Wallet size={22} />,
-      color: "#fb923c",
+      color: "#cb9c6e",
       bg: "rgba(234,88,12,0.15)",
     },
   ];
@@ -143,7 +143,7 @@ function Analytics() {
         </div>
 
         <div style={statusBadge}>
-          <Activity size={17} color="#34d399" />
+          <Activity size={17} color="var(--vx-success)" />
           <span>Analytics Dashboard</span>
           <span style={liveDot} />
         </div>
@@ -201,7 +201,7 @@ function Analytics() {
       <div style={sectionHeader}>
         <div>
           <h2 style={sectionTitle}>
-            <ChartNoAxesCombined size={21} color="#a78bfa" />
+            <ChartNoAxesCombined size={21} color="var(--vx-accent)" />
             Performance Analytics
           </h2>
           <p style={descriptionStyle}>
@@ -210,7 +210,7 @@ function Analytics() {
         </div>
 
         <div style={filterContainer}>
-          <CalendarDays size={16} color="#a78bfa" />
+          <CalendarDays size={16} color="var(--vx-accent)" />
 
           {["6M", "12M"].map((item) => (
             <button
@@ -245,20 +245,20 @@ function Analytics() {
             <BarChart data={visibleUsers}>
               <CartesianGrid
                 strokeDasharray="3 3"
-                stroke="#39234e"
+                stroke="var(--vx-surface-hover)"
                 vertical={false}
               />
 
               <XAxis
                 dataKey="month"
-                stroke="#a69ab9"
+                stroke="var(--vx-muted)"
                 tick={{ fontSize: 11 }}
                 axisLine={false}
                 tickLine={false}
               />
 
               <YAxis
-                stroke="#a69ab9"
+                stroke="var(--vx-muted)"
                 tick={{ fontSize: 11 }}
                 axisLine={false}
                 tickLine={false}
@@ -266,13 +266,13 @@ function Analytics() {
 
               <Tooltip
                 contentStyle={tooltipStyle}
-                cursor={{ fill: "rgba(139,92,246,0.08)" }}
+                cursor={{ fill: "rgba(185,140,96,0.08)" }}
               />
 
               <Bar
                 dataKey="users"
                 name="Users"
-                fill="#8b5cf6"
+                fill="var(--vx-brand-fill)"
                 radius={[7, 7, 0, 0]}
                 animationDuration={1200}
               />
@@ -296,20 +296,20 @@ function Analytics() {
             <LineChart data={visibleRevenue}>
               <CartesianGrid
                 strokeDasharray="3 3"
-                stroke="#39234e"
+                stroke="var(--vx-surface-hover)"
                 vertical={false}
               />
 
               <XAxis
                 dataKey="month"
-                stroke="#a69ab9"
+                stroke="var(--vx-muted)"
                 tick={{ fontSize: 11 }}
                 axisLine={false}
                 tickLine={false}
               />
 
               <YAxis
-                stroke="#a69ab9"
+                stroke="var(--vx-muted)"
                 tick={{ fontSize: 11 }}
                 tickFormatter={(value) => `₹${value}`}
                 axisLine={false}
@@ -324,10 +324,10 @@ function Analytics() {
               <Line
                 type="monotone"
                 dataKey="revenue"
-                stroke="#34d399"
+                stroke="var(--vx-success)"
                 strokeWidth={3}
-                dot={{ fill: "#34d399", r: 4 }}
-                activeDot={{ r: 7, stroke: "#fff", strokeWidth: 2 }}
+                dot={{ fill: "var(--vx-success)", r: 4 }}
+                activeDot={{ r: 7, stroke: "var(--vx-text)", strokeWidth: 2 }}
                 animationDuration={1400}
               />
             </LineChart>
@@ -345,7 +345,7 @@ function Analytics() {
           style={chartCard}
         >
           <div style={chartHeading}>
-            <Sparkles color="#a78bfa" size={22} />
+            <Sparkles color="var(--vx-accent)" size={22} />
             <h3 style={chartTitle}>AI Analysis Activity</h3>
           </div>
 
@@ -365,12 +365,12 @@ function Analytics() {
                 >
                   <stop
                     offset="0%"
-                    stopColor="#38bdf8"
+                    stopColor="var(--vx-secondary)"
                     stopOpacity={0.4}
                   />
                   <stop
                     offset="100%"
-                    stopColor="#38bdf8"
+                    stopColor="var(--vx-secondary)"
                     stopOpacity={0.02}
                   />
                 </linearGradient>
@@ -378,20 +378,20 @@ function Analytics() {
 
               <CartesianGrid
                 strokeDasharray="3 3"
-                stroke="#39234e"
+                stroke="var(--vx-surface-hover)"
                 vertical={false}
               />
 
               <XAxis
                 dataKey="day"
-                stroke="#a69ab9"
+                stroke="var(--vx-muted)"
                 tick={{ fontSize: 11 }}
                 axisLine={false}
                 tickLine={false}
               />
 
               <YAxis
-                stroke="#a69ab9"
+                stroke="var(--vx-muted)"
                 axisLine={false}
                 tickLine={false}
               />
@@ -402,7 +402,7 @@ function Analytics() {
                 type="monotone"
                 dataKey="analysis"
                 name="Analyses"
-                stroke="#38bdf8"
+                stroke="var(--vx-secondary)"
                 fill="url(#activityGradient)"
                 strokeWidth={3}
                 animationDuration={1300}
@@ -432,22 +432,22 @@ function Analytics() {
             {
               name: "Active Users",
               value: "12,450 users",
-              icon: <Users size={20} color="#60a5fa" />,
+              icon: <Users size={20} color="var(--vx-secondary)" />,
             },
             {
               name: "Total Views",
               value: "28,900 views",
-              icon: <Eye size={20} color="#c084fc" />,
+              icon: <Eye size={20} color="var(--vx-accent)" />,
             },
             {
               name: "AI Activities",
               value: "440 analyses",
-              icon: <Sparkles size={20} color="#fbbf24" />,
+              icon: <Sparkles size={20} color="#c8a265" />,
             },
             {
               name: "Revenue",
               value: "₹5,400 earned",
-              icon: <Wallet size={20} color="#fb923c" />,
+              icon: <Wallet size={20} color="#cb9c6e" />,
             },
           ].map((item, index) => (
             <motion.div
@@ -465,7 +465,7 @@ function Analytics() {
               </div>
 
               <ArrowUpRight
-                color="#34d399"
+                color="var(--vx-success)"
                 size={19}
                 style={{ opacity: index === 2 ? 0.5 : 1 }}
               />
@@ -493,7 +493,7 @@ function Analytics() {
 const pageStyle: CSSProperties = {
   padding: "30px",
   minHeight: "100vh",
-  color: "#f8fafc",
+  color: "var(--vx-text)",
   background: "transparent",
 };
 
@@ -506,7 +506,7 @@ const headerStyle: CSSProperties = {
 };
 
 const eyebrowStyle: CSSProperties = {
-  color: "#a78bfa",
+  color: "var(--vx-accent)",
   fontSize: "11px",
   letterSpacing: "2px",
   fontWeight: 800,
@@ -519,7 +519,7 @@ const headingStyle: CSSProperties = {
 };
 
 const descriptionStyle: CSSProperties = {
-  color: "#a69ab9",
+  color: "var(--vx-muted)",
   fontSize: "13px",
   marginTop: "7px",
 };
@@ -530,9 +530,9 @@ const statusBadge: CSSProperties = {
   gap: "10px",
   padding: "12px 17px",
   borderRadius: "12px",
-  background: "rgba(40,22,61,0.8)",
-  border: "1px solid rgba(139,92,246,0.3)",
-  color: "#c4b5fd",
+  background: "var(--vx-surface-raised)",
+  border: "1px solid var(--vx-border)",
+  color: "var(--vx-accent-soft)",
   fontSize: "12px",
 };
 
@@ -540,8 +540,8 @@ const liveDot: CSSProperties = {
   width: "7px",
   height: "7px",
   borderRadius: "50%",
-  background: "#34d399",
-  boxShadow: "0 0 10px #34d399",
+  background: "var(--vx-success)",
+  boxShadow: "0 0 10px var(--vx-success)",
 };
 
 const statsGrid: CSSProperties = {
@@ -552,8 +552,8 @@ const statsGrid: CSSProperties = {
 };
 
 const statCard: CSSProperties = {
-  background: "linear-gradient(145deg,#241337,#171027)",
-  border: "1px solid rgba(139,92,246,0.2)",
+  background: "var(--vx-surface)",
+  border: "1px solid rgba(185,140,96,0.2)",
   borderRadius: "17px",
   padding: "22px",
   minWidth: 0,
@@ -567,7 +567,7 @@ const statTop: CSSProperties = {
 };
 
 const statLabel: CSSProperties = {
-  color: "#a69ab9",
+  color: "var(--vx-muted)",
   fontSize: "13px",
 };
 
@@ -590,19 +590,19 @@ const statChange: CSSProperties = {
   display: "flex",
   alignItems: "center",
   gap: "5px",
-  color: "#34d399",
+  color: "var(--vx-success)",
   fontSize: "12px",
 };
 
 const mutedText: CSSProperties = {
-  color: "#88799c",
+  color: "var(--vx-subtle)",
   marginLeft: "3px",
 };
 
 const progressTrack: CSSProperties = {
   width: "100%",
   height: "4px",
-  background: "#302044",
+  background: "var(--vx-surface-hover)",
   borderRadius: "10px",
   marginTop: "19px",
   overflow: "hidden",
@@ -636,23 +636,23 @@ const filterContainer: CSSProperties = {
   alignItems: "center",
   gap: "8px",
   padding: "6px",
-  border: "1px solid #39234e",
-  background: "#1a102b",
+  border: "1px solid var(--vx-surface-hover)",
+  background: "var(--vx-surface-raised)",
   borderRadius: "10px",
 };
 
 const filterButton: CSSProperties = {
   border: "none",
   background: "transparent",
-  color: "#a69ab9",
+  color: "var(--vx-muted)",
   padding: "7px 12px",
   borderRadius: "7px",
   fontSize: "12px",
 };
 
 const activeFilter: CSSProperties = {
-  background: "#7543c5",
-  color: "white",
+  background: "var(--vx-brand-fill)",
+  color: "var(--vx-text)",
 };
 
 const chartsGrid: CSSProperties = {
@@ -663,8 +663,8 @@ const chartsGrid: CSSProperties = {
 };
 
 const chartCard: CSSProperties = {
-  background: "linear-gradient(145deg,#241337,#1a102b)",
-  border: "1px solid #39234e",
+  background: "var(--vx-surface-raised)",
+  border: "1px solid var(--vx-surface-hover)",
   borderRadius: "17px",
   padding: "23px",
   minWidth: 0,
@@ -674,12 +674,12 @@ const chartCard: CSSProperties = {
 const chartTitle: CSSProperties = {
   fontSize: "17px",
   margin: 0,
-  color: "#f8fafc",
+  color: "var(--vx-text)",
 };
 
 const chartSubtitle: CSSProperties = {
   fontSize: "12px",
-  color: "#a69ab9",
+  color: "var(--vx-muted)",
   marginTop: "8px",
   marginBottom: "22px",
 };
@@ -695,21 +695,21 @@ const summaryItem: CSSProperties = {
   alignItems: "center",
   gap: "13px",
   padding: "14px 0",
-  borderBottom: "1px solid #39234e",
+  borderBottom: "1px solid var(--vx-surface-hover)",
 };
 
 const summaryIcon: CSSProperties = {
   width: "42px",
   height: "42px",
   borderRadius: "11px",
-  background: "#302044",
+  background: "var(--vx-surface-hover)",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
 };
 
 const summaryText: CSSProperties = {
-  color: "#a69ab9",
+  color: "var(--vx-muted)",
   fontSize: "12px",
   margin: "5px 0 0",
 };
@@ -721,9 +721,9 @@ const infoBox: CSSProperties = {
   marginTop: "auto",
   padding: "14px",
   borderRadius: "12px",
-  background: "rgba(139,92,246,0.12)",
-  border: "1px solid rgba(139,92,246,0.15)",
-  color: "#c4b5fd",
+  background: "rgba(185,140,96,0.12)",
+  border: "1px solid rgba(185,140,96,0.15)",
+  color: "var(--vx-accent-soft)",
   fontSize: "11px",
 };
 
@@ -732,12 +732,12 @@ const footerStyle: CSSProperties = {
   justifyContent: "space-between",
   flexWrap: "wrap",
   gap: "10px",
-  color: "#716783",
+  color: "var(--vx-subtle)",
   fontSize: "10px",
   letterSpacing: "1px",
   marginTop: "30px",
   padding: "18px 0",
-  borderTop: "1px solid rgba(255,255,255,0.07)",
+  borderTop: "1px solid rgba(var(--vx-border-rgb), 0.07)",
 };
 
 export default Analytics;

@@ -1,5 +1,4 @@
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
 /* ==============================
@@ -7,18 +6,67 @@
 ================================ */
 
 :root {
-  font-family: "Inter", sans-serif;
-  color: #f8fafc;
-  background: #0b0618;
+  font-family: Inter, "Segoe UI", sans-serif;
+  color-scheme: dark;
+  color: var(--vx-text);
+  background: var(--vx-page-bg);
 
-  --bg: #0b0618;
-  --surface: #151027;
-  --surface-light: #1c1533;
-  --primary: #8b5cf6;
-  --secondary: #06b6d4;
-  --text: #f8fafc;
-  --muted: #a1a1aa;
-  --border: rgba(255, 255, 255, 0.09);
+  --vx-page-bg: #171815;
+  --vx-surface: #1a1b17;
+  --vx-surface-raised: #22231f;
+  --vx-surface-hover: #2a2b26;
+  --vx-text: #f1eee6;
+  --vx-text-soft: #e8e2d7;
+  --vx-muted: #aaa79d;
+  --vx-subtle: #969489;
+  --vx-border-rgb: 241, 238, 230;
+  --vx-border: rgba(var(--vx-border-rgb), 0.1);
+  --vx-border-strong: #37382f;
+  --vx-accent: #c3976d;
+  --vx-accent-soft: #ddc5a5;
+  --vx-secondary: #91a99b;
+  --vx-secondary-soft: #a8bea5;
+  --vx-success: #91aa91;
+  --vx-danger: #c17c70;
+  --vx-danger-soft: #d9a89a;
+  --vx-danger-button: #873d33;
+  --vx-danger-button-text: #fff8f0;
+  --vx-brand-fill: #b98c60;
+  --vx-brand-button: #8d6a49;
+
+  --bg: var(--vx-page-bg);
+  --surface: var(--vx-surface);
+  --surface-light: var(--vx-surface-raised);
+  --primary: var(--vx-accent);
+  --secondary: var(--vx-secondary);
+  --text: var(--vx-text);
+  --muted: var(--vx-muted);
+  --border: var(--vx-border);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --vx-page-bg: #f4f1ea;
+  --vx-surface: #fffdf8;
+  --vx-surface-raised: #efebe3;
+  --vx-surface-hover: #e5dfd4;
+  --vx-text: #282620;
+  --vx-text-soft: #514b40;
+  --vx-muted: #5e5a51;
+  --vx-subtle: #716d64;
+  --vx-border-rgb: 40, 38, 32;
+  --vx-border: rgba(var(--vx-border-rgb), 0.14);
+  --vx-border-strong: #d3cdc1;
+  --vx-accent: #80552f;
+  --vx-accent-soft: #72502f;
+  --vx-secondary: #426950;
+  --vx-secondary-soft: #4a7055;
+  --vx-success: #4d704c;
+  --vx-danger: #9c3d32;
+  --vx-danger-soft: #8d352b;
+  --vx-danger-button: #8d3028;
+  --vx-brand-fill: #d8c09e;
+  --vx-brand-button: #d2b895;
 }
 
 /* ==============================
@@ -38,8 +86,8 @@ html {
 body {
   min-width: 320px;
   min-height: 100vh;
-  background: var(--bg);
-  color: var(--text);
+  background: var(--vx-page-bg);
+  color: var(--vx-text);
   overflow-x: hidden;
 }
 
@@ -64,36 +112,34 @@ a {
   isolation: isolate;
 }
 
-/* ==============================
-   BACKGROUND EFFECTS
-================================ */
-
-body::before {
-  content: "";
-  position: fixed;
-  width: 450px;
-  height: 450px;
-  top: -180px;
-  left: 15%;
-  background: rgba(124, 58, 237, 0.12);
-  filter: blur(120px);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: -1;
+.visionx-app-shell {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  color: var(--vx-text);
+  background: var(--vx-page-bg);
 }
 
-body::after {
-  content: "";
-  position: fixed;
-  width: 400px;
-  height: 400px;
-  bottom: -180px;
-  right: -100px;
-  background: rgba(6, 182, 212, 0.09);
-  filter: blur(120px);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: -1;
+.visionx-main-layout {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  flex-direction: column;
+  background: var(--vx-page-bg);
+}
+
+.visionx-content {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+
+.visionx-page-transition {
+  width: 100%;
+  min-height: 100%;
 }
 
 /* ==============================
@@ -106,20 +152,16 @@ body::after {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0b0618;
+  background: var(--vx-page-bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(
-    180deg,
-    #8b5cf6,
-    #06b6d4
-  );
+  background: var(--vx-border-strong);
   border-radius: 20px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a78bfa;
+  background: var(--vx-accent);
 }
 
 /* ==============================
@@ -127,8 +169,8 @@ body::after {
 ================================ */
 
 ::selection {
-  background: rgba(139, 92, 246, 0.45);
-  color: white;
+  background: rgba(195, 151, 109, 0.35);
+  color: var(--vx-text);
 }
 
 /* ==============================
@@ -144,13 +186,13 @@ select {
 input:focus,
 textarea:focus,
 select:focus {
-  border-color: #8b5cf6 !important;
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.13);
+  border-color: var(--vx-accent) !important;
+  box-shadow: 0 0 0 3px rgba(195, 151, 109, 0.14);
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: #77718a;
+  color: var(--vx-subtle);
 }
 
 /* ==============================
@@ -170,7 +212,7 @@ button:active {
 
 button:focus-visible,
 a:focus-visible {
-  outline: 2px solid #8b5cf6;
+  outline: 2px solid var(--vx-accent);
   outline-offset: 3px;
 }
 
@@ -179,14 +221,7 @@ a:focus-visible {
 ================================ */
 
 .gradient-text {
-  background: linear-gradient(
-    90deg,
-    #a78bfa,
-    #22d3ee
-  );
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+  color: var(--vx-accent);
 }
 
 /* ==============================
@@ -194,15 +229,11 @@ a:focus-visible {
 ================================ */
 
 .glow {
-  box-shadow:
-    0 0 20px rgba(139, 92, 246, 0.18),
-    0 0 40px rgba(6, 182, 212, 0.08);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
 
 .glow-button:hover {
-  box-shadow:
-    0 0 15px rgba(139, 92, 246, 0.4),
-    0 0 30px rgba(6, 182, 212, 0.2);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.26);
 }
 
 /* ==============================
@@ -210,20 +241,17 @@ a:focus-visible {
 ================================ */
 
 .premium-card {
-  background: rgba(21, 16, 39, 0.85);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  backdrop-filter: blur(16px);
+  background: var(--vx-surface);
+  border: 1px solid var(--vx-border);
+  border-radius: 12px;
   transition:
     transform 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+    border-color 0.3s ease;
 }
 
 .premium-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(139, 92, 246, 0.4);
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+  border-color: var(--vx-accent);
 }
 
 /* ==============================
@@ -292,8 +320,8 @@ a:focus-visible {
   width: 250px;
   min-width: 250px;
   min-height: 100vh;
-  background: rgba(15, 10, 30, 0.96);
-  border-right: 1px solid var(--border);
+  background: var(--vx-surface);
+  border-right: 1px solid var(--vx-border);
   backdrop-filter: blur(20px);
 }
 
@@ -304,12 +332,11 @@ a:focus-visible {
 }
 
 .sidebar-logo-icon {
-  background: linear-gradient(135deg, #8b5cf6, #06b6d4);
-  box-shadow: 0 0 25px rgba(139, 92, 246, 0.3);
+  background: var(--vx-brand-fill);
 }
 
 .sidebar-heading {
-  color: #77718a;
+  color: var(--vx-subtle);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.5px;
@@ -327,24 +354,20 @@ a:focus-visible {
   gap: 12px;
   padding: 12px 14px;
   border-radius: 11px;
-  color: #a8a1b8;
+  color: var(--vx-muted);
   transition: all 0.25s ease;
 }
 
 .sidebar-link:hover {
-  color: white;
-  background: rgba(139, 92, 246, 0.12);
+  color: var(--vx-text);
+  background: rgba(195, 151, 109, 0.1);
 }
 
 .sidebar-link.active {
-  color: white;
-  background: linear-gradient(
-    100deg,
-    rgba(139, 92, 246, 0.28),
-    rgba(6, 182, 212, 0.12)
-  );
-  border: 1px solid rgba(139, 92, 246, 0.2);
-  box-shadow: inset 3px 0 #8b5cf6;
+  color: var(--vx-text);
+  background: rgba(195, 151, 109, 0.12);
+  border: 1px solid rgba(195, 151, 109, 0.2);
+  box-shadow: inset 3px 0 var(--vx-accent);
 }
 
 .sidebar-spacer {
@@ -352,27 +375,23 @@ a:focus-visible {
 }
 
 .sidebar-pro-card {
-  background: linear-gradient(
-    135deg,
-    rgba(139, 92, 246, 0.2),
-    rgba(6, 182, 212, 0.08)
-  );
-  border: 1px solid rgba(139, 92, 246, 0.2);
-  border-radius: 15px;
+  background: var(--vx-surface-raised);
+  border: 1px solid var(--vx-border);
+  border-radius: 12px;
 }
 
 .sidebar-new-project {
-  background: linear-gradient(135deg, #8b5cf6, #6366f1);
-  color: white;
-  border-radius: 10px;
+  background: var(--vx-brand-fill);
+  color: var(--vx-text);
+  border-radius: 9px;
 }
 
 .sidebar-support {
-  color: #a8a1b8;
+  color: var(--vx-muted);
 }
 
 .sidebar-support:hover {
-  color: white;
+  color: var(--vx-text);
 }
 
 /* ==============================

@@ -1,248 +1,213 @@
-
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  Sparkles,
-  ScanSearch,
-  Video,
-  MessageSquare,
-  BarChart3,
   ArrowRight,
+  ArrowUpRight,
+  BarChart3,
+  Check,
+  Menu,
+  MessageSquare,
+  ScanSearch,
   ShieldCheck,
+  Layers,
+  Video,
+  X,
   Zap,
 } from "lucide-react";
+import "./Landing.css";
+
+const features = [
+  {
+    icon: ScanSearch,
+    title: "Image intelligence",
+    description: "Find the details that matter with clear, AI-powered image insights.",
+    to: "/image-analyzer",
+    label: "01",
+  },
+  {
+    icon: Video,
+    title: "Video insights",
+    description: "Turn complex footage into useful, easy-to-understand information.",
+    to: "/video-analyzer",
+    label: "02",
+  },
+  {
+    icon: MessageSquare,
+    title: "AI conversations",
+    description: "Explore ideas, ask questions, and make progress with your AI assistant.",
+    to: "/ai-chat",
+    label: "03",
+  },
+  {
+    icon: BarChart3,
+    title: "Clear analytics",
+    description: "See your activity and understand your work from one simple dashboard.",
+    to: "/analytics",
+    label: "04",
+  },
+];
 
 function Landing() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   return (
-    <div style={{
-      minHeight: "100vh",
-      background: "#090416",
-      color: "#ffffff",
-      fontFamily: "Arial, sans-serif",
-      overflow: "hidden",
-    }}>
+    <div className="landing-page" id="top">
+      <header className="landing-header">
+        <nav className="landing-nav" aria-label="Main navigation">
+          <Link className="landing-brand" to="/" aria-label="VisionX home">
+            <span className="landing-brand-icon" aria-hidden="true">V</span>
+            <span>vision<span className="landing-brand-accent">x</span></span>
+          </Link>
 
-      {/* Navbar */}
-      <nav style={{
-        height: "80px",
-        padding: "0 7%",
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        borderBottom: "1px solid #251b3c",
-      }}>
-        <h2 style={{ color: "#a78bfa", display: "flex", gap: "10px" }}>
-          <Sparkles size={27} /> VisionX
-        </h2>
-
-        <div style={{ display: "flex", gap: "25px", alignItems: "center" }}>
-          <a href="#features" style={navLink}>Features</a>
-          <a href="#about" style={navLink}>About</a>
-          <Link to="/dashboard" style={navLink}>Dashboard</Link>
-          <Link to="/login" style={buttonStyle}>Get Started</Link>
-        </div>
-      </nav>
-
-      {/* Hero Section */}
-      <section style={{
-        minHeight: "570px",
-        padding: "90px 7%",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        gap: "50px",
-        flexWrap: "wrap",
-      }}>
-        <div style={{ flex: "1 1 400px", maxWidth: "650px" }}>
-          <div style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "8px",
-            background: "#21143d",
-            color: "#c4b5fd",
-            padding: "10px 16px",
-            borderRadius: "30px",
-            marginBottom: "25px",
-          }}>
-            <Sparkles size={16} />
-            Next Generation AI Platform
+          <div
+            className={`landing-nav-links${mobileMenuOpen ? " is-open" : ""}`}
+            id="landing-nav-links"
+          >
+            <a href="#features" onClick={() => setMobileMenuOpen(false)}>Platform</a>
+            <a href="#about" onClick={() => setMobileMenuOpen(false)}>About</a>
+            <Link to="/dashboard" onClick={() => setMobileMenuOpen(false)}>Dashboard</Link>
           </div>
 
-          <h1 style={{
-            fontSize: "clamp(42px, 6vw, 70px)",
-            lineHeight: 1.12,
-            margin: "0 0 25px",
-          }}>
-            Discover the Power of{" "}
-            <span style={{
-              background: "linear-gradient(90deg, #818cf8, #c084fc)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-            }}>
-              Artificial Intelligence
-            </span>
-          </h1>
-
-          <p style={{
-            color: "#a8a0bd",
-            fontSize: "17px",
-            lineHeight: 1.8,
-            marginBottom: "35px",
-          }}>
-            Experience smarter image analysis, video intelligence,
-            AI conversations and powerful analytics — all in one platform.
-          </p>
-
-          <div style={{ display: "flex", gap: "15px", flexWrap: "wrap" }}>
-            <Link to="/dashboard" style={buttonStyle}>
-              Explore Dashboard <ArrowRight size={18} />
+          <div className="landing-nav-actions">
+            <button
+              className="landing-menu-toggle"
+              type="button"
+              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="landing-nav-links"
+              onClick={() => setMobileMenuOpen((isOpen) => !isOpen)}
+            >
+              {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+            </button>
+            <Link className="landing-nav-cta" to="/login">
+              Get started <ArrowUpRight size={16} />
             </Link>
-
-            <a href="#features" style={secondaryButton}>
-              Explore Features
-            </a>
           </div>
+        </nav>
+      </header>
 
-          <div style={{
-            display: "flex",
-            gap: "25px",
-            marginTop: "45px",
-            color: "#b9b0ca",
-            flexWrap: "wrap",
-          }}>
-            <span><ShieldCheck size={17} /> Smart AI Tools</span>
-            <span><Zap size={17} /> Fast Experience</span>
-          </div>
-        </div>
-
-        {/* AI Visual */}
-        <div style={{
-          flex: "1 1 300px",
-          maxWidth: "430px",
-          minHeight: "350px",
-          borderRadius: "30px",
-          border: "1px solid #49316f",
-          background: "radial-gradient(circle at center, #39206b, #160c2b 65%)",
-          boxShadow: "0 0 80px #7138c855",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          flexDirection: "column",
-          gap: "20px",
-        }}>
-          <div style={{
-            width: "130px",
-            height: "130px",
-            borderRadius: "35px",
-            background: "linear-gradient(135deg, #6366f1, #a855f7)",
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            boxShadow: "0 0 60px #a855f799",
-          }}>
-            <Sparkles size={75} color="white" />
-          </div>
-
-          <h2>Welcome to VisionX</h2>
-          <p style={{ color: "#c4b5fd" }}>
-            Your Intelligent AI Workspace
-          </p>
-        </div>
-      </section>
-
-      {/* Features */}
-      <section id="features" style={{
-        padding: "70px 7%",
-        background: "#100923",
-        textAlign: "center",
-      }}>
-        <p style={{ color: "#a78bfa" }}>OUR FEATURES</p>
-        <h2 style={{ fontSize: "36px" }}>Everything You Need</h2>
-        <p style={{ color: "#aaa1bc", marginBottom: "45px" }}>
-          Powerful AI tools designed to simplify your workflow.
-        </p>
-
-        <div style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-          gap: "22px",
-        }}>
-          {[
-            { icon: <ScanSearch size={32} />, title: "Image Analysis", desc: "Upload and analyze images with AI." },
-            { icon: <Video size={32} />, title: "Video Intelligence", desc: "Explore intelligent video analysis." },
-            { icon: <MessageSquare size={32} />, title: "AI Chat", desc: "Interact with your AI assistant." },
-            { icon: <BarChart3 size={32} />, title: "Analytics", desc: "Understand your data with reports." },
-          ].map((item) => (
-            <div key={item.title} style={{
-              padding: "30px 22px",
-              border: "1px solid #302047",
-              borderRadius: "20px",
-              background: "#190f2d",
-              textAlign: "left",
-            }}>
-              <div style={{ color: "#a78bfa", marginBottom: "20px" }}>
-                {item.icon}
-              </div>
-              <h3>{item.title}</h3>
-              <p style={{ color: "#aaa1bc", lineHeight: 1.7 }}>
-                {item.desc}
-              </p>
+      <main>
+        <section className="landing-hero">
+          <div className="landing-hero-copy">
+            <div className="landing-eyebrow">
+              <span className="landing-eyebrow-dot" />
+              A clearer way to work with AI
             </div>
-          ))}
-        </div>
-      </section>
+            <h1>
+              Make your next
+              <br />
+              big idea <span className="landing-gradient-text">happen.</span>
+            </h1>
+            <p className="landing-hero-description">
+              One thoughtful workspace for image and video analysis, AI
+              conversations, and insights that move your work forward.
+            </p>
 
-      {/* About */}
-      <section id="about" style={{
-        padding: "65px 7%",
-        textAlign: "center",
-      }}>
-        <Sparkles size={35} color="#a78bfa" />
-        <h2>One Platform. Endless Possibilities.</h2>
-        <p style={{
-          color: "#aaa1bc",
-          maxWidth: "650px",
-          margin: "15px auto",
-          lineHeight: 1.8,
+            <div className="landing-hero-actions">
+              <Link className="landing-button landing-button-primary" to="/dashboard">
+                Explore VisionX <ArrowRight size={17} />
+              </Link>
+              <a className="landing-button landing-button-secondary" href="#features">
+                Discover the platform
+              </a>
+            </div>
+
+            <div className="landing-trust-row">
+              <span><ShieldCheck size={16} /> Built for focused work</span>
+              <span><Zap size={16} /> Your tools, in one place</span>
+            </div>
+          </div>
+
+          <div className="landing-visual" aria-label="VisionX image analysis preview">
+            <div className="landing-preview-card">
+              <div className="landing-preview-top">
+                <div>
+                  <span className="landing-preview-kicker">VISIONX STUDIO</span>
+                  <h2>Image analysis</h2>
+                </div>
+                <span className="landing-preview-status"><span /> Ready</span>
+              </div>
+
+              <div className="landing-scan-preview">
+                <div className="landing-scan-grid" />
+                <div className="landing-scan-subject">
+                  <ScanSearch size={43} strokeWidth={1.4} />
+                </div>
+                <span className="landing-scan-tag">Object detected <Check size={12} /></span>
+                <span className="landing-scan-corner landing-scan-corner-tl" />
+                <span className="landing-scan-corner landing-scan-corner-tr" />
+                <span className="landing-scan-corner landing-scan-corner-bl" />
+                <span className="landing-scan-corner landing-scan-corner-br" />
+              </div>
+
+              <div className="landing-preview-result">
+                <div className="landing-result-icon"><Check size={16} /></div>
+                <div className="landing-result-copy">
+                  <strong>Analysis complete</strong>
+                  <span>Insights, made easy to understand.</span>
+                </div>
+                <ArrowUpRight className="landing-result-arrow" size={17} />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="landing-features" id="features">
+          <div className="landing-section-heading">
+            <div>
+              <span className="landing-section-label">THE VISIONX PLATFORM</span>
+              <h2>Everything clicks into place.</h2>
+            </div>
+            <p>Powerful tools, thoughtfully brought together to make your workflow feel effortless.</p>
+          </div>
+
+          <div className="landing-feature-grid">
+            {features.map(({ icon: Icon, title, description, to, label }) => (
+              <Link className="landing-feature-card" key={title} to={to}>
+                <div className="landing-feature-card-top">
+                  <span className="landing-feature-icon"><Icon size={20} /></span>
+                  <span className="landing-feature-number">{label}</span>
+                </div>
+                <h3>{title}</h3>
+                <p>{description}</p>
+                <span className="landing-feature-link">Explore tool <ArrowUpRight size={15} /></span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="landing-about" id="about">
+          <div className="landing-about-mark"><Layers size={19} /></div>
+          <div>
+            <span className="landing-section-label">THOUGHTFULLY CONNECTED</span>
+            <h2>Less switching. More creating.</h2>
+            <p>
+              VisionX brings your AI tools into one calm, capable workspace—so
+              you can spend less time managing tools and more time making
+              something meaningful.
+            </p>
+          </div>
+          <Link className="landing-about-link" to="/dashboard">
+            Step inside <ArrowRight size={16} />
+          </Link>
+        </section>
+      </main>
+
+      <footer className="landing-footer">
+        <Link className="landing-brand landing-footer-brand" to="/">
+          <span className="landing-brand-icon" aria-hidden="true">V</span>
+          <span>vision<span className="landing-brand-accent">x</span></span>
+        </Link>
+        <span>© 2026 VisionX. Make room for what’s next.</span>
+        <a href="#top" onClick={(event) => {
+          event.preventDefault();
+          window.scrollTo({ top: 0, behavior: "smooth" });
         }}>
-          VisionX brings AI-powered tools together in one modern workspace
-          to help you work smarter and explore new possibilities.
-        </p>
-      </section>
-
-      {/* Footer */}
-      <footer style={{
-        padding: "25px",
-        textAlign: "center",
-        borderTop: "1px solid #302047",
-        color: "#898099",
-      }}>
-        © 2026 VisionX. All rights reserved.
+          Back to top <ArrowUpRight size={14} />
+        </a>
       </footer>
     </div>
   );
 }
-
-const navLink = {
-  color: "#d1c8e0",
-  textDecoration: "none",
-};
-
-const buttonStyle = {
-  display: "inline-flex",
-  alignItems: "center",
-  gap: "10px",
-  padding: "13px 22px",
-  borderRadius: "10px",
-  background: "linear-gradient(90deg, #6366f1, #9333ea)",
-  color: "white",
-  textDecoration: "none",
-  fontWeight: "bold",
-};
-
-const secondaryButton = {
-  ...buttonStyle,
-  background: "transparent",
-  border: "1px solid #8062b8",
-};
 
 export default Landing;

@@ -1,4 +1,3 @@
-
 import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 
@@ -11,53 +10,18 @@ interface LayoutProps {
 
 function Layout({ children }: LayoutProps) {
   return (
-    <div
-      style={{
-        display: "flex",
-        minHeight: "100vh",
-        width: "100%",
-        background: "#0b0618",
-        color: "#f8fafc",
-        overflow: "hidden",
-      }}
-    >
-      {/* Sidebar */}
+    <div className="visionx-app-shell">
       <Sidebar />
 
-      {/* Main Section */}
-      <div
-        style={{
-          flex: 1,
-          minWidth: 0,
-          minHeight: "100vh",
-          display: "flex",
-          flexDirection: "column",
-          background:
-            "radial-gradient(circle at 80% 0%, rgba(109,40,217,0.12), transparent 35%), #0b0618",
-        }}
-      >
-        {/* Navbar */}
+      <div className="visionx-main-layout">
         <Navbar />
 
-        {/* Page Content */}
-        <main
-          style={{
-            flex: 1,
-            width: "100%",
-            minWidth: 0,
-            padding: "0",
-            boxSizing: "border-box",
-            position: "relative",
-          }}
-        >
+        <main className="visionx-content">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, ease: "easeOut" }}
-            style={{
-              width: "100%",
-              minHeight: "100%",
-            }}
+            className="visionx-page-transition"
           >
             {children}
           </motion.div>

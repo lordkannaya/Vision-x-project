@@ -8,7 +8,6 @@ import {
   Calendar,
   ShieldCheck,
   CreditCard,
-  Sparkles,
   ArrowUpRight,
   Star,
   Clock,
@@ -50,9 +49,6 @@ function MySubscription() {
 
   return (
     <div style={styles.page}>
-      <div style={styles.glowOne} />
-      <div style={styles.glowTwo} />
-
       <div style={styles.container}>
 
         {/* HEADER */}
@@ -69,11 +65,6 @@ function MySubscription() {
 
             <h1 style={styles.heading}>
               My Subscription
-              <Sparkles
-                size={25}
-                color="#a78bfa"
-                style={{ marginLeft: 12 }}
-              />
             </h1>
 
             <p style={styles.subtitle}>
@@ -81,13 +72,10 @@ function MySubscription() {
             </p>
           </div>
 
-          <motion.div
-            whileHover={{ scale: 1.05, rotate: 2 }}
-            style={styles.secureBadge}
-          >
-            <ShieldCheck size={17} color="#34d399" />
+          <div style={styles.secureBadge}>
+            <ShieldCheck size={17} color="var(--vx-success)" />
             Secure Billing
-          </motion.div>
+          </div>
         </motion.div>
 
         {/* NOTIFICATION */}
@@ -120,7 +108,7 @@ function MySubscription() {
             icon={<Crown size={23} />}
             title="Current Plan"
             value={plan}
-            color="#a78bfa"
+            color="var(--vx-accent)"
             variants={cardVariants}
           />
 
@@ -128,7 +116,7 @@ function MySubscription() {
             icon={<CreditCard size={23} />}
             title="Billing Amount"
             value={`₹${price}`}
-            color="#22d3ee"
+            color="var(--vx-secondary)"
             variants={cardVariants}
           />
 
@@ -136,7 +124,7 @@ function MySubscription() {
             icon={<ShieldCheck size={23} />}
             title="Subscription Status"
             value="Demo Active"
-            color="#34d399"
+            color="var(--vx-success)"
             variants={cardVariants}
           />
         </motion.div>
@@ -167,12 +155,12 @@ function MySubscription() {
                   ...styles.toggleButton,
                   background:
                     billing === option
-                      ? "linear-gradient(110deg,#7c3aed,#2563eb)"
+                      ? "var(--vx-brand-button)"
                       : "transparent",
-                  color: billing === option ? "#fff" : "#a69ab9",
+                  color: billing === option ? "var(--vx-text)" : "var(--vx-muted)",
                   boxShadow:
                     billing === option
-                      ? "0 5px 20px rgba(124,58,237,0.3)"
+                      ? "none"
                       : "none",
                 }}
               >
@@ -194,17 +182,17 @@ function MySubscription() {
             initial={{ opacity: 0, x: -35 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
-            whileHover={{ y: -8, borderColor: "#8b5cf6" }}
+            whileHover={{ y: -8, borderColor: "var(--vx-brand-fill)" }}
             style={{
               ...styles.planCard,
               border:
                 plan === "Basic"
-                  ? "1px solid #8b5cf6"
-                  : "1px solid rgba(139,92,246,0.18)",
+                  ? "1px solid var(--vx-brand-fill)"
+                  : "1px solid rgba(185,140,96,0.18)",
             }}
           >
             <div style={styles.planIcon}>
-              <Zap size={25} color="#a78bfa" />
+              <Zap size={25} color="var(--vx-accent)" />
             </div>
 
             <h2 style={styles.planName}>Basic Plan</h2>
@@ -238,7 +226,7 @@ function MySubscription() {
                 transition={{ delay: index * 0.07 }}
                 style={styles.featureRow}
               >
-                <Check size={17} color="#34d399" />
+                <Check size={17} color="var(--vx-success)" />
                 {feature}
               </motion.div>
             ))}
@@ -251,9 +239,9 @@ function MySubscription() {
                 ...styles.planButton,
                 background:
                   plan === "Basic"
-                    ? "#25334b"
-                    : "rgba(139,92,246,0.13)",
-                border: "1px solid #65408a",
+                    ? "var(--vx-surface-hover)"
+                    : "rgba(185,140,96,0.13)",
+                border: "1px solid var(--vx-border-strong)",
               }}
             >
               {plan === "Basic" ? "Current Plan" : "Choose Basic"}
@@ -271,7 +259,7 @@ function MySubscription() {
               ...styles.premiumCard,
               border:
                 plan === "Premium"
-                  ? "1px solid #a78bfa"
+                  ? "1px solid var(--vx-accent)"
                   : "1px solid rgba(34,211,238,0.25)",
             }}
           >
@@ -289,7 +277,7 @@ function MySubscription() {
             </motion.div>
 
             <div style={styles.premiumIcon}>
-              <Crown size={27} color="#fff" />
+              <Crown size={27} color="var(--vx-text)" />
             </div>
 
             <h2 style={styles.planName}>Premium Plan</h2>
@@ -318,7 +306,7 @@ function MySubscription() {
 
             {billing === "Yearly" && (
               <p style={styles.savingText}>
-                <Sparkles size={14} />
+                <Check size={14} />
                 Save ₹38 with yearly billing
               </p>
             )}
@@ -344,7 +332,7 @@ function MySubscription() {
                 transition={{ delay: index * 0.07 }}
                 style={styles.featureRow}
               >
-                <Check size={17} color="#22d3ee" />
+                <Check size={17} color="var(--vx-secondary)" />
                 {feature}
               </motion.div>
             ))}
@@ -352,7 +340,7 @@ function MySubscription() {
             <motion.button
               whileHover={{
                 scale: 1.04,
-                boxShadow: "0 0 30px rgba(124,58,237,0.45)",
+                boxShadow: "0 0 30px rgba(185,140,96,0.45)",
               }}
               whileTap={{ scale: 0.96 }}
               onClick={() => changePlan("Premium")}
@@ -374,7 +362,7 @@ function MySubscription() {
         >
           <div style={styles.detailsHeader}>
             <div style={styles.detailsIcon}>
-              <Calendar size={22} color="#22d3ee" />
+              <Calendar size={22} color="var(--vx-secondary)" />
             </div>
 
             <div>
@@ -448,9 +436,8 @@ function SummaryCard({
     <motion.div
       variants={variants}
       whileHover={{
-        y: -7,
+        y: -2,
         borderColor: color,
-        boxShadow: `0 12px 35px ${color}20`,
       }}
       style={styles.summaryCard}
     >
@@ -488,40 +475,16 @@ const styles: Record<string, CSSProperties> = {
   page: {
     minHeight: "100vh",
     padding: "30px",
-    background: "#0b0618",
-    color: "#f8fafc",
+    background: "var(--vx-page-bg)",
+    color: "var(--vx-text)",
     boxSizing: "border-box",
     position: "relative",
-    overflow: "hidden",
-    fontFamily: "Inter, sans-serif",
   },
   container: {
     maxWidth: "1250px",
     margin: "0 auto",
     position: "relative",
     zIndex: 1,
-  },
-  glowOne: {
-    position: "absolute",
-    width: "350px",
-    height: "350px",
-    top: "-130px",
-    right: "5%",
-    background: "rgba(124,58,237,0.15)",
-    filter: "blur(100px)",
-    borderRadius: "50%",
-    pointerEvents: "none",
-  },
-  glowTwo: {
-    position: "absolute",
-    width: "300px",
-    height: "300px",
-    top: "55%",
-    left: "-150px",
-    background: "rgba(34,211,238,0.09)",
-    filter: "blur(100px)",
-    borderRadius: "50%",
-    pointerEvents: "none",
   },
   header: {
     display: "flex",
@@ -532,7 +495,7 @@ const styles: Record<string, CSSProperties> = {
     marginBottom: "32px",
   },
   breadcrumb: {
-    color: "#a78bfa",
+    color: "var(--vx-accent)",
     fontSize: "11px",
     letterSpacing: "2px",
     fontWeight: 700,
@@ -544,15 +507,15 @@ const styles: Record<string, CSSProperties> = {
     alignItems: "center",
   },
   subtitle: {
-    color: "#a69ab9",
+    color: "var(--vx-muted)",
     fontSize: "13px",
   },
   secureBadge: {
     display: "flex",
     alignItems: "center",
     gap: "8px",
-    background: "rgba(52,211,153,0.08)",
-    border: "1px solid rgba(52,211,153,0.2)",
+    background: "rgba(145,169,155,0.08)",
+    border: "1px solid rgba(145,169,155,0.2)",
     borderRadius: "30px",
     padding: "11px 16px",
     fontSize: "12px",
@@ -561,9 +524,9 @@ const styles: Record<string, CSSProperties> = {
     display: "flex",
     alignItems: "center",
     gap: "10px",
-    background: "#123b32",
-    color: "#6ee7b7",
-    border: "1px solid #277b60",
+    background: "var(--vx-surface-hover)",
+    color: "var(--vx-secondary-soft)",
+    border: "1px solid #829b82",
     padding: "14px 18px",
     borderRadius: "12px",
     marginBottom: "20px",
@@ -576,9 +539,9 @@ const styles: Record<string, CSSProperties> = {
     marginBottom: "32px",
   },
   summaryCard: {
-    background: "linear-gradient(145deg,#201333,#160e26)",
-    border: "1px solid rgba(139,92,246,0.2)",
-    borderRadius: "16px",
+    background: "var(--vx-surface)",
+    border: "1px solid rgba(185,140,96,0.2)",
+    borderRadius: "12px",
     padding: "22px",
     transition: "border-color 0.3s",
   },
@@ -586,7 +549,7 @@ const styles: Record<string, CSSProperties> = {
     marginBottom: "15px",
   },
   summaryTitle: {
-    color: "#a69ab9",
+    color: "var(--vx-muted)",
     fontSize: "12px",
     margin: "0 0 8px",
   },
@@ -607,7 +570,7 @@ const styles: Record<string, CSSProperties> = {
     margin: "0 0 7px",
   },
   mutedText: {
-    color: "#a69ab9",
+    color: "var(--vx-muted)",
     fontSize: "12px",
     margin: "5px 0",
   },
@@ -615,8 +578,8 @@ const styles: Record<string, CSSProperties> = {
     display: "flex",
     gap: "5px",
     padding: "5px",
-    background: "#170e27",
-    border: "1px solid #382451",
+    background: "var(--vx-surface)",
+    border: "1px solid var(--vx-surface-hover)",
     borderRadius: "12px",
   },
   toggleButton: {
@@ -631,8 +594,8 @@ const styles: Record<string, CSSProperties> = {
     gap: "8px",
   },
   saveBadge: {
-    background: "#123b32",
-    color: "#6ee7b7",
+    background: "var(--vx-surface-hover)",
+    color: "var(--vx-secondary-soft)",
     fontSize: "9px",
     padding: "4px 6px",
     borderRadius: "5px",
@@ -645,8 +608,8 @@ const styles: Record<string, CSSProperties> = {
   },
   planCard: {
     position: "relative",
-    background: "linear-gradient(145deg,#201333,#160e26)",
-    borderRadius: "20px",
+    background: "var(--vx-surface)",
+    borderRadius: "12px",
     padding: "28px",
     transition: "border-color 0.3s",
     boxSizing: "border-box",
@@ -654,14 +617,13 @@ const styles: Record<string, CSSProperties> = {
     flexDirection: "column",
   },
   premiumCard: {
-    background:
-      "radial-gradient(circle at 90% 0%,rgba(124,58,237,0.2),transparent 40%),linear-gradient(145deg,#25143e,#151027)",
+    background: "var(--vx-surface)",
   },
   planIcon: {
     width: "53px",
     height: "53px",
     borderRadius: "15px",
-    background: "rgba(167,139,250,0.15)",
+    background: "rgba(194,151,109,0.15)",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
@@ -671,19 +633,18 @@ const styles: Record<string, CSSProperties> = {
     width: "53px",
     height: "53px",
     borderRadius: "15px",
-    background: "linear-gradient(135deg,#7c3aed,#2563eb)",
+    background: "var(--vx-brand-button)",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
     marginBottom: "18px",
-    boxShadow: "0 8px 25px rgba(124,58,237,0.3)",
   },
   popularBadge: {
     position: "absolute",
     top: "20px",
     right: "20px",
-    background: "linear-gradient(100deg,#7c3aed,#2563eb)",
-    color: "white",
+    background: "var(--vx-brand-button)",
+    color: "var(--vx-text)",
     padding: "7px 10px",
     borderRadius: "20px",
     fontSize: "9px",
@@ -709,11 +670,11 @@ const styles: Record<string, CSSProperties> = {
     letterSpacing: "-1.5px",
   },
   pricePeriod: {
-    color: "#a69ab9",
+    color: "var(--vx-muted)",
     fontSize: "12px",
   },
   savingText: {
-    color: "#6ee7b7",
+    color: "var(--vx-secondary-soft)",
     display: "flex",
     alignItems: "center",
     gap: "6px",
@@ -722,12 +683,12 @@ const styles: Record<string, CSSProperties> = {
   },
   planDivider: {
     height: "1px",
-    background: "rgba(167,139,250,0.2)",
+    background: "rgba(194,151,109,0.2)",
     margin: "20px 0",
   },
   featureTitle: {
     fontSize: "13px",
-    color: "#c4b5fd",
+    color: "var(--vx-accent-soft)",
     margin: "0 0 17px",
   },
   featureRow: {
@@ -735,14 +696,14 @@ const styles: Record<string, CSSProperties> = {
     alignItems: "center",
     gap: "11px",
     fontSize: "12px",
-    color: "#e9d5ff",
+    color: "var(--vx-text-soft)",
     marginBottom: "15px",
   },
   planButton: {
     width: "100%",
     padding: "14px",
     borderRadius: "10px",
-    color: "white",
+    color: "var(--vx-text)",
     cursor: "pointer",
     fontSize: "12px",
     fontWeight: 700,
@@ -754,8 +715,8 @@ const styles: Record<string, CSSProperties> = {
     padding: "14px",
     borderRadius: "10px",
     border: "none",
-    background: "linear-gradient(100deg,#7c3aed,#2563eb)",
-    color: "white",
+    background: "var(--vx-brand-button)",
+    color: "var(--vx-text)",
     cursor: "pointer",
     fontSize: "12px",
     fontWeight: 700,
@@ -770,8 +731,8 @@ const styles: Record<string, CSSProperties> = {
     marginTop: "30px",
     padding: "25px",
     borderRadius: "18px",
-    background: "linear-gradient(145deg,#201333,#160e26)",
-    border: "1px solid rgba(139,92,246,0.2)",
+    background: "var(--vx-surface)",
+    border: "1px solid rgba(185,140,96,0.2)",
   },
   detailsHeader: {
     display: "flex",
@@ -803,8 +764,8 @@ const styles: Record<string, CSSProperties> = {
     gap: "12px",
   },
   detailIcon: {
-    color: "#a78bfa",
-    background: "rgba(167,139,250,0.1)",
+    color: "var(--vx-accent)",
+    background: "rgba(194,151,109,0.1)",
     width: "38px",
     height: "38px",
     borderRadius: "10px",
@@ -813,7 +774,7 @@ const styles: Record<string, CSSProperties> = {
     justifyContent: "center",
   },
   detailLabel: {
-    color: "#a69ab9",
+    color: "var(--vx-muted)",
     fontSize: "10px",
     margin: "0 0 5px",
   },
@@ -822,7 +783,7 @@ const styles: Record<string, CSSProperties> = {
     margin: 0,
   },
   footer: {
-    color: "#75658d",
+    color: "var(--vx-subtle)",
     textAlign: "center",
     fontSize: "10px",
     marginTop: "35px",

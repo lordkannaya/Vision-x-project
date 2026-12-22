@@ -152,9 +152,9 @@ function AnalysisHistory() {
   };
 
   const getColor = (type: AnalysisHistoryItem["type"]) => {
-    if (type === "Image") return "#a78bfa";
-    if (type === "Video") return "#22d3ee";
-    return "#f472b6";
+    if (type === "Image") return "var(--vx-accent)";
+    if (type === "Video") return "var(--vx-secondary)";
+    return "var(--vx-accent)";
   };
 
   const counts = {
@@ -172,10 +172,8 @@ function AnalysisHistory() {
         .vx-history-page {
           min-height: 100vh;
           padding: 30px;
-          color: #f8fafc;
-          background:
-            radial-gradient(circle at 90% 0%, rgba(124,58,237,.13), transparent 35%),
-            #0b0718;
+          color: var(--vx-text);
+          background: var(--vx-page-bg);
         }
 
         .vx-history-page * {
@@ -199,14 +197,11 @@ function AnalysisHistory() {
         }
 
         .vx-history-gradient {
-          background: linear-gradient(90deg,#c4b5fd,#22d3ee);
-          background-clip: text;
-          -webkit-background-clip: text;
-          color: transparent;
+          color: var(--vx-accent);
         }
 
         .vx-history-header p {
-          color: #938ba8;
+          color: var(--vx-muted);
           font-size: 13px;
           margin-top: 9px;
         }
@@ -216,9 +211,9 @@ function AnalysisHistory() {
           align-items: center;
           justify-content: center;
           gap: 8px;
-          border: 1px solid rgba(248,113,113,.25);
-          background: rgba(239,68,68,.10);
-          color: #fca5a5;
+          border: 1px solid rgba(193,124,112,.25);
+          background: rgba(185,110,98,.10);
+          color: var(--vx-danger-soft);
           padding: 11px 15px;
           border-radius: 11px;
           cursor: pointer;
@@ -228,7 +223,7 @@ function AnalysisHistory() {
         }
 
         .vx-history-btn:hover {
-          background: rgba(239,68,68,.2);
+          background: rgba(185,110,98,.2);
           transform: translateY(-2px);
         }
 
@@ -241,15 +236,15 @@ function AnalysisHistory() {
 
         .vx-history-stat {
           padding: 20px;
-          border: 1px solid rgba(167,139,250,.14);
-          border-radius: 15px;
-          background: rgba(25,19,43,.85);
-          transition: .3s ease;
+          border: 1px solid rgba(194,151,109,.14);
+          border-radius: 12px;
+          background: var(--vx-surface);
+          transition: transform .2s ease, border-color .2s ease;
         }
 
         .vx-history-stat:hover {
-          transform: translateY(-5px);
-          border-color: rgba(167,139,250,.5);
+          transform: translateY(-2px);
+          border-color: rgba(194,151,109,.5);
         }
 
         .vx-history-stat-icon {
@@ -269,14 +264,14 @@ function AnalysisHistory() {
         .vx-history-stat p {
           margin: 6px 0 0;
           font-size: 12px;
-          color: #938ba8;
+          color: var(--vx-muted);
         }
 
         .vx-history-panel {
           padding: 22px;
-          border: 1px solid rgba(167,139,250,.14);
-          border-radius: 17px;
-          background: rgba(24,18,42,.85);
+          border: 1px solid rgba(194,151,109,.14);
+          border-radius: 12px;
+          background: var(--vx-surface);
         }
 
         .vx-history-toolbar {
@@ -297,18 +292,18 @@ function AnalysisHistory() {
         .vx-filter-btn {
           padding: 9px 13px;
           border-radius: 9px;
-          border: 1px solid #39304e;
-          background: #211a36;
-          color: #a9a1b9;
+          border: 1px solid var(--vx-border-strong);
+          background: var(--vx-surface-raised);
+          color: var(--vx-muted);
           cursor: pointer;
           font-size: 11px;
           transition: .25s ease;
         }
 
         .vx-filter-btn.active {
-          color: white;
-          background: linear-gradient(110deg,#7c3aed,#4f46e5);
-          border-color: #8b5cf6;
+          color: var(--vx-text);
+          background: var(--vx-brand-button);
+          border-color: var(--vx-brand-fill);
         }
 
         .vx-history-search {
@@ -317,10 +312,10 @@ function AnalysisHistory() {
           gap: 9px;
           min-width: 230px;
           padding: 10px 13px;
-          border: 1px solid #39304e;
+          border: 1px solid var(--vx-border-strong);
           border-radius: 10px;
-          background: #171127;
-          color: #a78bfa;
+          background: var(--vx-surface);
+          color: var(--vx-accent);
         }
 
         .vx-history-search input {
@@ -328,12 +323,12 @@ function AnalysisHistory() {
           border: none;
           outline: none;
           background: transparent;
-          color: white;
+          color: var(--vx-text);
           font-size: 12px;
         }
 
         .vx-history-search input::placeholder {
-          color: #777088;
+          color: var(--vx-subtle);
         }
 
         .vx-history-record {
@@ -342,16 +337,16 @@ function AnalysisHistory() {
           gap: 15px;
           padding: 17px;
           margin-bottom: 12px;
-          border: 1px solid rgba(167,139,250,.10);
+          border: 1px solid rgba(194,151,109,.10);
           border-radius: 13px;
-          background: rgba(30,23,49,.72);
+          background: var(--vx-surface);
           transition: .3s ease;
         }
 
         .vx-history-record:hover {
-          transform: translateX(4px);
-          border-color: rgba(167,139,250,.4);
-          background: rgba(42,31,67,.8);
+          transform: translateX(2px);
+          border-color: rgba(194,151,109,.4);
+          background: var(--vx-surface-raised);
         }
 
         .vx-history-record-icon {
@@ -377,7 +372,7 @@ function AnalysisHistory() {
         .vx-history-record-info p {
           margin: 6px 0 0;
           font-size: 11px;
-          color: #89819c;
+          color: var(--vx-subtle);
         }
 
         .vx-history-meta {
@@ -385,7 +380,7 @@ function AnalysisHistory() {
           align-items: center;
           gap: 6px;
           margin-top: 7px;
-          color: #777088;
+          color: var(--vx-subtle);
           font-size: 10px;
         }
 
@@ -395,7 +390,7 @@ function AnalysisHistory() {
           gap: 5px;
           padding: 7px 10px;
           border-radius: 20px;
-          color: #6ee7b7;
+          color: var(--vx-secondary-soft);
           background: rgba(16,185,129,.10);
           font-size: 10px;
           white-space: nowrap;
@@ -407,22 +402,22 @@ function AnalysisHistory() {
           display: grid;
           place-items: center;
           border-radius: 9px;
-          border: 1px solid rgba(248,113,113,.15);
-          background: rgba(239,68,68,.07);
-          color: #f87171;
+          border: 1px solid rgba(193,124,112,.15);
+          background: rgba(185,110,98,.07);
+          color: var(--vx-danger);
           cursor: pointer;
           transition: .25s ease;
         }
 
         .vx-history-delete:hover {
-          background: rgba(239,68,68,.2);
+          background: rgba(185,110,98,.2);
           transform: scale(1.08);
         }
 
         .vx-history-empty {
           text-align: center;
           padding: 65px 15px;
-          color: #938ba8;
+          color: var(--vx-muted);
         }
 
         .vx-history-empty-icon {
@@ -432,12 +427,12 @@ function AnalysisHistory() {
           place-items: center;
           margin: 0 auto 18px;
           border-radius: 20px;
-          color: #a78bfa;
-          background: rgba(139,92,246,.12);
+          color: var(--vx-accent);
+          background: rgba(185,140,96,.12);
         }
 
         .vx-history-empty h3 {
-          color: #e9e2f5;
+          color: var(--vx-text-soft);
           margin: 0;
           font-size: 17px;
         }
@@ -455,27 +450,27 @@ function AnalysisHistory() {
           place-items: center;
           padding: 20px;
           background: rgba(0,0,0,.72);
-          backdrop-filter: blur(8px);
+          backdrop-filter: none;
         }
 
         .vx-history-confirm-card {
           width: 100%;
           max-width: 380px;
           padding: 27px;
-          border: 1px solid rgba(167,139,250,.25);
-          border-radius: 18px;
-          background: #1b1430;
-          box-shadow: 0 20px 70px rgba(0,0,0,.5);
+          border: 1px solid rgba(194,151,109,.25);
+          border-radius: 12px;
+          background: var(--vx-surface-raised);
+          box-shadow: 0 14px 36px rgba(0,0,0,.35);
           text-align: center;
         }
 
         .vx-history-confirm-card h3 {
           margin: 14px 0 8px;
-          color: white;
+          color: var(--vx-text);
         }
 
         .vx-history-confirm-card p {
-          color: #a9a1b9;
+          color: var(--vx-muted);
           font-size: 12px;
           line-height: 1.6;
         }
@@ -490,15 +485,16 @@ function AnalysisHistory() {
           flex: 1;
           padding: 11px;
           border-radius: 9px;
-          border: 1px solid #403452;
-          background: #29203e;
-          color: white;
+          border: 1px solid var(--vx-surface-hover);
+          background: var(--vx-surface-raised);
+          color: var(--vx-text);
           cursor: pointer;
         }
 
         .vx-history-confirm-actions .danger {
-          background: #dc2626;
-          border-color: #dc2626;
+          background: var(--vx-danger-button);
+          border-color: var(--vx-danger-button);
+          color: var(--vx-danger-button-text);
         }
 
         @media(max-width:850px) {
@@ -581,25 +577,25 @@ function AnalysisHistory() {
             title: "Total Activities",
             value: counts.All,
             icon: History,
-            color: "#a78bfa",
+            color: "var(--vx-accent)",
           },
           {
             title: "Image Analyses",
             value: counts.Image,
             icon: Image,
-            color: "#a78bfa",
+            color: "var(--vx-accent)",
           },
           {
             title: "Video Analyses",
             value: counts.Video,
             icon: Video,
-            color: "#22d3ee",
+            color: "var(--vx-secondary)",
           },
           {
             title: "AI Chat Messages",
             value: counts["AI Chat"],
             icon: MessageSquare,
-            color: "#f472b6",
+            color: "var(--vx-accent)",
           },
         ].map((item, index) => {
           const Icon = item.icon;
@@ -667,7 +663,7 @@ function AnalysisHistory() {
                 style={{
                   border: "none",
                   background: "transparent",
-                  color: "#a78bfa",
+                  color: "var(--vx-accent)",
                   cursor: "pointer",
                 }}
               >
@@ -683,7 +679,7 @@ function AnalysisHistory() {
             alignItems: "center",
             gap: 7,
             marginBottom: 17,
-            color: "#938ba8",
+            color: "var(--vx-muted)",
             fontSize: 11,
           }}
         >
@@ -816,8 +812,8 @@ function AnalysisHistory() {
               <div
                 className="vx-history-empty-icon"
                 style={{
-                  color: "#f87171",
-                  background: "rgba(239,68,68,.12)",
+                  color: "var(--vx-danger)",
+                  background: "rgba(185,110,98,.12)",
                 }}
               >
                 <Trash2 size={28} />

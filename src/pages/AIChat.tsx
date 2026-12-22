@@ -149,21 +149,21 @@ function AIChat() {
             }}
           >
             {item.sender === "ai" && (
-              <Bot color="#a78bfa" size={25} />
+              <Bot color="var(--vx-accent)" size={25} />
             )}
 
             <div
               style={{
                 ...styles.messageBubble,
                 background:
-                  item.sender === "user" ? "#6d28d9" : "#302044",
+                  item.sender === "user" ? "var(--vx-brand-button)" : "var(--vx-surface-hover)",
               }}
             >
               {item.text}
             </div>
 
             {item.sender === "user" && (
-              <User color="#c4b5fd" size={25} />
+              <User color="var(--vx-accent-soft)" size={25} />
             )}
           </div>
         ))}
@@ -209,8 +209,8 @@ const styles: Record<string, CSSProperties> = {
   container: {
     minHeight: "100vh",
     padding: "30px",
-    background: "#10051f",
-    color: "white",
+    background: "var(--vx-page-bg)",
+    color: "var(--vx-text)",
     display: "flex",
     flexDirection: "column",
   },
@@ -221,15 +221,15 @@ const styles: Record<string, CSSProperties> = {
   },
 
   subtitle: {
-    color: "#a99bbd",
+    color: "var(--vx-muted)",
     marginBottom: "25px",
   },
 
   chatBox: {
     flex: 1,
     minHeight: "400px",
-    background: "#1b1030",
-    border: "1px solid #35234f",
+    background: "var(--vx-surface-raised)",
+    border: "1px solid var(--vx-surface-hover)",
     borderRadius: "16px",
     padding: "25px",
     display: "flex",
@@ -257,10 +257,10 @@ const styles: Record<string, CSSProperties> = {
     display: "flex",
     gap: "12px",
     marginTop: "20px",
-    background: "#1b1030",
+    background: "var(--vx-surface-raised)",
     padding: "12px",
     borderRadius: "14px",
-    border: "1px solid #35234f",
+    border: "1px solid var(--vx-surface-hover)",
   },
 
   input: {
@@ -269,14 +269,14 @@ const styles: Record<string, CSSProperties> = {
     background: "transparent",
     border: "none",
     outline: "none",
-    color: "white",
+    color: "var(--vx-text)",
     fontSize: "15px",
     padding: "10px",
   },
 
   sendButton: {
-    background: "#7c3aed",
-    color: "white",
+    background: "var(--vx-brand-fill)",
+    color: "var(--vx-text)",
     border: "none",
     borderRadius: "10px",
     padding: "12px 20px",
@@ -286,7 +286,7 @@ const styles: Record<string, CSSProperties> = {
   },
 
   footer: {
-    color: "#88799c",
+    color: "var(--vx-subtle)",
     fontSize: "12px",
     textAlign: "center",
     marginTop: "12px",

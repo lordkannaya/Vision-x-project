@@ -30,3 +30,9 @@ If you are developing a production application, we recommend enabling type-aware
 ```
 
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+
+## Deploying the frontend to Vercel
+
+Import this repository into Vercel and use the project root as the root directory. Set the build command to `npm run build` and the output directory to `dist`. The included `vercel.json` sends client-side routes back to the React app, so URLs such as `/dashboard` work when opened directly.
+
+This deployment hosts the frontend only. Login, AI analysis, and other backend-dependent features need the backend service to be connected before they can work.

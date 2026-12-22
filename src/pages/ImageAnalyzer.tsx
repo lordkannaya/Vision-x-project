@@ -191,7 +191,7 @@ function ImageAnalyzer() {
           transition={{ duration: 4, repeat: Infinity }}
           style={headerIcon}
         >
-          <Scan size={32} color="#c4b5fd" />
+          <Scan size={32} color="var(--vx-accent-soft)" />
         </motion.div>
       </motion.div>
 
@@ -232,7 +232,7 @@ function ImageAnalyzer() {
         >
           <div style={cardHeading}>
             <div style={iconBox}>
-              <Upload size={21} color="#a78bfa" />
+              <Upload size={21} color="var(--vx-accent)" />
             </div>
 
             <div>
@@ -243,8 +243,8 @@ function ImageAnalyzer() {
 
           <motion.div
             animate={{
-              borderColor: dragActive ? "#22d3ee" : "#65408a",
-              backgroundColor: dragActive ? "#30204b" : "#211432",
+              borderColor: dragActive ? "var(--vx-secondary)" : "var(--vx-border-strong)",
+              backgroundColor: dragActive ? "var(--vx-surface-hover)" : "var(--vx-surface-raised)",
             }}
             onDragEnter={() => setDragActive(true)}
             onDragLeave={() => setDragActive(false)}
@@ -260,7 +260,7 @@ function ImageAnalyzer() {
               transition={{ duration: 2, repeat: Infinity }}
             >
               <div style={uploadIconCircle}>
-                <Upload size={30} color="#c4b5fd" />
+                <Upload size={30} color="var(--vx-accent-soft)" />
               </div>
             </motion.div>
 
@@ -316,7 +316,7 @@ function ImageAnalyzer() {
         >
           <div style={cardHeading}>
             <div style={iconBox}>
-              <ImageIcon size={21} color="#22d3ee" />
+              <ImageIcon size={21} color="var(--vx-secondary)" />
             </div>
 
             <div>
@@ -361,7 +361,7 @@ function ImageAnalyzer() {
                   animate={{ opacity: 1 }}
                   style={emptyPreview}
                 >
-                  <ImageIcon size={48} color="#806b9c" />
+                  <ImageIcon size={48} color="var(--vx-subtle)" />
                   <p>No image selected</p>
                   <span style={smallText}>
                     Your preview will appear here
@@ -377,14 +377,14 @@ function ImageAnalyzer() {
               animate={{ opacity: 1, y: 0 }}
             >
               <div style={fileInfo}>
-                <FileImage size={18} color="#a78bfa" />
+                <FileImage size={18} color="var(--vx-accent)" />
 
                 <div style={{ minWidth: 0, flex: 1 }}>
                   <p style={fileNameStyle}>{fileName}</p>
                   <p style={smallText}>{fileSize}</p>
                 </div>
 
-                <CheckCircle size={19} color="#34d399" />
+                <CheckCircle size={19} color="var(--vx-success)" />
               </div>
 
               <div style={actionButtons}>
@@ -422,7 +422,7 @@ function ImageAnalyzer() {
           >
             <div style={cardHeading}>
               <div style={iconBox}>
-                <Sparkles size={22} color="#c4b5fd" />
+                <Sparkles size={22} color="var(--vx-accent-soft)" />
               </div>
 
               <div>
@@ -487,11 +487,11 @@ function ImageAnalyzer() {
                     ease: "linear",
                   }}
                 >
-                  <Sparkles size={25} color="#a78bfa" />
+                  <Sparkles size={25} color="var(--vx-accent)" />
                 </motion.div>
 
                 <div style={{ flex: 1 }}>
-                  <p style={{ color: "#ddd6fe", fontWeight: 600 }}>
+                  <p style={{ color: "var(--vx-text-soft)", fontWeight: 600 }}>
                     Processing your image...
                   </p>
 
@@ -523,11 +523,11 @@ function ImageAnalyzer() {
                     stiffness: 180,
                   }}
                 >
-                  <CheckCircle size={35} color="#34d399" />
+                  <CheckCircle size={35} color="var(--vx-success)" />
                 </motion.div>
 
                 <div>
-                  <h3 style={{ color: "#34d399", margin: "0 0 8px" }}>
+                  <h3 style={{ color: "var(--vx-success)", margin: "0 0 8px" }}>
                     Demo Analysis Completed!
                   </h3>
 
@@ -540,7 +540,7 @@ function ImageAnalyzer() {
                     Real AI image recognition requires backend API integration.
                   </p>
 
-                  <p style={{ color: "#34d399", fontSize: 12 }}>
+                  <p style={{ color: "var(--vx-success)", fontSize: 12 }}>
                     <CheckCircle
                       size={14}
                       style={{ verticalAlign: "middle" }}
@@ -582,7 +582,7 @@ function ImageAnalyzer() {
             whileHover={{ y: -5, scale: 1.02 }}
             style={featureCard}
           >
-            <div style={{ color: "#a78bfa" }}>
+            <div style={{ color: "var(--vx-accent)" }}>
               {feature.icon}
             </div>
 
@@ -602,8 +602,8 @@ const pageStyle: CSSProperties = {
   padding: "35px",
   position: "relative",
   overflow: "hidden",
-  background: "#10051f",
-  color: "#fff",
+  background: "var(--vx-page-bg)",
+  color: "var(--vx-text)",
   boxSizing: "border-box",
 };
 
@@ -614,7 +614,7 @@ const glowOne: CSSProperties = {
   top: 0,
   right: 0,
   borderRadius: "50%",
-  background: "rgba(124,58,237,0.12)",
+  background: "rgba(185,140,96,0.12)",
   filter: "blur(100px)",
   pointerEvents: "none",
 };
@@ -626,7 +626,7 @@ const glowTwo: CSSProperties = {
   bottom: 100,
   left: 0,
   borderRadius: "50%",
-  background: "rgba(6,182,212,0.08)",
+  background: "rgba(145,169,155,0.08)",
   filter: "blur(100px)",
   pointerEvents: "none",
 };
@@ -645,7 +645,7 @@ const eyebrowStyle: CSSProperties = {
   display: "flex",
   alignItems: "center",
   gap: 8,
-  color: "#a78bfa",
+  color: "var(--vx-accent)",
   fontSize: 11,
   fontWeight: 800,
   letterSpacing: 2,
@@ -658,13 +658,13 @@ const titleStyle: CSSProperties = {
 };
 
 const gradientText: CSSProperties = {
-  background: "linear-gradient(90deg,#a78bfa,#22d3ee)",
+  background: "var(--vx-brand-fill)",
   WebkitBackgroundClip: "text",
   WebkitTextFillColor: "transparent",
 };
 
 const descriptionStyle: CSSProperties = {
-  color: "#a69ab9",
+  color: "var(--vx-muted)",
   fontSize: 13,
   lineHeight: 1.7,
 };
@@ -676,9 +676,9 @@ const headerIcon: CSSProperties = {
   alignItems: "center",
   justifyContent: "center",
   borderRadius: 22,
-  border: "1px solid #65408a",
-  background: "linear-gradient(135deg,#28163d,#172c43)",
-  boxShadow: "0 0 35px rgba(139,92,246,0.2)",
+  border: "1px solid var(--vx-border-strong)",
+  background: "var(--vx-surface-raised)",
+  boxShadow: "0 0 35px rgba(185,140,96,0.2)",
 };
 
 const gridStyle: CSSProperties = {
@@ -692,8 +692,8 @@ const cardStyle: CSSProperties = {
   minWidth: 0,
   padding: 24,
   borderRadius: 20,
-  border: "1px solid rgba(139,92,246,0.25)",
-  background: "linear-gradient(145deg,#211432,#181027)",
+  border: "1px solid rgba(185,140,96,0.25)",
+  background: "var(--vx-surface-raised)",
   boxShadow: "0 12px 35px rgba(0,0,0,0.2)",
 };
 
@@ -711,8 +711,8 @@ const iconBox: CSSProperties = {
   alignItems: "center",
   justifyContent: "center",
   borderRadius: 13,
-  background: "rgba(139,92,246,0.13)",
-  border: "1px solid rgba(139,92,246,0.25)",
+  background: "rgba(185,140,96,0.13)",
+  border: "1px solid rgba(185,140,96,0.25)",
 };
 
 const cardTitle: CSSProperties = {
@@ -722,7 +722,7 @@ const cardTitle: CSSProperties = {
 };
 
 const smallText: CSSProperties = {
-  color: "#9b8cac",
+  color: "var(--vx-muted)",
   fontSize: 11,
   margin: "5px 0",
   lineHeight: 1.6,
@@ -730,7 +730,7 @@ const smallText: CSSProperties = {
 
 const uploadBox: CSSProperties = {
   minHeight: 270,
-  border: "2px dashed #65408a",
+  border: "2px dashed var(--vx-border-strong)",
   borderRadius: 17,
   padding: 25,
   display: "flex",
@@ -749,15 +749,15 @@ const uploadIconCircle: CSSProperties = {
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  background: "rgba(139,92,246,0.18)",
-  boxShadow: "0 0 30px rgba(139,92,246,0.2)",
+  background: "rgba(185,140,96,0.18)",
+  boxShadow: "0 0 30px rgba(185,140,96,0.2)",
 };
 
 const formatBadge: CSSProperties = {
   marginTop: 14,
   padding: "7px 12px",
   borderRadius: 20,
-  color: "#67e8f9",
+  color: "var(--vx-secondary-soft)",
   background: "rgba(34,211,238,0.09)",
   fontSize: 10,
 };
@@ -765,8 +765,8 @@ const formatBadge: CSSProperties = {
 const previewBox: CSSProperties = {
   height: 310,
   borderRadius: 16,
-  background: "#130b20",
-  border: "1px solid #39274d",
+  background: "var(--vx-surface)",
+  border: "1px solid var(--vx-surface-hover)",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
@@ -795,8 +795,8 @@ const scanLine: CSSProperties = {
   left: 0,
   width: "100%",
   height: 3,
-  background: "#22d3ee",
-  boxShadow: "0 0 20px #22d3ee",
+  background: "var(--vx-secondary)",
+  boxShadow: "0 0 20px var(--vx-secondary)",
 };
 
 const emptyPreview: CSSProperties = {
@@ -813,12 +813,12 @@ const fileInfo: CSSProperties = {
   marginTop: 16,
   padding: 12,
   borderRadius: 12,
-  background: "#130b20",
-  border: "1px solid #39274d",
+  background: "var(--vx-surface)",
+  border: "1px solid var(--vx-surface-hover)",
 };
 
 const fileNameStyle: CSSProperties = {
-  color: "#ddd6fe",
+  color: "var(--vx-text-soft)",
   fontSize: 12,
   overflowWrap: "anywhere",
   margin: 0,
@@ -834,9 +834,9 @@ const secondaryButton: CSSProperties = {
   flex: 1,
   padding: 11,
   borderRadius: 10,
-  border: "1px solid #65408a",
-  background: "#28163d",
-  color: "white",
+  border: "1px solid var(--vx-border-strong)",
+  background: "var(--vx-surface-raised)",
+  color: "var(--vx-text)",
   display: "flex",
   justifyContent: "center",
   alignItems: "center",
@@ -846,9 +846,9 @@ const secondaryButton: CSSProperties = {
 
 const deleteButton: CSSProperties = {
   ...secondaryButton,
-  border: "1px solid #783448",
-  background: "#321725",
-  color: "#fda4af",
+  border: "1px solid var(--vx-danger)",
+  background: "var(--vx-surface-hover)",
+  color: "var(--vx-danger-soft)",
 };
 
 const primaryButton: CSSProperties = {
@@ -857,15 +857,15 @@ const primaryButton: CSSProperties = {
   padding: 14,
   border: "none",
   borderRadius: 11,
-  color: "white",
-  background: "linear-gradient(100deg,#7138d4,#0891b2)",
+  color: "var(--vx-text)",
+  background: "var(--vx-brand-button)",
   fontWeight: 700,
   cursor: "pointer",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
   gap: 9,
-  boxShadow: "0 5px 25px rgba(124,58,237,0.22)",
+  boxShadow: "0 5px 25px rgba(185,140,96,0.22)",
 };
 
 const analysisCard: CSSProperties = {
@@ -873,15 +873,15 @@ const analysisCard: CSSProperties = {
   marginTop: 25,
   padding: 25,
   borderRadius: 20,
-  border: "1px solid rgba(139,92,246,0.3)",
-  background: "linear-gradient(120deg,#28163d,#172c43)",
+  border: "1px solid rgba(185,140,96,0.3)",
+  background: "var(--vx-surface-raised)",
 };
 
 const statusBadge: CSSProperties = {
   padding: "7px 13px",
   borderRadius: 20,
   fontSize: 10,
-  color: "#67e8f9",
+  color: "var(--vx-secondary-soft)",
   background: "rgba(34,211,238,0.1)",
   border: "1px solid rgba(34,211,238,0.2)",
 };
@@ -893,13 +893,13 @@ const loadingBox: CSSProperties = {
   marginTop: 22,
   padding: 17,
   borderRadius: 13,
-  background: "#10051f",
+  background: "var(--vx-page-bg)",
 };
 
 const progressTrack: CSSProperties = {
   height: 6,
   marginTop: 10,
-  background: "#39274d",
+  background: "var(--vx-surface-hover)",
   borderRadius: 10,
   overflow: "hidden",
 };
@@ -907,7 +907,7 @@ const progressTrack: CSSProperties = {
 const progressFill: CSSProperties = {
   height: "100%",
   borderRadius: 10,
-  background: "linear-gradient(90deg,#8b5cf6,#22d3ee)",
+  background: "var(--vx-brand-fill)",
 };
 
 const resultBox: CSSProperties = {
@@ -917,8 +917,8 @@ const resultBox: CSSProperties = {
   marginTop: 20,
   padding: 20,
   borderRadius: 14,
-  background: "#100f20",
-  border: "1px solid rgba(52,211,153,0.25)",
+  background: "var(--vx-surface)",
+  border: "1px solid rgba(145,169,155,0.25)",
 };
 
 const featureGrid: CSSProperties = {
@@ -932,8 +932,8 @@ const featureGrid: CSSProperties = {
 const featureCard: CSSProperties = {
   padding: 20,
   borderRadius: 16,
-  background: "#1c1030",
-  border: "1px solid #39274d",
+  background: "var(--vx-surface-raised)",
+  border: "1px solid var(--vx-surface-hover)",
 };
 
 const errorStyle: CSSProperties = {
@@ -944,16 +944,16 @@ const errorStyle: CSSProperties = {
   padding: 14,
   marginBottom: 20,
   borderRadius: 12,
-  color: "#fecaca",
-  background: "#451b2b",
-  border: "1px solid #ef4444",
+  color: "var(--vx-danger-soft)",
+  background: "var(--vx-surface-hover)",
+  border: "1px solid var(--vx-danger)",
 };
 
 const closeButton: CSSProperties = {
   marginLeft: "auto",
   border: "none",
   background: "transparent",
-  color: "white",
+  color: "var(--vx-text)",
   cursor: "pointer",
 };
 
