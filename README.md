@@ -1,38 +1,91 @@
-# React + TypeScript + Vite
+# VisionX
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+VisionX is a React dashboard for visual-analysis workflows. It includes a landing page, dashboard, image and video analyzer demos, analysis history, analytics, project and profile management, subscription settings, and AI chat.
 
-Currently, two official plugins are available:
+> **Project status:** This repository contains the frontend. Login and registration are UI demos; authentication and backend-powered analysis are not connected. Demo data and user preferences are stored in the browser's `localStorage`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Responsive landing page and application dashboard
+- Image and video analysis demo workflows
+- Analysis history, analytics, and project views
+- AI chat interface
+- Profile, subscription, and settings pages
+- Light/dark theme preference
+- Animated page transitions and client-side routing
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the Oxlint configuration
+- React 19 and TypeScript
+- Vite
+- React Router
+- Tailwind CSS
+- Framer Motion
+- Recharts
+- Lucide React
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Getting started
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+Install [Node.js](https://nodejs.org/) and npm, then run:
+
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Vite prints the local development URL in the terminal.
 
-## Deploying the frontend to Vercel
+## Available scripts
 
-Import this repository into Vercel and use the project root as the root directory. Set the build command to `npm run build` and the output directory to `dist`. The included `vercel.json` sends client-side routes back to the React app, so URLs such as `/dashboard` work when opened directly.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Type-check the project and create a production build in `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run Oxlint |
 
-This deployment hosts the frontend only. Login, AI analysis, and other backend-dependent features need the backend service to be connected before they can work.
+## Application routes
+
+| Path | Page |
+| --- | --- |
+| `/` | Landing |
+| `/login` | Login and registration demo |
+| `/dashboard` | Dashboard |
+| `/image-analyzer` | Image analyzer demo |
+| `/video-analyzer` | Video analyzer demo |
+| `/analysis-history` | Analysis history |
+| `/analytics` | Analytics |
+| `/projects` | Projects |
+| `/ai-chat` | AI chat |
+| `/profile` | Profile |
+| `/subscription` | Subscription |
+| `/settings` | Settings |
+
+## Project structure
+
+```text
+public/          Static assets served as-is
+src/
+  assets/        Imported assets
+  components/    Shared layout and navigation components
+  pages/         Route-level screens
+  App.tsx        Routes and application providers
+  main.tsx       React entry point
+  index.css      Global styles
+index.html       Vite HTML shell that mounts the React app
+```
+
+## Production build
+
+```bash
+npm run build
+npm run preview
+```
+
+The production files are written to `dist/`.
+
+## Deploying to Vercel
+
+Import this repository into Vercel and use the repository root as the project root. Set the build command to `npm run build` and the output directory to `dist`. The included `vercel.json` rewrites client-side routes to the app entry point so routes can be opened directly.
+
+The Vercel deployment serves the frontend only. Connect and configure a backend before relying on authentication or real image/video analysis.
