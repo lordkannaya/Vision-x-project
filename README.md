@@ -1,18 +1,26 @@
 # VisionX
 
+[**Live Demo**](https://vision-x-project-teal.vercel.app/)
+
 VisionX is a React dashboard for visual-analysis workflows. It includes a landing page, dashboard, image and video analyzer demos, analysis history, analytics, project and profile management, subscription settings, and AI chat.
 
 > **Project status:** This repository contains the frontend. Login and registration are UI demos; authentication and backend-powered analysis are not connected. Demo data and user preferences are stored in the browser's `localStorage`.
 
 ## Features
 
-- Responsive landing page and application dashboard
-- Image and video analysis demo workflows
-- Analysis history, analytics, and project views
-- AI chat interface
-- Profile, subscription, and settings pages
-- Light/dark theme preference
-- Animated page transitions and client-side routing
+- Responsive landing page with navigation to the application
+- Dashboard with overview cards, charts, activity, and quick navigation
+- Image and video upload flows with file previews and demo analysis results
+- Analysis history with search, filters, and record management
+- Analytics dashboard with charts and selectable time periods
+- Project creation, search, filtering, progress views, and deletion
+- AI chat interface with browser-local conversation history
+- Profile editing and photo upload
+- Subscription plan and billing-period selection UI
+- Settings and light/dark theme preferences saved in the browser
+- Animated page transitions and direct client-side routes
+
+Authentication and image/video analysis are demo interfaces; no backend service is connected.
 
 ## Tech stack
 
@@ -64,15 +72,26 @@ Vite prints the local development URL in the terminal.
 ## Project structure
 
 ```text
-public/          Static assets served as-is
-src/
-  assets/        Imported assets
-  components/    Shared layout and navigation components
-  pages/         Route-level screens
-  App.tsx        Routes and application providers
-  main.tsx       React entry point
-  index.css      Global styles
-index.html       Vite HTML shell that mounts the React app
+.
+├── public/                 Static assets served as-is
+├── src/
+│   ├── assets/             Imported images and assets
+│   ├── components/         Shared layout, navigation, and UI
+│   ├── pages/              Landing, dashboard, analyzers, and other screens
+│   ├── App.css             App-level styles
+│   ├── App.tsx             Routes, theme provider, and page transitions
+│   ├── ThemeContext.ts     Theme context
+│   ├── ThemeProvider.tsx   Theme state and persistence
+│   ├── index.css           Global styles
+│   └── main.tsx            React entry point
+├── .gitignore
+├── .oxlintrc.json          Oxlint configuration
+├── index.html              Vite HTML shell
+├── package.json            Dependencies and npm scripts
+├── package-lock.json       Locked dependency versions
+├── tsconfig*.json          TypeScript configuration
+├── vercel.json             SPA route rewrites for Vercel
+└── vite.config.ts          Vite configuration
 ```
 
 ## Production build
